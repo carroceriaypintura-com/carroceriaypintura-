@@ -6,6 +6,7 @@ import { Language } from './types';
 import Header from './components/Header';
 import FlagshipHomepage from './components/FlagshipHomepage';
 import ServicesGrid from './components/ServicesGrid';
+import PriceList from './components/PriceList';
 import ReviewsSection from './components/ReviewsSection';
 import RealGallery from './components/RealGallery';
 import WorkshopVideos from './components/WorkshopVideos';
@@ -59,6 +60,7 @@ export default function App() {
         <FlagshipHomepage />
 
         <ServicesGrid lang={lang} />
+        <PriceList lang={lang} />
         <RealGallery lang={lang} />
         <WorkshopVideos lang={lang} />
         <ReviewsSection lang={lang} />
