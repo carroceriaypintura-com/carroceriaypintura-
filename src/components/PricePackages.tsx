@@ -74,6 +74,53 @@ const PACKAGES = [
   },
 ];
 
+// Precios de servicios dictados por Diego (2026-12-13).
+const SERVICE_PRICES: {
+  name: string;
+  nameEn: string;
+  price?: number;
+  note?: string;
+  noteEn?: string;
+  sizes?: { label: string; labelEn: string; price: number }[];
+}[] = [
+  { name: 'Restauración de faros', nameEn: 'Headlight restoration', price: 500 },
+  {
+    name: 'Pulido profesional',
+    nameEn: 'Professional polish',
+    note: 'Incluye eliminación de rayones con la pulida.',
+    noteEn: 'Scratch removal included with the polish.',
+    sizes: [
+      { label: 'Chico', labelEn: 'Small', price: 1700 },
+      { label: 'Mediano', labelEn: 'Medium', price: 2000 },
+      { label: 'Grande', labelEn: 'Large', price: 2500 },
+    ],
+  },
+  {
+    name: 'Recubrimiento cerámico',
+    nameEn: 'Ceramic coating',
+    sizes: [
+      { label: 'Chico', labelEn: 'Small', price: 800 },
+      { label: 'Mediano', labelEn: 'Medium', price: 1200 },
+      { label: 'Grande', labelEn: 'Large', price: 1500 },
+    ],
+  },
+  {
+    name: 'Recubrimiento texturizado para caja de pickup',
+    nameEn: 'Textured pickup bed coating',
+    price: 3500,
+  },
+  {
+    name: 'Detallado interior',
+    nameEn: 'Interior detailing',
+    sizes: [
+      { label: 'Chico', labelEn: 'Small', price: 1500 },
+      { label: 'Mediano', labelEn: 'Medium', price: 1800 },
+      { label: 'Grande', labelEn: 'Large', price: 2000 },
+    ],
+  },
+  { name: 'Limpieza de motor', nameEn: 'Engine cleaning', price: 800 },
+];
+
 export default function PricePackages({ lang }: PricePackagesProps) {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.05 });
   const es = lang === 'es';
@@ -146,6 +193,43 @@ export default function PricePackages({ lang }: PricePackagesProps) {
           {es
             ? 'Golpes y reparación de hojalatería y pintura se cotizan en el taller según el daño, sin precio en esta lista. WhatsApp (631) 132-2616.'
             : 'Dents and body/paint repair are quoted at the shop based on the damage, with no price on this list. WhatsApp (631) 132-2616.'}
+        </p>
+
+        <h3 className="mt-10 text-xl sm:text-2xl font-bold text-white tracking-tight">
+          {es ? 'Precios de servicios' : 'Service prices'}
+        </h3>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {SERVICE_PRICES.map((svc) => (
+            <article key={svc.name} className="glass-panel rounded-2xl p-5">
+              <h4 className="text-base font-bold text-white">{es ? svc.name : svc.nameEn}</h4>
+              {svc.note && (
+                <p className="mt-0.5 text-xs text-neutral-300">{es ? svc.note : svc.noteEn}</p>
+              )}
+              {svc.sizes ? (
+                <ul className="mt-3 space-y-1.5">
+                  {svc.sizes.map((s) => (
+                    <li key={s.label} className="flex items-baseline justify-between text-sm">
+                      <span className="text-neutral-300">{es ? s.label : s.labelEn}</span>
+                      <span className="text-lg font-extrabold text-white">
+                        ${s.price.toLocaleString(es ? 'es-MX' : 'en-US')}
+                        <span className="ml-1 text-xs font-semibold text-neutral-300">MXN</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-3xl font-extrabold text-white tracking-tight">
+                  ${svc.price?.toLocaleString(es ? 'es-MX' : 'en-US')}
+                  <span className="ml-1 text-sm font-semibold text-neutral-300">MXN</span>
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-neutral-300 leading-relaxed">
+          {es
+            ? 'Pintura automotriz, carrocería y pintura, y reparación y enderezado de hojalatería se cotizan en el taller según el daño, sin precio en el sitio.'
+            : 'Automotive paint, body and paint, and dent repair and straightening are quoted at the shop based on the damage, with no price on the site.'}
         </p>
       </div>
     </section>
