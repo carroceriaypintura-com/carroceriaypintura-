@@ -1,4 +1,4 @@
-import { Check, MessageCircle, Tag } from 'lucide-react';
+import { Check, MessageCircle } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -11,30 +11,6 @@ interface PricePackagesProps {
 // Paquetes y precios aprobados por Diego (2026-12-13). Vista previa:
 // no publicar sin su aprobación viendo esta sección.
 const PACKAGES = [
-  {
-    name: 'Paquete 1',
-    nameEn: 'Package 1',
-    price: 3000,
-    items: [
-      'Corrección de pintura',
-      'Cerámica',
-      'Detallado interior completo',
-      'Pulida de faros',
-    ],
-    itemsEn: ['Paint correction', 'Ceramic', 'Full interior detailing', 'Headlight polish'],
-  },
-  {
-    name: 'Paquete 2',
-    nameEn: 'Package 2',
-    price: 2500,
-    items: [
-      'Lavado de alfombra y asientos',
-      'Pulida',
-      'Cerámica',
-      'Brillo en llantas y plásticos',
-    ],
-    itemsEn: ['Carpet and seat wash', 'Polish', 'Ceramic', 'Tire and plastic shine'],
-  },
   {
     name: 'Interior completo',
     nameEn: 'Full interior',
@@ -52,6 +28,30 @@ const PACKAGES = [
     price: 1800,
     items: ['Pulido espejo', 'Restauración de faros', 'Brillo en llantas y plásticos'],
     itemsEn: ['Mirror polish', 'Headlight restoration', 'Tire and plastic shine'],
+  },
+  {
+    name: 'Paquete 2',
+    nameEn: 'Package 2',
+    price: 2500,
+    items: [
+      'Lavado de alfombra y asientos',
+      'Pulida',
+      'Cerámica',
+      'Brillo en llantas y plásticos',
+    ],
+    itemsEn: ['Carpet and seat wash', 'Polish', 'Ceramic', 'Tire and plastic shine'],
+  },
+  {
+    name: 'Paquete 1',
+    nameEn: 'Package 1',
+    price: 3000,
+    items: [
+      'Corrección de pintura',
+      'Cerámica',
+      'Detallado interior completo',
+      'Pulida de faros',
+    ],
+    itemsEn: ['Paint correction', 'Ceramic', 'Full interior detailing', 'Headlight polish'],
   },
   {
     name: 'Motor y chasis',
@@ -81,7 +81,7 @@ const SERVICE_PRICES: {
   price?: number;
   note?: string;
   noteEn?: string;
-  sizes?: { label: string; labelEn: string; price: number }[];
+  priceMax?: number;
 }[] = [
   { name: 'Restauración de faros', nameEn: 'Headlight restoration', price: 500 },
   {
@@ -89,20 +89,14 @@ const SERVICE_PRICES: {
     nameEn: 'Professional polish',
     note: 'Incluye eliminación de rayones con la pulida.',
     noteEn: 'Scratch removal included with the polish.',
-    sizes: [
-      { label: 'Chico', labelEn: 'Small', price: 1700 },
-      { label: 'Mediano', labelEn: 'Medium', price: 2000 },
-      { label: 'Grande', labelEn: 'Large', price: 2500 },
-    ],
+    price: 1700,
+    priceMax: 2500,
   },
   {
     name: 'Recubrimiento cerámico',
     nameEn: 'Ceramic coating',
-    sizes: [
-      { label: 'Chico', labelEn: 'Small', price: 800 },
-      { label: 'Mediano', labelEn: 'Medium', price: 1200 },
-      { label: 'Grande', labelEn: 'Large', price: 1500 },
-    ],
+    price: 800,
+    priceMax: 1500,
   },
   {
     name: 'Recubrimiento texturizado para caja de pickup',
@@ -112,11 +106,8 @@ const SERVICE_PRICES: {
   {
     name: 'Detallado interior',
     nameEn: 'Interior detailing',
-    sizes: [
-      { label: 'Chico', labelEn: 'Small', price: 1500 },
-      { label: 'Mediano', labelEn: 'Medium', price: 1800 },
-      { label: 'Grande', labelEn: 'Large', price: 2000 },
-    ],
+    price: 1500,
+    priceMax: 2000,
   },
   { name: 'Limpieza de motor', nameEn: 'Engine cleaning', price: 800 },
 ];
@@ -136,10 +127,6 @@ export default function PricePackages({ lang }: PricePackagesProps) {
     <section id="paquetes" className="py-10 sm:py-12 glass-band border-b border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2f7bff]/10 border border-[#7fb3ff]/30 text-[#7fb3ff] text-xs font-semibold mb-3">
-            <Tag className="w-3.5 h-3.5" />
-            <span>{es ? 'Paquetes con precio' : 'Priced packages'}</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mb-2.5">
             {es ? 'Paquetes de Detallado y Pulido' : 'Detailing and Polish Packages'}
           </h2>
@@ -205,24 +192,15 @@ export default function PricePackages({ lang }: PricePackagesProps) {
               {svc.note && (
                 <p className="mt-0.5 text-xs text-neutral-300">{es ? svc.note : svc.noteEn}</p>
               )}
-              {svc.sizes ? (
-                <ul className="mt-3 space-y-1.5">
-                  {svc.sizes.map((s) => (
-                    <li key={s.label} className="flex items-baseline justify-between text-sm">
-                      <span className="text-neutral-300">{es ? s.label : s.labelEn}</span>
-                      <span className="text-lg font-extrabold text-white">
-                        ${s.price.toLocaleString(es ? 'es-MX' : 'en-US')}
-                        <span className="ml-1 text-xs font-semibold text-neutral-300">MXN</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-2 text-3xl font-extrabold text-white tracking-tight">
-                  ${svc.price?.toLocaleString(es ? 'es-MX' : 'en-US')}
-                  <span className="ml-1 text-sm font-semibold text-neutral-300">MXN</span>
-                </p>
-              )}
+              <p className="mt-2 text-3xl font-extrabold text-white tracking-tight">
+                ${svc.price?.toLocaleString(es ? 'es-MX' : 'en-US')}
+                {svc.priceMax && (
+                  <>
+                    {' '}{es ? 'a' : 'to'} ${svc.priceMax.toLocaleString(es ? 'es-MX' : 'en-US')}
+                  </>
+                )}
+                <span className="ml-1 text-sm font-semibold text-neutral-300">MXN</span>
+              </p>
             </article>
           ))}
         </div>
