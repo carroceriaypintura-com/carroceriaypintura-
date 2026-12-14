@@ -110,6 +110,13 @@ const SERVICE_PRICES: {
     priceMax: 2000,
   },
   { name: 'Limpieza de motor', nameEn: 'Engine cleaning', price: 800 },
+  {
+    name: 'Cotización por escrito para choque o comprobante',
+    nameEn: 'Written quote for a crash or proof of damage',
+    note: 'Si realizas la reparación con nosotros, ese monto se te descuenta del total.',
+    noteEn: 'If you have the repair done with us, that amount is deducted from the total.',
+    price: 500,
+  },
 ];
 
 export default function PricePackages({ lang }: PricePackagesProps) {
@@ -189,9 +196,6 @@ export default function PricePackages({ lang }: PricePackagesProps) {
           {SERVICE_PRICES.map((svc) => (
             <article key={svc.name} className="glass-panel rounded-2xl p-5">
               <h4 className="text-base font-bold text-white">{es ? svc.name : svc.nameEn}</h4>
-              {svc.note && (
-                <p className="mt-0.5 text-xs text-neutral-300">{es ? svc.note : svc.noteEn}</p>
-              )}
               <p className="mt-2 text-3xl font-extrabold text-white tracking-tight">
                 ${svc.price?.toLocaleString(es ? 'es-MX' : 'en-US')}
                 {svc.priceMax && (
@@ -201,6 +205,9 @@ export default function PricePackages({ lang }: PricePackagesProps) {
                 )}
                 <span className="ml-1 text-sm font-semibold text-neutral-300">MXN</span>
               </p>
+              {svc.note && (
+                <p className="mt-1.5 text-xs text-neutral-300 leading-relaxed">{es ? svc.note : svc.noteEn}</p>
+              )}
             </article>
           ))}
         </div>
