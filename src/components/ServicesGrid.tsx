@@ -84,6 +84,12 @@ const CATEGORIES = [
         img: '/assets/workshop/tacoma-beige-antes-despues.jpg',
         alt: 'Tacoma beige — antes y después en el taller',
       },
+      {
+        title: 'Recubrimiento cerámico',
+        desc: 'Sellamos la pintura con una capa protectora que realza el brillo y facilita la limpieza, ayudando a proteger el acabado del sol y la suciedad.',
+        img: '/assets/workshop/pulido-hellcat.jpg',
+        alt: 'Vehículo negro con brillo espejo en el taller',
+      },
     ],
   },
 ];
