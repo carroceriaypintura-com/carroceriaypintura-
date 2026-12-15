@@ -42,7 +42,7 @@ export default function FlagshipHomepage() {
       <nav aria-label="Secciones del taller" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
         <a href="#servicios" className="action-pill svc-btn"><Wrench aria-hidden="true" />Servicios</a>
         <a href="#cotizador" className="action-pill svc-btn"><Calculator aria-hidden="true" />Cotizar</a>
-        <a href="#galeria" className="action-pill svc-btn"><Images aria-hidden="true" />Álbum</a>
+        <a href="#biblioteca" className="action-pill svc-btn"><Images aria-hidden="true" />Biblioteca</a>
         <a href="#ubicacion" className="action-pill svc-btn"><MapPin aria-hidden="true" />Ubicación</a>
       </nav>
     </div>
