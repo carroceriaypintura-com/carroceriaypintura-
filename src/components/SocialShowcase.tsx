@@ -20,7 +20,8 @@ import {
   Camera,
 } from 'lucide-react';
 import { Language } from '../types';
-import { BUSINESS_INFO, REAL_WORK_PHOTOS } from '../data/content';
+import { BUSINESS_INFO, REAL_WORK_PHOTOS, WORKSHOP_VIDEOS } from '../data/content';
+import { subscribeToWorkshopVideos, StoredWorkshopVideo } from '../lib/siteContent';
 
 interface SocialShowcaseProps {
   lang: Language;
@@ -35,7 +36,7 @@ const FB_POST_URL =
 const FB_POST_IFRAME_SRC =
   'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fcarroceriaypintura.g%2Fposts%2Fpfbid0faUof5oWSX15UuwhQvLkod2td7CvTjhsekY4ss3geFg4YrZEjiQFxshchbS8KBBYl&show_text=true&width=500';
 
-type MediaType = 'feed' | 'reel' | 'post';
+type MediaType = 'feed' | 'videos' | 'reel' | 'post';
 type PlatformFilter = 'all' | 'workshop' | 'facebook' | 'instagram';
 
 export interface SocialPostItem {
@@ -70,6 +71,12 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [posts, setPosts] = useState<SocialPostItem[]>(INITIAL_SOCIAL_FEED_POSTS);
+  const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
+  useEffect(() => subscribeToWorkshopVideos(setExtraVideos), []);
+  const videos = [
+    ...extraVideos.map((v) => ({ id: `stored-${v.id}`, src: v.url, title: v.title || 'Video del taller', titleEn: v.title || 'Workshop video' })),
+    ...WORKSHOP_VIDEOS,
+  ];
   
   // Modal for Adding a New Social Photo
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -176,11 +183,12 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
   const content = {
     es: {
-      badge: 'Fotos Reales & Redes Sociales',
-      title: 'Fotos Reales de Nuestro Taller',
+      badge: 'Fotos y videos reales del taller',
+      title: 'Videos y fotos de trabajos del taller',
       subtitle:
-        'Estas fotografías fueron compartidas directamente por el taller. También puedes visitar nuestros perfiles de Facebook, Instagram, TikTok y Threads.',
+        'Todos nuestros trabajos en un solo lugar: fotos y videos reales del taller. También puedes visitar nuestros perfiles de Facebook, Instagram, TikTok y Threads.',
       tabFeed: 'Fotos del Taller',
+      tabVideos: 'Videos del Taller',
       tabReel: 'Video Reel de Facebook',
       tabPost: 'Publicación de Facebook',
       addBtn: 'Agregar Foto de Mis Redes',
@@ -190,11 +198,12 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
       quoteBtn: 'Cotizar Trabajo Similar por WhatsApp',
     },
     en: {
-      badge: 'Real Photos & Social Media',
-      title: 'Real Workshop Photos',
+      badge: 'Real workshop photos & videos',
+      title: 'Workshop work videos & photos',
       subtitle:
         'These original photographs were shared directly by the workshop. You can also visit our Facebook, Instagram, TikTok and Threads profiles.',
       tabFeed: 'Workshop Photos',
+      tabVideos: 'Workshop Videos',
       tabReel: 'Facebook Video Reel',
       tabPost: 'Official Facebook Post',
       addBtn: 'Add Social Media Photo',
@@ -210,7 +219,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-5xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-3">
             <Share2 className="w-3.5 h-3.5 text-blue-400" />
             <span>{content.badge}</span>
@@ -221,6 +230,23 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
             {content.subtitle}
           </p>
+
+
+          {/* Trabajos destacados pedidos por el dueño: se ven primero */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mt-8 text-left">
+            {videos.filter((v) => ['video-yukon-denali-blanca', 'video-toyota-rojo-taller'].includes(v.id)).map((item) => (
+              <figure key={item.id} className="overflow-hidden rounded-xl border border-white/15 bg-black">
+                <video src={item.src} muted loop playsInline controls preload="metadata" className="aspect-[9/16] w-full object-cover" />
+                <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? item.title : item.titleEn}</figcaption>
+              </figure>
+            ))}
+            {posts.filter((post) => ['cherokee-gris', 'bmw-negro-pulido'].includes(post.id)).sort((a, b) => (a.id === 'cherokee-gris' ? -1 : 1)).map((post) => (
+              <figure key={post.id} className="overflow-hidden rounded-xl border border-white/15 bg-black">
+                <img src={post.image} alt={lang === 'es' ? post.titleEs : post.titleEn} loading="lazy" className="aspect-[9/16] w-full object-cover" />
+                <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? post.titleEs : post.titleEn}</figcaption>
+              </figure>
+            ))}
+          </div>
 
           {/* Social Media Selector Tabs & Add Photo Button */}
           <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
@@ -235,6 +261,19 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             >
               <ImageIcon className="w-3.5 h-3.5" />
               <span>{content.tabFeed} ({posts.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMedia('videos')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                activeMedia === 'videos'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
+                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
+              }`}
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>{content.tabVideos} ({videos.length})</span>
             </button>
 
             <button
@@ -509,7 +548,18 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
         )}
 
         {/* View 2: Video Reel or Single Facebook Post (Original Live Embeds) */}
-        {activeMedia !== 'feed' && (
+        {activeMedia === 'videos' && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
+            {videos.map((item) => (
+              <figure key={item.id} className="overflow-hidden rounded-xl border border-white/15 bg-black text-left">
+                <video src={item.src} muted loop playsInline controls preload="metadata" className="aspect-[9/16] w-full object-cover" />
+                <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? item.title : item.titleEn}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {(activeMedia === 'reel' || activeMedia === 'post') && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
             {/* Embed Container (6 cols) */}
             <div className="lg:col-span-6 flex justify-center">

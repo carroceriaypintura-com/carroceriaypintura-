@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, ArrowUp, MapPin, Play } from 'lucide-react';
+import { MessageCircle, ArrowUp, MapPin } from 'lucide-react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from '@vercel/analytics/react';
 import { Language } from './types';
@@ -8,8 +8,6 @@ import FlagshipHomepage from './components/FlagshipHomepage';
 import ServicesGrid from './components/ServicesGrid';
 import PricePackages from './components/PricePackages';
 import ReviewsSection from './components/ReviewsSection';
-import RealGallery from './components/RealGallery';
-import WorkshopVideos from './components/WorkshopVideos';
 import SocialShowcase from './components/SocialShowcase';
 import QuoteEstimator from './components/QuoteEstimator';
 import LocationContact from './components/LocationContact';
@@ -61,15 +59,8 @@ export default function App() {
 
         <ServicesGrid lang={lang} />
         <PricePackages lang={lang} />
-        <RealGallery lang={lang} />
-        <WorkshopVideos lang={lang} />
         <ReviewsSection lang={lang} />
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <details className="rounded-2xl glass-panel">
-            <summary className="action-pill svc-btn m-3 cursor-pointer"><Play aria-hidden="true" />Videos y opciones de redes</summary>
-            <SocialShowcase lang={lang} />
-          </details>
-        </div>
+        <SocialShowcase lang={lang} />
         <QuoteEstimator lang={lang} />
         <div className="max-w-7xl mx-auto px-4 pb-8">
           <details className="rounded-2xl glass-panel">
