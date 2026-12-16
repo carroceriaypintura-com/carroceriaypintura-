@@ -20,7 +20,8 @@ import {
   Camera,
 } from 'lucide-react';
 import { Language } from '../types';
-import { BUSINESS_INFO, REAL_WORK_PHOTOS } from '../data/content';
+import { BUSINESS_INFO, REAL_WORK_PHOTOS, WORKSHOP_VIDEOS } from '../data/content';
+import { subscribeToWorkshopVideos, StoredWorkshopVideo } from '../lib/siteContent';
 
 interface SocialShowcaseProps {
   lang: Language;
@@ -35,7 +36,7 @@ const FB_POST_URL =
 const FB_POST_IFRAME_SRC =
   'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fcarroceriaypintura.g%2Fposts%2Fpfbid0faUof5oWSX15UuwhQvLkod2td7CvTjhsekY4ss3geFg4YrZEjiQFxshchbS8KBBYl&show_text=true&width=500';
 
-type MediaType = 'feed' | 'reel' | 'post';
+type MediaType = 'feed' | 'videos' | 'reel' | 'post';
 type PlatformFilter = 'all' | 'workshop' | 'facebook' | 'instagram';
 
 export interface SocialPostItem {
@@ -68,8 +69,15 @@ const INITIAL_SOCIAL_FEED_POSTS: SocialPostItem[] = REAL_WORK_PHOTOS.map((photo)
 
 export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [posts, setPosts] = useState<SocialPostItem[]>(INITIAL_SOCIAL_FEED_POSTS);
+  const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
+  useEffect(() => subscribeToWorkshopVideos(setExtraVideos), []);
+  const videos = [
+    ...extraVideos.map((v) => ({ id: `stored-${v.id}`, src: v.url, title: v.title || 'Video del taller', titleEn: v.title || 'Workshop video' })),
+    ...WORKSHOP_VIDEOS,
+  ];
   
   // Modal for Adding a New Social Photo
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -176,11 +184,12 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
   const content = {
     es: {
-      badge: 'Fotos Reales & Redes Sociales',
-      title: 'Fotos Reales de Nuestro Taller',
+      badge: 'Fotos y videos reales del taller',
+      title: 'Videos y fotos de trabajos del taller',
       subtitle:
-        'Estas fotografías fueron compartidas directamente por el taller. También puedes visitar nuestros perfiles de Facebook, Instagram, TikTok y Threads.',
+        'Todos nuestros trabajos en un solo lugar: fotos y videos reales del taller. También puedes visitar nuestros perfiles de Facebook, Instagram, TikTok y Threads.',
       tabFeed: 'Fotos del Taller',
+      tabVideos: 'Videos del Taller',
       tabReel: 'Video Reel de Facebook',
       tabPost: 'Publicación de Facebook',
       addBtn: 'Agregar Foto de Mis Redes',
@@ -190,11 +199,12 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
       quoteBtn: 'Cotizar Trabajo Similar por WhatsApp',
     },
     en: {
-      badge: 'Real Photos & Social Media',
-      title: 'Real Workshop Photos',
+      badge: 'Real workshop photos & videos',
+      title: 'Workshop work videos & photos',
       subtitle:
         'These original photographs were shared directly by the workshop. You can also visit our Facebook, Instagram, TikTok and Threads profiles.',
       tabFeed: 'Workshop Photos',
+      tabVideos: 'Workshop Videos',
       tabReel: 'Facebook Video Reel',
       tabPost: 'Official Facebook Post',
       addBtn: 'Add Social Media Photo',
@@ -209,8 +219,51 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
     <section id="redes-sociales" className="py-16 sm:py-24 glass-band border-b border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Redes sociales arriba, entre Reseñas y el título */}
+              <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+                <a
+                  href={BUSINESS_INFO.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+                >
+                  <Facebook className="w-4 h-4 fill-white" />
+                  <span>Facebook: Taller de Carrocería y Pintura</span>
+                </a>
+
+                <a
+                  href={BUSINESS_INFO.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 hover:opacity-90 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+                >
+                  <Instagram className="w-4 h-4" />
+                  <span>Instagram: @carroceriaypintura_</span>
+                </a>
+
+                <a
+                  href={BUSINESS_INFO.social.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
+                >
+                  <i className="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
+                  <span>TikTok: @taller_decarroceria</span>
+                </a>
+
+                <a
+                  href={BUSINESS_INFO.social.threads}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-neutral-200 text-black font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
+                >
+                  <i className="fa-brands fa-threads text-sm" aria-hidden="true"></i>
+                  <span>Threads: @carroceria_pintura_genesis</span>
+                </a>
+              </div>
+
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-5xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-3">
             <Share2 className="w-3.5 h-3.5 text-blue-400" />
             <span>{content.badge}</span>
@@ -218,9 +271,8 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mb-3">
             {content.title}
           </h2>
-          <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
-            {content.subtitle}
-          </p>
+
+
 
           {/* Social Media Selector Tabs & Add Photo Button */}
           <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
@@ -235,6 +287,19 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             >
               <ImageIcon className="w-3.5 h-3.5" />
               <span>{content.tabFeed} ({posts.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMedia('videos')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                activeMedia === 'videos'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
+                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
+              }`}
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>{content.tabVideos} ({videos.length})</span>
             </button>
 
             <button
@@ -279,72 +344,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
         {activeMedia === 'feed' && (
           <div className="space-y-8">
             
-            {/* Filter Bar (Facebook vs Instagram vs All) */}
-            <div className="flex flex-wrap items-center justify-between gap-3 glass-panel p-3 rounded-2xl">
-              <div className="flex items-center gap-2 flex-wrap">
-                <Filter className="w-3.5 h-3.5 text-neutral-400 ml-1" />
-                <span className="text-xs text-neutral-400 font-medium mr-1 hidden sm:inline">
-                  {lang === 'es' ? 'Filtrar por canal:' : 'Filter by channel:'}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('all')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    platformFilter === 'all'
-                      ? 'bg-white/10 text-white border border-white/20'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  {content.filterAll} ({posts.length})
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('workshop')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${platformFilter === 'workshop' ? 'bg-amber-500 text-black' : 'text-neutral-400 hover:text-white'}`}
-                >
-                  {lang === 'es' ? 'Taller' : 'Workshop'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('facebook')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    platformFilter === 'facebook'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  <Facebook className="w-3.5 h-3.5" />
-                  <span>Facebook</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('instagram')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    platformFilter === 'instagram'
-                      ? 'bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 text-white shadow-sm'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  <Instagram className="w-3.5 h-3.5" />
-                  <span>Instagram</span>
-                </button>
-              </div>
-
-              {/* Direct Quick Add Trigger */}
-              <button
-                type="button"
-                onClick={() => setIsAddModalOpen(true)}
-                className="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5 cursor-pointer"
-              >
-                <PlusCircle className="w-3.5 h-3.5" />
-                <span>{lang === 'es' ? '+ Subir o vincular foto' : '+ Upload or link photo'}</span>
-              </button>
-            </div>
-
             {filteredPosts.length === 0 && (
               <p className="text-center text-sm text-neutral-300 py-6">
                 {lang === 'es' ? 'No hay fotos agregadas de este canal. Selecciona Todas las Fotos para ver las fotos del taller.' : 'No photos added for this channel. Select All Photos to see the workshop photos.'}
@@ -353,7 +352,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
             {/* Posts Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPosts.map((post, idx) => (
+              {(galleryOpen ? filteredPosts : filteredPosts.slice(0, 4)).map((post, idx) => (
                 <div
                   key={post.id}
                   onClick={() => setActiveLightboxIndex(idx)}
@@ -463,53 +462,31 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               ))}
             </div>
 
-            {/* Quick Social Channels Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-white/5">
-              <a
-                href={BUSINESS_INFO.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
-              >
-                <Facebook className="w-4 h-4 fill-white" />
-                <span>Facebook: Taller de Carrocería y Pintura</span>
-              </a>
+          </div>
+        )}
 
-              <a
-                href={BUSINESS_INFO.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 hover:opacity-90 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
-              >
-                <Instagram className="w-4 h-4" />
-                <span>Instagram: @carroceriaypintura_</span>
-              </a>
-
-              <a
-                href={BUSINESS_INFO.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
-              >
-                <i className="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
-                <span>TikTok: @taller_decarroceria</span>
-              </a>
-
-              <a
-                href={BUSINESS_INFO.social.threads}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-neutral-200 text-black font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
-              >
-                <i className="fa-brands fa-threads text-sm" aria-hidden="true"></i>
-                <span>Threads: @carroceria_pintura_genesis</span>
-              </a>
-            </div>
+        {activeMedia === 'feed' && (
+          <div className="flex justify-center mt-8">
+            <button type="button" onClick={() => setGalleryOpen(!galleryOpen)} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-sm shadow-md transition-all hover:scale-105 cursor-pointer">
+              <ImageIcon className="w-4 h-4" />
+              <span>{galleryOpen ? (lang === 'es' ? 'Cerrar galería' : 'Close gallery') : (lang === 'es' ? `Abrir galería (${posts.length} fotos y ${videos.length} videos)` : `Open gallery (${posts.length} photos and ${videos.length} videos)`)}</span>
+            </button>
           </div>
         )}
 
         {/* View 2: Video Reel or Single Facebook Post (Original Live Embeds) */}
-        {activeMedia !== 'feed' && (
+        {activeMedia === 'videos' && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
+            {videos.map((item) => (
+              <figure key={item.id} className="overflow-hidden rounded-xl border border-white/15 bg-black text-left">
+                <video src={item.src} muted loop playsInline controls preload="metadata" className="aspect-[9/16] w-full object-cover" />
+                <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? item.title : item.titleEn}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {(activeMedia === 'reel' || activeMedia === 'post') && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
             {/* Embed Container (6 cols) */}
             <div className="lg:col-span-6 flex justify-center">
