@@ -69,6 +69,7 @@ const INITIAL_SOCIAL_FEED_POSTS: SocialPostItem[] = REAL_WORK_PHOTOS.map((photo)
 
 export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [posts, setPosts] = useState<SocialPostItem[]>(INITIAL_SOCIAL_FEED_POSTS);
   const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
@@ -420,7 +421,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
             {/* Posts Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPosts.map((post, idx) => (
+              {(galleryOpen ? filteredPosts : filteredPosts.slice(0, 4)).map((post, idx) => (
                 <div
                   key={post.id}
                   onClick={() => setActiveLightboxIndex(idx)}
@@ -530,6 +531,15 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               ))}
             </div>
 
+          </div>
+        )}
+
+        {activeMedia === 'feed' && (
+          <div className="flex justify-center mt-8">
+            <button type="button" onClick={() => setGalleryOpen(!galleryOpen)} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-sm shadow-md transition-all hover:scale-105 cursor-pointer">
+              <ImageIcon className="w-4 h-4" />
+              <span>{galleryOpen ? (lang === 'es' ? 'Cerrar galería' : 'Close gallery') : (lang === 'es' ? `Abrir galería (${posts.length} fotos y ${videos.length} videos)` : `Open gallery (${posts.length} photos and ${videos.length} videos)`)}</span>
+            </button>
           </div>
         )}
 
