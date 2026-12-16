@@ -271,9 +271,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mb-3">
             {content.title}
           </h2>
-          <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
-            {content.subtitle}
-          </p>
 
 
 
@@ -347,72 +344,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
         {activeMedia === 'feed' && (
           <div className="space-y-8">
             
-            {/* Filter Bar (Facebook vs Instagram vs All) */}
-            <div className="flex flex-wrap items-center justify-between gap-3 glass-panel p-3 rounded-2xl">
-              <div className="flex items-center gap-2 flex-wrap">
-                <Filter className="w-3.5 h-3.5 text-neutral-400 ml-1" />
-                <span className="text-xs text-neutral-400 font-medium mr-1 hidden sm:inline">
-                  {lang === 'es' ? 'Filtrar por canal:' : 'Filter by channel:'}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('all')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    platformFilter === 'all'
-                      ? 'bg-white/10 text-white border border-white/20'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  {content.filterAll} ({posts.length})
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('workshop')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${platformFilter === 'workshop' ? 'bg-amber-500 text-black' : 'text-neutral-400 hover:text-white'}`}
-                >
-                  {lang === 'es' ? 'Taller' : 'Workshop'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('facebook')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    platformFilter === 'facebook'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  <Facebook className="w-3.5 h-3.5" />
-                  <span>Facebook</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPlatformFilter('instagram')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    platformFilter === 'instagram'
-                      ? 'bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 text-white shadow-sm'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  <Instagram className="w-3.5 h-3.5" />
-                  <span>Instagram</span>
-                </button>
-              </div>
-
-              {/* Direct Quick Add Trigger */}
-              <button
-                type="button"
-                onClick={() => setIsAddModalOpen(true)}
-                className="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5 cursor-pointer"
-              >
-                <PlusCircle className="w-3.5 h-3.5" />
-                <span>{lang === 'es' ? '+ Subir o vincular foto' : '+ Upload or link photo'}</span>
-              </button>
-            </div>
-
             {filteredPosts.length === 0 && (
               <p className="text-center text-sm text-neutral-300 py-6">
                 {lang === 'es' ? 'No hay fotos agregadas de este canal. Selecciona Todas las Fotos para ver las fotos del taller.' : 'No photos added for this channel. Select All Photos to see the workshop photos.'}
