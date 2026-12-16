@@ -145,9 +145,9 @@ html {
 .action-purple { background: #7e22ce; color: white; }
 .action-blue { background: #1d4ed8; color: white; }
 .action-rose { background: #be123c; color: white; }
-section[id] { scroll-margin-top: 160px; }
-@media (max-width: 639px) { section[id] { scroll-margin-top: 136px; } }
-@media (min-width: 1024px) { section[id] { scroll-margin-top: 104px; } }
+section[id] { scroll-margin-top: 84px; }
+@media (max-width: 639px) { section[id] { scroll-margin-top: 76px; } }
+@media (min-width: 1024px) { section[id] { scroll-margin-top: 92px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
