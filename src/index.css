@@ -324,3 +324,51 @@ main input:not([type="file"]), main textarea, main select {
 .quote-estimator .quote-primary {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -12px 20px rgba(0,40,90,.28), 0 14px 34px rgba(0,0,0,.42), 0 0 28px rgba(70,170,255,.4);
 }
+
+/* ============================================================
+   Móvil compacto (pedido del dueño 2026-12-16): botones,
+   títulos, tarjetas y espaciados más proporcionados en
+   celular. Solo max-width 767px; escritorio intacto.
+   ============================================================ */
+@media (max-width: 767px) {
+  html { font-size: 14.5px; }
+
+  /* Encabezado: logo, redes y menú más compactos, sin quitar nada. */
+  header > div { min-height: 0; padding-top: .5rem; padding-bottom: .5rem; row-gap: .45rem; }
+  header a[href="#"] > div:first-child { width: 2.1rem; height: 2.6rem; }
+  header nav[aria-label="Contacto y redes sociales"] { gap: .4rem; }
+  header nav[aria-label="Contacto y redes sociales"] a {
+    min-height: 2.35rem; min-width: 2.35rem; width: 2.35rem;
+    padding-top: .35rem; padding-bottom: .35rem;
+  }
+  .menu-toggle { min-height: 2.5rem; padding: .45rem .8rem; font-size: .85rem; }
+  .menu-panel a.glass-panel { min-height: 3.1rem; padding: .5rem .8rem; border-radius: 1rem; }
+
+  /* Botones en general: menos altos y con menos relleno. */
+  .action-pill { min-height: 2.55rem; padding: .45rem .85rem; font-size: .8rem; gap: .4rem; }
+  .action-pill svg { width: 16px; height: 16px; }
+
+  /* Títulos y texto principal más proporcionados. */
+  #home-title { font-size: 1.7rem; line-height: 1.15; }
+  main h2 { font-size: 1.3rem; line-height: 1.25; }
+  main h3 { font-size: 1rem; }
+
+  /* Secciones y tarjetas: menos aire, mismo contenido. */
+  main section[id] { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  #inicio { padding-top: 1rem; padding-bottom: 1rem; gap: 1rem; }
+  #inicio figure img { height: 15rem; }
+  main [class~="p-6"], main [class~="p-7"], main [class~="p-8"] { padding: 1rem; }
+  main [class~="gap-6"], main [class~="gap-8"] { gap: 1rem; }
+  main [class~="gap-5"] { gap: .85rem; }
+  main [class~="space-y-4"] > :not([hidden]) ~ :not([hidden]) { margin-top: .7rem; }
+  main [class~="mb-6"], main [class~="mb-8"] { margin-bottom: 1rem; }
+  main [class~="mt-6"], main [class~="mt-8"] { margin-top: 1rem; }
+
+  /* Precios grandes un poco más contenidos. */
+  main [class~="text-4xl"] { font-size: 1.9rem; }
+  main [class~="text-3xl"] { font-size: 1.55rem; }
+
+  /* Botón flotante de WhatsApp más discreto. */
+  body > div a[href*="wa.me"] { padding: .55rem .9rem; }
+  footer { padding-top: 1.75rem; padding-bottom: 5.5rem; }
+}
