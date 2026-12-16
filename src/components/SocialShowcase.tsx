@@ -218,6 +218,49 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
     <section id="redes-sociales" className="py-16 sm:py-24 glass-band border-b border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Redes sociales arriba, entre Reseñas y el título */}
+              <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+                <a
+                  href={BUSINESS_INFO.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+                >
+                  <Facebook className="w-4 h-4 fill-white" />
+                  <span>Facebook: Taller de Carrocería y Pintura</span>
+                </a>
+
+                <a
+                  href={BUSINESS_INFO.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 hover:opacity-90 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+                >
+                  <Instagram className="w-4 h-4" />
+                  <span>Instagram: @carroceriaypintura_</span>
+                </a>
+
+                <a
+                  href={BUSINESS_INFO.social.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
+                >
+                  <i className="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
+                  <span>TikTok: @taller_decarroceria</span>
+                </a>
+
+                <a
+                  href={BUSINESS_INFO.social.threads}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-neutral-200 text-black font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
+                >
+                  <i className="fa-brands fa-threads text-sm" aria-hidden="true"></i>
+                  <span>Threads: @carroceria_pintura_genesis</span>
+                </a>
+              </div>
+
         {/* Section Header */}
         <div className="text-center max-w-5xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-3">
@@ -232,21 +275,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           </p>
 
 
-          {/* Trabajos destacados pedidos por el dueño: se ven primero */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mt-8 text-left">
-            {videos.filter((v) => ['video-yukon-denali-blanca', 'video-toyota-rojo-taller'].includes(v.id)).map((item) => (
-              <figure key={item.id} className="overflow-hidden rounded-xl border border-white/15 bg-black">
-                <video src={item.src} muted loop playsInline controls preload="metadata" className="aspect-[9/16] w-full object-cover" />
-                <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? item.title : item.titleEn}</figcaption>
-              </figure>
-            ))}
-            {posts.filter((post) => ['cherokee-gris', 'bmw-negro-pulido'].includes(post.id)).sort((a, b) => (a.id === 'cherokee-gris' ? -1 : 1)).map((post) => (
-              <figure key={post.id} className="overflow-hidden rounded-xl border border-white/15 bg-black">
-                <img src={post.image} alt={lang === 'es' ? post.titleEs : post.titleEn} loading="eager" className="aspect-[9/16] w-full object-cover" />
-                <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? post.titleEs : post.titleEn}</figcaption>
-              </figure>
-            ))}
-          </div>
 
           {/* Social Media Selector Tabs & Add Photo Button */}
           <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
@@ -502,48 +530,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               ))}
             </div>
 
-            {/* Quick Social Channels Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-white/5">
-              <a
-                href={BUSINESS_INFO.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
-              >
-                <Facebook className="w-4 h-4 fill-white" />
-                <span>Facebook: Taller de Carrocería y Pintura</span>
-              </a>
-
-              <a
-                href={BUSINESS_INFO.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 hover:opacity-90 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
-              >
-                <Instagram className="w-4 h-4" />
-                <span>Instagram: @carroceriaypintura_</span>
-              </a>
-
-              <a
-                href={BUSINESS_INFO.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
-              >
-                <i className="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
-                <span>TikTok: @taller_decarroceria</span>
-              </a>
-
-              <a
-                href={BUSINESS_INFO.social.threads}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-neutral-200 text-black font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
-              >
-                <i className="fa-brands fa-threads text-sm" aria-hidden="true"></i>
-                <span>Threads: @carroceria_pintura_genesis</span>
-              </a>
-            </div>
           </div>
         )}
 
