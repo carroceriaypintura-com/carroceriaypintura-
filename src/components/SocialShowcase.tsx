@@ -177,6 +177,25 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
     }
   };
 
+  // Si una foto no carga (p. ej. una agregada desde el celular con enlace o
+  // archivo que el navegador no puede mostrar), se quita de la galería para
+  // que no quede un cuadro negro tapando las demás. Las agregadas por el
+  // visitante también se borran de su navegador.
+  const handleImageError = (id: string) => {
+    setPosts((prev) => {
+      const updated = prev.filter((p) => p.id !== id);
+      try {
+        localStorage.setItem(
+          'genesis_custom_social_posts',
+          JSON.stringify(updated.filter((p) => p.isUserAdded))
+        );
+      } catch {
+        // Storage error safeguard
+      }
+      return updated;
+    });
+  };
+
   const filteredPosts = posts.filter((post) => {
     if (platformFilter === 'all') return true;
     return post.platform === platformFilter;
@@ -417,6 +436,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                       <img
                         src={post.image}
                         loading="lazy"
+                        onError={() => handleImageError(post.id)}
                         alt={post.titleEs}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                         referrerPolicy="no-referrer"
