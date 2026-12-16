@@ -36,11 +36,11 @@ export default function Footer({ lang }: FooterProps) {
               {lang === 'es' ? 'Servicios' : 'Services'}
             </a>
             <a
-              href="#galeria"
+              href="#biblioteca"
               className="action-pill svc-btn"
             >
               <Images aria-hidden="true" />
-              {lang === 'es' ? 'Galería' : 'Gallery'}
+              {lang === 'es' ? 'Biblioteca' : 'Library'}
             </a>
             <a
               href="#cotizador"

@@ -8,8 +8,7 @@ import FlagshipHomepage from './components/FlagshipHomepage';
 import ServicesGrid from './components/ServicesGrid';
 import PricePackages from './components/PricePackages';
 import ReviewsSection from './components/ReviewsSection';
-import RealGallery from './components/RealGallery';
-import WorkshopVideos from './components/WorkshopVideos';
+import WorkLibraryCylinder from './components/WorkLibraryCylinder';
 import SocialShowcase from './components/SocialShowcase';
 import QuoteEstimator from './components/QuoteEstimator';
 import LocationContact from './components/LocationContact';
@@ -61,8 +60,7 @@ export default function App() {
 
         <ServicesGrid lang={lang} />
         <PricePackages lang={lang} />
-        <RealGallery lang={lang} />
-        <WorkshopVideos lang={lang} />
+        <WorkLibraryCylinder lang={lang} />
         <ReviewsSection lang={lang} />
         <div className="max-w-7xl mx-auto px-4 py-4">
           <details className="rounded-2xl glass-panel">
