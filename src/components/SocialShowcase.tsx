@@ -242,7 +242,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             ))}
             {posts.filter((post) => ['cherokee-gris', 'bmw-negro-pulido'].includes(post.id)).sort((a, b) => (a.id === 'cherokee-gris' ? -1 : 1)).map((post) => (
               <figure key={post.id} className="overflow-hidden rounded-xl border border-white/15 bg-black">
-                <img src={post.image} alt={lang === 'es' ? post.titleEs : post.titleEn} loading="lazy" className="aspect-[9/16] w-full object-cover" />
+                <img src={post.image} alt={lang === 'es' ? post.titleEs : post.titleEn} loading="eager" className="aspect-[9/16] w-full object-cover" />
                 <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? post.titleEs : post.titleEn}</figcaption>
               </figure>
             ))}
