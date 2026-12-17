@@ -4,7 +4,6 @@ import {
   ExternalLink,
   Sparkles,
   CheckCircle2,
-  Share2,
   Play,
   Image as ImageIcon,
   Instagram,
@@ -244,10 +243,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
   const content = {
     es: {
-      badge: 'Fotos y videos reales del taller',
-      title: 'Videos y fotos de trabajos del taller',
-      subtitle:
-        'Todos nuestros trabajos en un solo lugar: fotos y videos reales del taller. También puedes visitar nuestros perfiles de Facebook, Instagram, TikTok y Threads.',
       tabFeed: 'Fotos del Taller',
       tabVideos: 'Videos del Taller',
       tabReel: 'Video Reel de Facebook',
@@ -259,10 +254,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
       quoteBtn: 'Cotizar Trabajo Similar por WhatsApp',
     },
     en: {
-      badge: 'Real workshop photos & videos',
-      title: 'Workshop work videos & photos',
-      subtitle:
-        'These original photographs were shared directly by the workshop. You can also visit our Facebook, Instagram, TikTok and Threads profiles.',
       tabFeed: 'Workshop Photos',
       tabVideos: 'Workshop Videos',
       tabReel: 'Facebook Video Reel',
@@ -321,20 +312,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                   <span>Threads: @carroceria_pintura_genesis</span>
                 </a>
               </div>
-
-        {/* Section Header */}
-        <div className="text-center max-w-5xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-3">
-            <Share2 className="w-3.5 h-3.5 text-blue-400" />
-            <span>{content.badge}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mb-3">
-            {content.title}
-          </h2>
-
-
-
-        </div>
 
         {/* Álbum compacto de publicaciones de Instagram y Facebook */}
         <div className="max-w-[900px] mx-auto mb-8">
