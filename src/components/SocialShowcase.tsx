@@ -36,6 +36,10 @@ const FB_POST_URL =
 const FB_POST_IFRAME_SRC =
   'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fcarroceriaypintura.g%2Fposts%2Fpfbid0faUof5oWSX15UuwhQvLkod2td7CvTjhsekY4ss3geFg4YrZEjiQFxshchbS8KBBYl&show_text=true&width=500';
 
+// Publicación real de @carroceriaypintura_ incrustada en la sección de redes.
+const IG_POST_URL = 'https://www.instagram.com/p/DgYXCaHEuRW/';
+const IG_POST_EMBED_SRC = 'https://www.instagram.com/p/DgYXCaHEuRW/embed/captioned/';
+
 type MediaType = 'feed' | 'videos' | 'reel' | 'post';
 type PlatformFilter = 'all' | 'workshop' | 'facebook' | 'instagram';
 
@@ -356,6 +360,36 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               <PlusCircle className="w-4 h-4" />
               <span>{content.addBtn}</span>
             </button>
+          </div>
+        </div>
+
+        {/* Publicación de Instagram del taller */}
+        <div className="max-w-[540px] mx-auto mb-10">
+          <div className="flex items-center justify-center gap-2 mb-3 text-white font-bold text-sm">
+            <Instagram className="w-4 h-4 text-rose-400" />
+            <span>{lang === 'es' ? 'Publicación de Instagram' : 'Instagram post'} @carroceriaypintura_</span>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-xl">
+            <iframe
+              src={IG_POST_EMBED_SRC}
+              title="Publicación de Instagram de @carroceriaypintura_"
+              loading="lazy"
+              className="w-full block"
+              style={{ height: '720px', border: 0 }}
+              scrolling="no"
+              allowTransparency
+            />
+          </div>
+          <div className="text-center mt-3">
+            <a
+              href={IG_POST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 hover:opacity-90 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+            >
+              <Instagram className="w-4 h-4" />
+              <span>{lang === 'es' ? 'Ver en Instagram' : 'View on Instagram'}</span>
+            </a>
           </div>
         </div>
 
