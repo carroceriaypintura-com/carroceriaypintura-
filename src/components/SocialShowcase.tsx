@@ -40,6 +40,36 @@ const FB_POST_IFRAME_SRC =
 const IG_POST_URL = 'https://www.instagram.com/p/DgYXCaHEuRW/';
 const IG_POST_EMBED_SRC = 'https://www.instagram.com/p/DgYXCaHEuRW/embed/captioned/';
 
+// Publicación real reciente de la página de Facebook del taller, junto a la de Instagram.
+const FB_PAGE_POST_URL =
+  'https://facebook.com/61585396411916/posts/pfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul/';
+const FB_PAGE_POST_EMBED_SRC =
+  'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Ffacebook.com%2F61585396411916%2Fposts%2Fpfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul%2F&show_text=true&width=500';
+
+
+// Biblioteca de publicaciones recientes de Instagram y Facebook del taller.
+const SOCIAL_LIBRARY: { platform: 'instagram' | 'facebook'; date: string; title: string; url: string; image: string }[] = [
+  { platform: 'instagram', date: '9 dic 2026', title: 'Video del taller y enlace a nuestro sitio', url: 'https://www.instagram.com/reel/Dgv_7YEBIaH/', image: 'https://www.instagram.com/reel/Dgv_7YEBIaH/media/?size=l' },
+  { platform: 'facebook', date: '9 dic 2026', title: 'Video del taller y enlace a nuestro sitio', url: 'https://facebook.com/reel/1125701340303983/', image: '/assets/workshop/jeep-vino-frente.jpg' },
+  { platform: 'instagram', date: '1 dic 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/reel/DgaoFswhC7R/', image: 'https://www.instagram.com/reel/DgaoFswhC7R/media/?size=l' },
+  { platform: 'facebook', date: '1 dic 2026', title: 'Enderezado y pintura con garantía', url: 'https://facebook.com/reel/1667428728175449/', image: '/assets/workshop/yukon-blanca-lona-genesis.jpg' },
+  { platform: 'instagram', date: '30 nov 2026', title: 'Trabajo del taller en Nogales', url: 'https://www.instagram.com/p/DgYXhhbkpKz/', image: 'https://www.instagram.com/p/DgYXhhbkpKz/media/?size=l' },
+  { platform: 'instagram', date: '30 nov 2026', title: 'Cuidado y perfección automotriz', url: 'https://www.instagram.com/p/DgYXCaHEuRW/', image: 'https://www.instagram.com/p/DgYXCaHEuRW/media/?size=l' },
+  { platform: 'facebook', date: '30 nov 2026', title: 'Cuidado y perfección automotriz', url: 'https://facebook.com/61585396411916/posts/pfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul/', image: '/assets/workshop/tahoe-negra-lona-genesis.jpg' },
+  { platform: 'instagram', date: '30 nov 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/p/DgYWXb_Esj4/', image: 'https://www.instagram.com/p/DgYWXb_Esj4/media/?size=l' },
+  { platform: 'facebook', date: '30 nov 2026', title: 'Enderezado y pintura con garantía', url: 'https://facebook.com/61585396411916/posts/pfbid0UvVXSPEJofYF3XG3XVhjgYPwup9owdFXiJEZcULUZAgZPfBvkeFuHNttE5pxFtfSl/', image: '/assets/workshop/pulido-bmw.jpg' },
+  { platform: 'facebook', date: '30 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid02W8bzJ3EMYpomLSiSWrKuAwCBKGvyTQ7GNsB6qK3iR1qJDWJG4YoDkmUwS1z2UqaDl/', image: '/assets/workshop/camaro-frente.jpg' },
+  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0U0WSjtF/', image: 'https://www.instagram.com/p/DgV0U0WSjtF/media/?size=l' },
+  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0Ql1yiMR/', image: 'https://www.instagram.com/p/DgV0Ql1yiMR/media/?size=l' },
+  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0JWfy3VK/', image: 'https://www.instagram.com/p/DgV0JWfy3VK/media/?size=l' },
+  { platform: 'facebook', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid02HCSTouxSaXYLDcXeRpvKhwUxREdHvsNyqRX5aVzCZkLU8LWwX7HAB2davpGeoCwvl/', image: '/assets/workshop/corolla-azul-oscuro-pulido.jpg' },
+  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgVz-3syLzi/', image: 'https://www.instagram.com/p/DgVz-3syLzi/media/?size=l' },
+  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgVz6jgS8pf/', image: 'https://www.instagram.com/p/DgVz6jgS8pf/media/?size=l' },
+  { platform: 'facebook', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid0JpucqgLktPpW9YGg59KZkR4RCbhdecPzYFzWLxMzeFaouZbNpxJji51HWDWyWQaVl/', image: '/assets/workshop/pulido-hellcat.jpg' },
+  { platform: 'instagram', date: '29 nov 2026', title: 'Pintura, carrocería y pulido: trabajos reales', url: 'https://www.instagram.com/p/DgVzzRASDCu/', image: 'https://www.instagram.com/p/DgVzzRASDCu/media/?size=l' },
+  { platform: 'facebook', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid0iinMj5PWdPGp8Ar1SfVfZXKuLC42uDtimuTFtTmTTatkpQuAbtr1yAWxJed4eKKal/', image: '/assets/workshop/jeep-cofre-abierto.jpg' },
+];
+
 type MediaType = 'feed' | 'videos' | 'reel' | 'post';
 type PlatformFilter = 'all' | 'workshop' | 'facebook' | 'instagram';
 
@@ -74,6 +104,7 @@ const INITIAL_SOCIAL_FEED_POSTS: SocialPostItem[] = REAL_WORK_PHOTOS.map((photo)
 export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [libraryFilter, setLibraryFilter] = useState<'all' | 'instagram' | 'facebook'>('all');
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [posts, setPosts] = useState<SocialPostItem[]>(INITIAL_SOCIAL_FEED_POSTS);
   const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
@@ -363,8 +394,9 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           </div>
         </div>
 
-        {/* Publicación de Instagram del taller */}
-        <div className="max-w-[540px] mx-auto mb-10">
+        {/* Publicaciones de Instagram y Facebook del taller */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-[1100px] mx-auto mb-10 items-start">
+        <div className="w-full max-w-[540px] mx-auto">
           <div className="flex items-center justify-center gap-2 mb-3 text-white font-bold text-sm">
             <Instagram className="w-4 h-4 text-rose-400" />
             <span>{lang === 'es' ? 'Publicación de Instagram' : 'Instagram post'} @carroceriaypintura_</span>
@@ -390,6 +422,83 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               <Instagram className="w-4 h-4" />
               <span>{lang === 'es' ? 'Ver en Instagram' : 'View on Instagram'}</span>
             </a>
+          </div>
+        </div>
+
+        <div className="w-full max-w-[540px] mx-auto">
+          <div className="flex items-center justify-center gap-2 mb-3 text-white font-bold text-sm">
+            <Facebook className="w-4 h-4 text-blue-400" />
+            <span>{lang === 'es' ? 'Publicación de Facebook' : 'Facebook post'} @carroceriaypintura.g</span>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-xl">
+            <iframe
+              src={FB_PAGE_POST_EMBED_SRC}
+              title="Publicación de Facebook de Taller de Carrocería y Pintura"
+              loading="lazy"
+              className="w-full block"
+              style={{ height: '720px', border: 0 }}
+              scrolling="no"
+              allowTransparency
+            />
+          </div>
+          <div className="text-center mt-3">
+            <a
+              href={FB_PAGE_POST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+            >
+              <Facebook className="w-4 h-4" />
+              <span>{lang === 'es' ? 'Ver en Facebook' : 'View on Facebook'}</span>
+            </a>
+          </div>
+        </div>
+        </div>
+
+
+        {/* Biblioteca de publicaciones de Instagram y Facebook */}
+        <div className="max-w-[1100px] mx-auto mb-12">
+          <h3 className="text-center text-white font-bold text-xl mb-2">
+            {lang === 'es' ? 'Biblioteca de publicaciones' : 'Posts library'}
+          </h3>
+          <p className="text-center text-sm text-neutral-300 mb-5">
+            {lang === 'es' ? 'Publicaciones recientes de Instagram y Facebook del taller.' : 'Recent Instagram and Facebook posts from the workshop.'}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 mb-6">
+            {([['all', lang === 'es' ? 'Todas' : 'All'], ['instagram', 'Instagram'], ['facebook', 'Facebook']] as const).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setLibraryFilter(value)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${libraryFilter === value ? 'bg-amber-500 text-neutral-950 shadow-md' : 'bg-[#1a1d26] text-neutral-300 hover:text-white border border-white/10'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {SOCIAL_LIBRARY.filter((item) => libraryFilter === 'all' || item.platform === libraryFilter).map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#1a1d26] border border-white/10 hover:border-amber-500/40 rounded-2xl overflow-hidden shadow-md transition-all hover:scale-[1.01] block"
+              >
+                <img src={item.image} alt={item.title} loading="lazy" className="w-full h-52 object-cover bg-neutral-900" />
+                <div className="p-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-white mb-1">
+                    {item.platform === 'instagram' ? <Instagram className="w-4 h-4 text-rose-400" /> : <Facebook className="w-4 h-4 text-blue-400" />}
+                    <span>{item.platform === 'instagram' ? '@carroceriaypintura_' : '@carroceriaypintura.g'}</span>
+                    <span className="text-neutral-400 font-normal">· {item.date}</span>
+                  </div>
+                  <p className="text-sm text-neutral-200">{item.title}</p>
+                  <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-amber-400">
+                    {lang === 'es' ? 'Ver publicación' : 'View post'} <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
 
