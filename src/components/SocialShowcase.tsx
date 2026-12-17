@@ -50,14 +50,9 @@ const FB_PAGE_POST_EMBED_SRC =
 // Biblioteca de publicaciones recientes de Instagram y Facebook del taller.
 const SOCIAL_LIBRARY: { platform: 'instagram' | 'facebook'; date: string; title: string; url: string; image: string }[] = [
   { platform: 'instagram', date: '9 dic 2026', title: 'Video del taller y enlace a nuestro sitio', url: 'https://www.instagram.com/reel/Dgv_7YEBIaH/', image: 'https://www.instagram.com/reel/Dgv_7YEBIaH/media/?size=l' },
-  { platform: 'facebook', date: '9 dic 2026', title: 'Video del taller y enlace a nuestro sitio', url: 'https://facebook.com/reel/1125701340303983/', image: '/assets/workshop/jeep-vino-frente.jpg' },
   { platform: 'instagram', date: '1 dic 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/reel/DgaoFswhC7R/', image: 'https://www.instagram.com/reel/DgaoFswhC7R/media/?size=l' },
-  { platform: 'facebook', date: '1 dic 2026', title: 'Enderezado y pintura con garantía', url: 'https://facebook.com/reel/1667428728175449/', image: '/assets/workshop/yukon-blanca-lona-genesis.jpg' },
   { platform: 'instagram', date: '30 nov 2026', title: 'Trabajo del taller en Nogales', url: 'https://www.instagram.com/p/DgYXhhbkpKz/', image: 'https://www.instagram.com/p/DgYXhhbkpKz/media/?size=l' },
-  { platform: 'instagram', date: '30 nov 2026', title: 'Cuidado y perfección automotriz', url: 'https://www.instagram.com/p/DgYXCaHEuRW/', image: 'https://www.instagram.com/p/DgYXCaHEuRW/media/?size=l' },
-  { platform: 'facebook', date: '30 nov 2026', title: 'Cuidado y perfección automotriz', url: 'https://facebook.com/61585396411916/posts/pfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul/', image: '/assets/workshop/tahoe-negra-lona-genesis.jpg' },
   { platform: 'instagram', date: '30 nov 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/p/DgYWXb_Esj4/', image: 'https://www.instagram.com/p/DgYWXb_Esj4/media/?size=l' },
-  { platform: 'facebook', date: '30 nov 2026', title: 'Enderezado y pintura con garantía', url: 'https://facebook.com/61585396411916/posts/pfbid0UvVXSPEJofYF3XG3XVhjgYPwup9owdFXiJEZcULUZAgZPfBvkeFuHNttE5pxFtfSl/', image: '/assets/workshop/pulido-bmw.jpg' },
   { platform: 'facebook', date: '30 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid02W8bzJ3EMYpomLSiSWrKuAwCBKGvyTQ7GNsB6qK3iR1qJDWJG4YoDkmUwS1z2UqaDl/', image: '/assets/workshop/camaro-frente.jpg' },
   { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0U0WSjtF/', image: 'https://www.instagram.com/p/DgV0U0WSjtF/media/?size=l' },
   { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0Ql1yiMR/', image: 'https://www.instagram.com/p/DgV0Ql1yiMR/media/?size=l' },
@@ -88,7 +83,15 @@ export interface SocialPostItem {
 }
 
 // Owner-supplied photographs, not a fetched social feed or verified social posts.
-const INITIAL_SOCIAL_FEED_POSTS: SocialPostItem[] = REAL_WORK_PHOTOS.map((photo) => ({
+// Fotos que ya están en las publicaciones de Facebook/Instagram de arriba:
+// se dejan solo en las páginas y no se repiten en la galería del taller.
+const PAGE_POST_IMAGES = new Set([
+  ...SOCIAL_LIBRARY.map((item) => item.image),
+  '/assets/workshop/tahoe-negra-lona-genesis.jpg',
+]);
+const INITIAL_SOCIAL_FEED_POSTS: SocialPostItem[] = REAL_WORK_PHOTOS.filter(
+  (photo, idx, arr) => !PAGE_POST_IMAGES.has(photo.src) && arr.findIndex((p) => p.src === photo.src) === idx
+).map((photo) => ({
   id: photo.id,
   image: photo.src,
   platform: 'workshop',
@@ -331,70 +334,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
 
 
-          {/* Social Media Selector Tabs & Add Photo Button */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
-            <button
-              type="button"
-              onClick={() => setActiveMedia('feed')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'feed'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <ImageIcon className="w-3.5 h-3.5" />
-              <span>{content.tabFeed} ({posts.length})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMedia('videos')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'videos'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{content.tabVideos} ({videos.length})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMedia('reel')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'reel'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{content.tabReel}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMedia('post')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'post'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <Facebook className="w-3.5 h-3.5" />
-              <span>{content.tabPost}</span>
-            </button>
-
-            {/* Direct Button to Add Images from Social Networks */}
-            <button
-              type="button"
-              onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105 cursor-pointer ml-1"
-            >
-              <PlusCircle className="w-4 h-4" />
-              <span>{content.addBtn}</span>
-            </button>
-          </div>
         </div>
 
         {/* Álbum compacto de publicaciones de Instagram y Facebook */}
@@ -403,23 +342,11 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             {lang === 'es' ? 'Álbum de publicaciones' : 'Posts album'}
           </h3>
           <p className="text-center text-xs text-neutral-300 mb-4">
-            {lang === 'es' ? 'Instagram y Facebook del taller. Toca una publicación para abrirla.' : 'Workshop Instagram and Facebook. Tap a post to open it.'}
+            {lang === 'es' ? 'Facebook e Instagram del taller. Toca una publicación para abrirla.' : 'Workshop Instagram and Facebook. Tap a post to open it.'}
           </p>
 
           {/* Destacadas: dos tarjetas compactas lado a lado, se abren al tocar */}
           <div className="grid grid-cols-2 gap-3 max-w-[560px] mx-auto">
-            <button
-              type="button"
-              onClick={() => setOpenEmbed(openEmbed === 'instagram' ? null : 'instagram')}
-              aria-expanded={openEmbed === 'instagram'}
-              className={`rounded-2xl overflow-hidden border text-left cursor-pointer transition-all ${openEmbed === 'instagram' ? 'border-rose-400/70' : 'border-white/10 hover:border-rose-400/40'} bg-[#1a1d26]`}
-            >
-              <img src="https://www.instagram.com/p/DgYXCaHEuRW/media/?size=l" alt="Publicación de Instagram @carroceriaypintura_" loading="lazy" className="w-full aspect-square object-cover bg-neutral-900" />
-              <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
-                <Instagram className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-                <span className="truncate">@carroceriaypintura_</span>
-              </span>
-            </button>
             <button
               type="button"
               onClick={() => setOpenEmbed(openEmbed === 'facebook' ? null : 'facebook')}
@@ -430,6 +357,18 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
                 <Facebook className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <span className="truncate">@carroceriaypintura.g</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpenEmbed(openEmbed === 'instagram' ? null : 'instagram')}
+              aria-expanded={openEmbed === 'instagram'}
+              className={`rounded-2xl overflow-hidden border text-left cursor-pointer transition-all ${openEmbed === 'instagram' ? 'border-rose-400/70' : 'border-white/10 hover:border-rose-400/40'} bg-[#1a1d26]`}
+            >
+              <img src="https://www.instagram.com/p/DgYXCaHEuRW/media/?size=l" alt="Publicación de Instagram @carroceriaypintura_" loading="lazy" className="w-full aspect-square object-cover bg-neutral-900" />
+              <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
+                <Instagram className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                <span className="truncate">@carroceriaypintura_</span>
               </span>
             </button>
           </div>
@@ -549,8 +488,76 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           })()}
         </div>
 
+        {/* Pestañas de fotos y videos del taller, después de Facebook e Instagram */}
+        <div className="text-center max-w-5xl mx-auto mb-10">
+          {/* Social Media Selector Tabs & Add Photo Button */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
+            <button
+              type="button"
+              onClick={() => setActiveMedia('feed')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                activeMedia === 'feed'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
+                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
+              }`}
+            >
+              <ImageIcon className="w-3.5 h-3.5" />
+              <span>{content.tabFeed} ({posts.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMedia('videos')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                activeMedia === 'videos'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
+                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
+              }`}
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>{content.tabVideos} ({videos.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMedia('reel')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                activeMedia === 'reel'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
+                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
+              }`}
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span>{content.tabReel}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMedia('post')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                activeMedia === 'post'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
+                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
+              }`}
+            >
+              <Facebook className="w-3.5 h-3.5" />
+              <span>{content.tabPost}</span>
+            </button>
+
+            {/* Direct Button to Add Images from Social Networks */}
+            <button
+              type="button"
+              onClick={() => setIsAddModalOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105 cursor-pointer ml-1"
+            >
+              <PlusCircle className="w-4 h-4" />
+              <span>{content.addBtn}</span>
+            </button>
+          </div>
+        </div>
+
         {/* View 1: Social Media Photo Feed Grid */}
-        {activeMedia === 'feed' && (
+        {activeMedia === 'feed' && galleryOpen && (
           <div className="space-y-8">
             
             {filteredPosts.length === 0 && (
@@ -561,7 +568,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
             {/* Posts Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {(galleryOpen ? filteredPosts : filteredPosts.slice(0, 4)).map((post, idx) => (
+              {(galleryOpen ? filteredPosts : []).map((post, idx) => (
                 <div
                   key={post.id}
                   onClick={() => setActiveLightboxIndex(idx)}
