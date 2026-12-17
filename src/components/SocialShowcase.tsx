@@ -42,15 +42,15 @@ const IG_POST_EMBED_SRC = 'https://www.instagram.com/p/DgYXCaHEuRW/embed/';
 // Publicación real reciente de la página de Facebook del taller, junto a la de Instagram.
 const FB_PAGE_POST_URL =
   'https://facebook.com/61585396411916/posts/pfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul/';
-const TIKTOK_PROFILE_URL = 'https://www.tiktok.com/@taller_decarroceria';
-const TIKTOK_VIDEO_URL = 'https://www.tiktok.com/@taller_decarroceria/video/7702494761520745735';
+const TIKTOK_PROFILE_URL = 'https://www.tiktok.com/@carroceriaypintura_';
+const TIKTOK_VIDEO_URL = 'https://www.tiktok.com/@carroceriaypintura_/video/7702494761520745735';
 const TIKTOK_EMBED_SRC = 'https://www.tiktok.com/embed/v2/7702494761520745735';
 const FB_PAGE_POST_EMBED_SRC =
   'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Ffacebook.com%2F61585396411916%2Fposts%2Fpfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul%2F&show_text=false&width=500';
 
 
 // Álbum: publicaciones del último año de Instagram y Facebook, sin repetidas entre redes.
-const SOCIAL_LIBRARY: { platform: 'instagram' | 'facebook'; date: string; title: string; url: string; image: string }[] = [
+const SOCIAL_LIBRARY: { platform: 'instagram' | 'facebook' | 'tiktok'; date: string; title: string; url: string; image: string }[] = [
   { platform: 'instagram', date: "9 dic 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/Dgv_7YEBIaH/", image: "https://www.instagram.com/p/Dgv_7YEBIaH/media/?size=l" },
   { platform: 'instagram', date: "1 dic 2026", title: "Cuidado y Perfección Automotriz", url: "https://www.instagram.com/reel/DgaoFswhC7R/", image: "https://www.instagram.com/p/DgaoFswhC7R/media/?size=l" },
   { platform: 'facebook', date: "30 nov 2026", title: "Trabajo del taller", url: "https://facebook.com/61585396411916/posts/pfbid0S71GpE2nstAo7Ttcy9sUPFQGQW1JU4ffm1NiXLsWB1MC6XnMcwZy2XgNSseijisYl/", image: "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/936238169_122156011791179880_352177645633593414_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1920&ctp=p600x600&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=z-SeURqKwE0Q7kNvwFjpxaT&_nc_oc=AdpKYJCA2EfkWUJ86POqb9bx5RJOLc5NHrFQ3mIWBfZNS16D_xCVmEcYEK-p5UfjjU1jwXUXPz9WXBqmV5t2DTzv&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=uHDgsAtyQjGQi123fBEdlg&_nc_ss=7930f&oh=00_AQWhzVGHy7WFnoDlzi8DKvwh-8M6F8KLZRnwut4p6ciaew&oe=6B29F8E6" },
@@ -67,6 +67,7 @@ const SOCIAL_LIBRARY: { platform: 'instagram' | 'facebook'; date: string; title:
   { platform: 'instagram', date: "29 nov 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DgVz6jgS8pf/", image: "https://www.instagram.com/p/DgVz6jgS8pf/media/?size=l" },
   { platform: 'instagram', date: "29 nov 2026", title: "¿Tu carro necesita pintura, carrocería o pulido?", url: "https://www.instagram.com/p/DgVzzRASDCu/", image: "https://www.instagram.com/p/DgVzzRASDCu/media/?size=l" },
   { platform: 'instagram', date: "29 nov 2026", title: "¿Tu carro necesita pintura, carrocería o pulido?", url: "https://www.instagram.com/p/DgVzf0QygxR/", image: "https://www.instagram.com/p/DgVzf0QygxR/media/?size=l" },
+  { platform: 'tiktok', date: "30 oct 2026", title: "Video de TikTok del taller", url: "https://www.tiktok.com/@carroceriaypintura_/video/7702494761520745735", image: "" },
   { platform: 'instagram', date: "11 oct 2026", title: "✨ **¡Dale a tu carro el brillo y la protección que merece!** ✨", url: "https://www.instagram.com/p/DeWMkuoIJeb/", image: "https://www.instagram.com/p/DeWMkuoIJeb/media/?size=l" },
   { platform: 'instagram', date: "29 sep 2026", title: "📍¿No sabes cómo llegar a nuestro taller? Aquí te mostramos el ca", url: "https://www.instagram.com/reel/Dd4OZEWKWTg/", image: "https://www.instagram.com/p/Dd4OZEWKWTg/media/?size=l" },
   { platform: 'instagram', date: "26 sep 2026", title: "Bronco 2023", url: "https://www.instagram.com/p/Ddw1vKVHy6T/", image: "https://www.instagram.com/p/Ddw1vKVHy6T/media/?size=l" },
@@ -254,7 +255,7 @@ const INITIAL_SOCIAL_FEED_POSTS: SocialPostItem[] = REAL_WORK_PHOTOS.filter(
 export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [libraryFilter, setLibraryFilter] = useState<'all' | 'instagram' | 'facebook'>('all');
+  const [libraryFilter, setLibraryFilter] = useState<'all' | 'instagram' | 'facebook' | 'tiktok'>('all');
   const [openEmbed, setOpenEmbed] = useState<'instagram' | 'facebook' | 'tiktok' | null>(null);
   const [albumCount, setAlbumCount] = useState(12);
   const [albumIndex, setAlbumIndex] = useState<number | null>(null);
@@ -447,7 +448,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white font-bold text-xs shadow-md transition-all hover:scale-105 border border-white/20"
                 >
                   <i className="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
-                  <span>TikTok: @taller_decarroceria</span>
+                  <span>TikTok: @carroceriaypintura_</span>
                 </a>
 
                 <a
@@ -507,7 +508,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               </span>
               <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
                 <i className="fa-brands fa-tiktok text-xs shrink-0" aria-hidden="true"></i>
-                <span className="truncate">@taller_decarroceria</span>
+                <span className="truncate">@carroceriaypintura_</span>
               </span>
             </button>
           </div>
@@ -518,7 +519,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                 <iframe
                   key={openEmbed}
                   src={openEmbed === 'instagram' ? IG_POST_EMBED_SRC : openEmbed === 'tiktok' ? TIKTOK_EMBED_SRC : FB_PAGE_POST_EMBED_SRC}
-                  title={openEmbed === 'instagram' ? 'Publicación de Instagram de @carroceriaypintura_' : openEmbed === 'tiktok' ? 'Video de TikTok de @taller_decarroceria' : 'Publicación de Facebook de Taller de Carrocería y Pintura'}
+                  title={openEmbed === 'instagram' ? 'Publicación de Instagram de @carroceriaypintura_' : openEmbed === 'tiktok' ? 'Video de TikTok de @carroceriaypintura_' : 'Publicación de Facebook de Taller de Carrocería y Pintura'}
                   loading="lazy"
                   className="w-full block"
                   style={{ height: '520px', border: 0 }}
@@ -550,7 +551,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
           {/* Biblioteca como álbum: cuadrícula compacta, abrir al tocar */}
           <div className="flex flex-wrap justify-center gap-2 mt-6 mb-3">
-            {([['all', lang === 'es' ? 'Todas' : 'All'], ['instagram', 'Instagram'], ['facebook', 'Facebook']] as const).map(([value, label]) => (
+            {([['all', lang === 'es' ? 'Todas' : 'All'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok']] as const).map(([value, label]) => (
               <button
                 key={value}
                 type="button"
@@ -575,9 +576,16 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                       aria-label={`${item.title} · ${item.date}`}
                       className="relative rounded-lg overflow-hidden border border-white/10 hover:border-amber-500/50 cursor-pointer group bg-neutral-900"
                     >
-                      <img src={item.image} alt={item.title} loading="lazy" className="w-full aspect-square object-cover transition-transform group-hover:scale-105" />
+                      {item.platform === 'tiktok' ? (
+                        <span className="w-full aspect-square bg-black flex flex-col items-center justify-center gap-1 text-white">
+                          <i className="fa-brands fa-tiktok text-3xl" aria-hidden="true"></i>
+                          <Play className="w-4 h-4 text-amber-400" />
+                        </span>
+                      ) : (
+                        <img src={item.image} alt={item.title} loading="lazy" className="w-full aspect-square object-cover transition-transform group-hover:scale-105" />
+                      )}
                       <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 flex items-center justify-center">
-                        {item.platform === 'instagram' ? <Instagram className="w-3 h-3 text-rose-300" /> : <Facebook className="w-3 h-3 text-blue-300" />}
+                        {item.platform === 'instagram' ? <Instagram className="w-3 h-3 text-rose-300" /> : item.platform === 'tiktok' ? <i className="fa-brands fa-tiktok text-[10px] text-white" aria-hidden="true"></i> : <Facebook className="w-3 h-3 text-blue-300" />}
                       </span>
                     </button>
                   ))}
@@ -606,11 +614,15 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                       <ChevronRight className="w-6 h-6" />
                     </button>
                     <div className="max-w-md w-full bg-[#181b26] border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                      <img src={albumItems[albumIndex].image} alt={albumItems[albumIndex].title} className="w-full max-h-[55vh] object-cover bg-black" />
+                      {albumItems[albumIndex].platform === 'tiktok' ? (
+                        <iframe src={`https://www.tiktok.com/embed/v2/${albumItems[albumIndex].url.split('/video/')[1]}`} title={albumItems[albumIndex].title} loading="lazy" className="w-full block bg-black" style={{ height: '520px', border: 0 }} scrolling="no" allowTransparency />
+                      ) : (
+                        <img src={albumItems[albumIndex].image} alt={albumItems[albumIndex].title} className="w-full max-h-[55vh] object-cover bg-black" />
+                      )}
                       <div className="p-4">
                         <div className="flex items-center gap-2 text-xs font-bold text-white mb-1">
-                          {albumItems[albumIndex].platform === 'instagram' ? <Instagram className="w-4 h-4 text-rose-400" /> : <Facebook className="w-4 h-4 text-blue-400" />}
-                          <span>{albumItems[albumIndex].platform === 'instagram' ? '@carroceriaypintura_' : '@carroceriaypintura.g'}</span>
+                          {albumItems[albumIndex].platform === 'instagram' ? <Instagram className="w-4 h-4 text-rose-400" /> : albumItems[albumIndex].platform === 'tiktok' ? <i className="fa-brands fa-tiktok text-sm text-white" aria-hidden="true"></i> : <Facebook className="w-4 h-4 text-blue-400" />}
+                          <span>{albumItems[albumIndex].platform === 'instagram' ? '@carroceriaypintura_' : albumItems[albumIndex].platform === 'tiktok' ? '@carroceriaypintura_' : '@carroceriaypintura.g'}</span>
                           <span className="text-neutral-400 font-normal">· {albumItems[albumIndex].date}</span>
                           <span className="ml-auto text-neutral-400 font-normal">{albumIndex + 1} / {albumItems.length}</span>
                         </div>
