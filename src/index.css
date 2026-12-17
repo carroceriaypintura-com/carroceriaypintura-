@@ -372,3 +372,54 @@ main input:not([type="file"]), main textarea, main select {
   body > div a[href*="wa.me"] { padding: .55rem .9rem; }
   footer { padding-top: 1.75rem; padding-bottom: 5.5rem; }
 }
+
+/* ============================================================
+   Móvil premium (pedido del dueño 2026-12-17, con capturas):
+   foto del héroe sin bandas negras, encabezado y botones
+   proporcionados y espaciados cuidados en celular.
+   Solo max-width 767px; escritorio intacto. No se quita
+   ningún elemento: redes, menú y botones se quedan.
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Encabezado: logo, Menú y redes en su lugar, mejor repartidos. */
+  header > div { padding-left: 1rem; padding-right: 1rem; row-gap: .55rem; }
+  header a[href="#"] { gap: .6rem; }
+  header a[href="#"] .font-serif-luxury { font-size: 1.08rem; white-space: nowrap; }
+  .menu-toggle { min-height: 2.6rem; padding: .5rem .95rem; font-size: .88rem; }
+  header nav[aria-label="Contacto y redes sociales"] {
+    justify-content: space-between; gap: .35rem; width: 100%;
+  }
+  header nav[aria-label="Contacto y redes sociales"] a {
+    min-height: 2.6rem; min-width: 2.6rem; width: 2.6rem;
+  }
+
+  /* Héroe: texto proporcionado y botón claro sin ser enorme. */
+  #inicio { padding: 1.35rem 1rem 1.15rem; gap: 1.1rem; }
+  #inicio > div { display: grid; gap: .65rem; }
+  #inicio > div > * { margin-top: 0; }
+  #inicio p:first-child { font-size: .68rem; letter-spacing: .18em; }
+  #home-title { font-size: 1.92rem; line-height: 1.12; }
+  #inicio .action-pill { min-height: 3rem; font-size: .92rem; border-radius: 999px; }
+
+  /* Foto del héroe: llena el cuadro, sin bandas negras laterales.
+     Recorte centrado en el Jeep (cofre, parrilla y defensa). */
+  #inicio figure {
+    border-radius: 1.35rem;
+    box-shadow: 0 22px 48px rgba(0,0,0,.5), 0 0 28px rgba(80,160,255,.16);
+  }
+  #inicio figure img {
+    width: 100%; height: 16.75rem;
+    object-fit: cover; object-position: 50% 62%;
+  }
+
+  /* Ubicación: mapa y botones parejos. */
+  #ubicacion > div { padding: 1.35rem 1rem; gap: 1.1rem; }
+  #ubicacion iframe { height: 11.5rem; border-radius: 1.15rem; }
+  #ubicacion .action-pill { flex: 1 1 0; min-height: 2.75rem; font-size: .85rem; }
+
+  /* Botones de secciones: dos por fila, parejos y tocables. */
+  nav[aria-label="Secciones del taller"] { padding: 1.1rem 1rem; gap: .6rem; }
+  nav[aria-label="Secciones del taller"] .action-pill {
+    min-height: 2.9rem; font-size: .84rem; border-radius: 1rem;
+  }
+}
