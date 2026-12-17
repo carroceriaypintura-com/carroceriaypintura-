@@ -38,13 +38,13 @@ const FB_POST_IFRAME_SRC =
 
 // Publicación real de @carroceriaypintura_ incrustada en la sección de redes.
 const IG_POST_URL = 'https://www.instagram.com/p/DgYXCaHEuRW/';
-const IG_POST_EMBED_SRC = 'https://www.instagram.com/p/DgYXCaHEuRW/embed/captioned/';
+const IG_POST_EMBED_SRC = 'https://www.instagram.com/p/DgYXCaHEuRW/embed/';
 
 // Publicación real reciente de la página de Facebook del taller, junto a la de Instagram.
 const FB_PAGE_POST_URL =
   'https://facebook.com/61585396411916/posts/pfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul/';
 const FB_PAGE_POST_EMBED_SRC =
-  'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Ffacebook.com%2F61585396411916%2Fposts%2Fpfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul%2F&show_text=true&width=500';
+  'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Ffacebook.com%2F61585396411916%2Fposts%2Fpfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul%2F&show_text=false&width=500';
 
 
 // Biblioteca de publicaciones recientes de Instagram y Facebook del taller.
@@ -105,6 +105,9 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'instagram' | 'facebook'>('all');
+  const [openEmbed, setOpenEmbed] = useState<'instagram' | 'facebook' | null>(null);
+  const [albumOpen, setAlbumOpen] = useState(false);
+  const [albumIndex, setAlbumIndex] = useState<number | null>(null);
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [posts, setPosts] = useState<SocialPostItem[]>(INITIAL_SOCIAL_FEED_POSTS);
   const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
@@ -394,112 +397,156 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           </div>
         </div>
 
-        {/* Publicaciones de Instagram y Facebook del taller */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-[1100px] mx-auto mb-10 items-start">
-        <div className="w-full max-w-[540px] mx-auto">
-          <div className="flex items-center justify-center gap-2 mb-3 text-white font-bold text-sm">
-            <Instagram className="w-4 h-4 text-rose-400" />
-            <span>{lang === 'es' ? 'Publicación de Instagram' : 'Instagram post'} @carroceriaypintura_</span>
-          </div>
-          <div className="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-xl">
-            <iframe
-              src={IG_POST_EMBED_SRC}
-              title="Publicación de Instagram de @carroceriaypintura_"
-              loading="lazy"
-              className="w-full block"
-              style={{ height: '720px', border: 0 }}
-              scrolling="no"
-              allowTransparency
-            />
-          </div>
-          <div className="text-center mt-3">
-            <a
-              href={IG_POST_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600 hover:opacity-90 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
-            >
-              <Instagram className="w-4 h-4" />
-              <span>{lang === 'es' ? 'Ver en Instagram' : 'View on Instagram'}</span>
-            </a>
-          </div>
-        </div>
-
-        <div className="w-full max-w-[540px] mx-auto">
-          <div className="flex items-center justify-center gap-2 mb-3 text-white font-bold text-sm">
-            <Facebook className="w-4 h-4 text-blue-400" />
-            <span>{lang === 'es' ? 'Publicación de Facebook' : 'Facebook post'} @carroceriaypintura.g</span>
-          </div>
-          <div className="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-xl">
-            <iframe
-              src={FB_PAGE_POST_EMBED_SRC}
-              title="Publicación de Facebook de Taller de Carrocería y Pintura"
-              loading="lazy"
-              className="w-full block"
-              style={{ height: '720px', border: 0 }}
-              scrolling="no"
-              allowTransparency
-            />
-          </div>
-          <div className="text-center mt-3">
-            <a
-              href={FB_PAGE_POST_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
-            >
-              <Facebook className="w-4 h-4" />
-              <span>{lang === 'es' ? 'Ver en Facebook' : 'View on Facebook'}</span>
-            </a>
-          </div>
-        </div>
-        </div>
-
-
-        {/* Biblioteca de publicaciones de Instagram y Facebook */}
-        <div className="max-w-[1100px] mx-auto mb-12">
-          <h3 className="text-center text-white font-bold text-xl mb-2">
-            {lang === 'es' ? 'Biblioteca de publicaciones' : 'Posts library'}
+        {/* Álbum compacto de publicaciones de Instagram y Facebook */}
+        <div className="max-w-[900px] mx-auto mb-8">
+          <h3 className="text-center text-white font-bold text-lg mb-1">
+            {lang === 'es' ? 'Álbum de publicaciones' : 'Posts album'}
           </h3>
-          <p className="text-center text-sm text-neutral-300 mb-5">
-            {lang === 'es' ? 'Publicaciones recientes de Instagram y Facebook del taller.' : 'Recent Instagram and Facebook posts from the workshop.'}
+          <p className="text-center text-xs text-neutral-300 mb-4">
+            {lang === 'es' ? 'Instagram y Facebook del taller. Toca una publicación para abrirla.' : 'Workshop Instagram and Facebook. Tap a post to open it.'}
           </p>
-          <div className="flex flex-wrap justify-center gap-2 mb-6">
+
+          {/* Destacadas: dos tarjetas compactas lado a lado, se abren al tocar */}
+          <div className="grid grid-cols-2 gap-3 max-w-[560px] mx-auto">
+            <button
+              type="button"
+              onClick={() => setOpenEmbed(openEmbed === 'instagram' ? null : 'instagram')}
+              aria-expanded={openEmbed === 'instagram'}
+              className={`rounded-2xl overflow-hidden border text-left cursor-pointer transition-all ${openEmbed === 'instagram' ? 'border-rose-400/70' : 'border-white/10 hover:border-rose-400/40'} bg-[#1a1d26]`}
+            >
+              <img src="https://www.instagram.com/p/DgYXCaHEuRW/media/?size=l" alt="Publicación de Instagram @carroceriaypintura_" loading="lazy" className="w-full aspect-square object-cover bg-neutral-900" />
+              <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
+                <Instagram className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                <span className="truncate">@carroceriaypintura_</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpenEmbed(openEmbed === 'facebook' ? null : 'facebook')}
+              aria-expanded={openEmbed === 'facebook'}
+              className={`rounded-2xl overflow-hidden border text-left cursor-pointer transition-all ${openEmbed === 'facebook' ? 'border-blue-400/70' : 'border-white/10 hover:border-blue-400/40'} bg-[#1a1d26]`}
+            >
+              <img src="/assets/workshop/tahoe-negra-lona-genesis.jpg" alt="Publicación de Facebook @carroceriaypintura.g" loading="lazy" className="w-full aspect-square object-cover bg-neutral-900" />
+              <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
+                <Facebook className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <span className="truncate">@carroceriaypintura.g</span>
+              </span>
+            </button>
+          </div>
+
+          {openEmbed && (
+            <div className="max-w-[500px] mx-auto mt-4">
+              <div className="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-xl">
+                <iframe
+                  key={openEmbed}
+                  src={openEmbed === 'instagram' ? IG_POST_EMBED_SRC : FB_PAGE_POST_EMBED_SRC}
+                  title={openEmbed === 'instagram' ? 'Publicación de Instagram de @carroceriaypintura_' : 'Publicación de Facebook de Taller de Carrocería y Pintura'}
+                  loading="lazy"
+                  className="w-full block"
+                  style={{ height: '520px', border: 0 }}
+                  scrolling="no"
+                  allowTransparency
+                />
+              </div>
+              <div className="flex justify-center gap-2 mt-3">
+                <a
+                  href={openEmbed === 'instagram' ? IG_POST_URL : FB_PAGE_POST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-bold text-xs shadow-md transition-all hover:scale-105 ${openEmbed === 'instagram' ? 'bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600' : 'bg-blue-600 hover:bg-blue-500'}`}
+                >
+                  {openEmbed === 'instagram' ? <Instagram className="w-4 h-4" /> : <Facebook className="w-4 h-4" />}
+                  <span>{openEmbed === 'instagram' ? (lang === 'es' ? 'Ver en Instagram' : 'View on Instagram') : (lang === 'es' ? 'Ver en Facebook' : 'View on Facebook')}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setOpenEmbed(null)}
+                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                  <span>{lang === 'es' ? 'Cerrar' : 'Close'}</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Biblioteca como álbum: cuadrícula compacta, abrir al tocar */}
+          <div className="flex flex-wrap justify-center gap-2 mt-6 mb-3">
             {([['all', lang === 'es' ? 'Todas' : 'All'], ['instagram', 'Instagram'], ['facebook', 'Facebook']] as const).map(([value, label]) => (
               <button
                 key={value}
                 type="button"
-                onClick={() => setLibraryFilter(value)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${libraryFilter === value ? 'bg-amber-500 text-neutral-950 shadow-md' : 'bg-[#1a1d26] text-neutral-300 hover:text-white border border-white/10'}`}
+                onClick={() => { setLibraryFilter(value); setAlbumIndex(null); }}
+                className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${libraryFilter === value ? 'bg-amber-500 text-neutral-950 shadow-md' : 'bg-[#1a1d26] text-neutral-300 hover:text-white border border-white/10'}`}
               >
                 {label}
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SOCIAL_LIBRARY.filter((item) => libraryFilter === 'all' || item.platform === libraryFilter).map((item) => (
-              <a
-                key={item.url}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#1a1d26] border border-white/10 hover:border-amber-500/40 rounded-2xl overflow-hidden shadow-md transition-all hover:scale-[1.01] block"
-              >
-                <img src={item.image} alt={item.title} loading="lazy" className="w-full h-52 object-cover bg-neutral-900" />
-                <div className="p-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-white mb-1">
-                    {item.platform === 'instagram' ? <Instagram className="w-4 h-4 text-rose-400" /> : <Facebook className="w-4 h-4 text-blue-400" />}
-                    <span>{item.platform === 'instagram' ? '@carroceriaypintura_' : '@carroceriaypintura.g'}</span>
-                    <span className="text-neutral-400 font-normal">· {item.date}</span>
-                  </div>
-                  <p className="text-sm text-neutral-200">{item.title}</p>
-                  <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-amber-400">
-                    {lang === 'es' ? 'Ver publicación' : 'View post'} <ExternalLink className="w-3.5 h-3.5" />
-                  </span>
+          {(() => {
+            const albumItems = SOCIAL_LIBRARY.filter((item) => libraryFilter === 'all' || item.platform === libraryFilter);
+            const visibleItems = albumOpen ? albumItems : albumItems.slice(0, 6);
+            return (
+              <>
+                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5">
+                  {visibleItems.map((item, idx) => (
+                    <button
+                      key={item.url}
+                      type="button"
+                      onClick={() => setAlbumIndex(idx)}
+                      aria-label={`${item.title} · ${item.date}`}
+                      className="relative rounded-lg overflow-hidden border border-white/10 hover:border-amber-500/50 cursor-pointer group bg-neutral-900"
+                    >
+                      <img src={item.image} alt={item.title} loading="lazy" className="w-full aspect-square object-cover transition-transform group-hover:scale-105" />
+                      <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 flex items-center justify-center">
+                        {item.platform === 'instagram' ? <Instagram className="w-3 h-3 text-rose-300" /> : <Facebook className="w-3 h-3 text-blue-300" />}
+                      </span>
+                    </button>
+                  ))}
                 </div>
-              </a>
-            ))}
-          </div>
+                {albumItems.length > 6 && (
+                  <div className="text-center mt-3">
+                    <button
+                      type="button"
+                      onClick={() => setAlbumOpen(!albumOpen)}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1d26] border border-white/15 hover:border-amber-500/50 text-white font-bold text-xs cursor-pointer"
+                    >
+                      <ImageIcon className="w-4 h-4 text-amber-400" />
+                      <span>{albumOpen ? (lang === 'es' ? 'Cerrar álbum' : 'Close album') : `${lang === 'es' ? 'Abrir álbum' : 'Open album'} (${albumItems.length} ${lang === 'es' ? 'publicaciones' : 'posts'})`}</span>
+                    </button>
+                  </div>
+                )}
+                {albumIndex !== null && albumItems[albumIndex] && (
+                  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4" onClick={() => setAlbumIndex(null)}>
+                    <button type="button" onClick={() => setAlbumIndex(null)} className="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer z-50" aria-label="Cerrar publicación">
+                      <X className="w-5 h-5" />
+                    </button>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); setAlbumIndex((albumIndex - 1 + albumItems.length) % albumItems.length); }} className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer z-50" aria-label="Anterior">
+                      <ChevronLeft className="w-6 h-6" />
+                    </button>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); setAlbumIndex((albumIndex + 1) % albumItems.length); }} className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer z-50" aria-label="Siguiente">
+                      <ChevronRight className="w-6 h-6" />
+                    </button>
+                    <div className="max-w-md w-full bg-[#181b26] border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+                      <img src={albumItems[albumIndex].image} alt={albumItems[albumIndex].title} className="w-full max-h-[55vh] object-cover bg-black" />
+                      <div className="p-4">
+                        <div className="flex items-center gap-2 text-xs font-bold text-white mb-1">
+                          {albumItems[albumIndex].platform === 'instagram' ? <Instagram className="w-4 h-4 text-rose-400" /> : <Facebook className="w-4 h-4 text-blue-400" />}
+                          <span>{albumItems[albumIndex].platform === 'instagram' ? '@carroceriaypintura_' : '@carroceriaypintura.g'}</span>
+                          <span className="text-neutral-400 font-normal">· {albumItems[albumIndex].date}</span>
+                          <span className="ml-auto text-neutral-400 font-normal">{albumIndex + 1} / {albumItems.length}</span>
+                        </div>
+                        <p className="text-sm text-neutral-200">{albumItems[albumIndex].title}</p>
+                        <a href={albumItems[albumIndex].url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-bold">
+                          {lang === 'es' ? 'Ver publicación' : 'View post'} <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </div>
 
         {/* View 1: Social Media Photo Feed Grid */}
