@@ -48,8 +48,8 @@ const FB_PAGE_POST_EMBED_SRC =
 
 // Biblioteca de publicaciones recientes de Instagram y Facebook del taller.
 const SOCIAL_LIBRARY: { platform: 'instagram' | 'facebook'; date: string; title: string; url: string; image: string }[] = [
-  { platform: 'instagram', date: '9 dic 2026', title: 'Video del taller y enlace a nuestro sitio', url: 'https://www.instagram.com/reel/Dgv_7YEBIaH/', image: 'https://www.instagram.com/reel/Dgv_7YEBIaH/media/?size=l' },
-  { platform: 'instagram', date: '1 dic 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/reel/DgaoFswhC7R/', image: 'https://www.instagram.com/reel/DgaoFswhC7R/media/?size=l' },
+  { platform: 'instagram', date: '9 dic 2026', title: 'Video del taller y enlace a nuestro sitio', url: 'https://www.instagram.com/reel/Dgv_7YEBIaH/', image: 'https://www.instagram.com/p/Dgv_7YEBIaH/media/?size=l' },
+  { platform: 'instagram', date: '1 dic 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/reel/DgaoFswhC7R/', image: 'https://www.instagram.com/p/DgaoFswhC7R/media/?size=l' },
   { platform: 'instagram', date: '30 nov 2026', title: 'Trabajo del taller en Nogales', url: 'https://www.instagram.com/p/DgYXhhbkpKz/', image: 'https://www.instagram.com/p/DgYXhhbkpKz/media/?size=l' },
   { platform: 'instagram', date: '30 nov 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/p/DgYWXb_Esj4/', image: 'https://www.instagram.com/p/DgYWXb_Esj4/media/?size=l' },
   { platform: 'facebook', date: '30 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid02W8bzJ3EMYpomLSiSWrKuAwCBKGvyTQ7GNsB6qK3iR1qJDWJG4YoDkmUwS1z2UqaDl/', image: '/assets/workshop/camaro-frente.jpg' },
