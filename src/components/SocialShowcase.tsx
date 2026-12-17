@@ -42,26 +42,174 @@ const IG_POST_EMBED_SRC = 'https://www.instagram.com/p/DgYXCaHEuRW/embed/';
 // Publicación real reciente de la página de Facebook del taller, junto a la de Instagram.
 const FB_PAGE_POST_URL =
   'https://facebook.com/61585396411916/posts/pfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul/';
+const TIKTOK_PROFILE_URL = 'https://www.tiktok.com/@taller_decarroceria';
+const TIKTOK_VIDEO_URL = 'https://www.tiktok.com/@taller_decarroceria/video/7702494761520745735';
+const TIKTOK_EMBED_SRC = 'https://www.tiktok.com/embed/v2/7702494761520745735';
 const FB_PAGE_POST_EMBED_SRC =
   'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Ffacebook.com%2F61585396411916%2Fposts%2Fpfbid02bU76bdnkPMn7VJ7ALKXqR8cLbfvSsUiXwkyr9LsggEKTMdCL2r2eysw8qk5AbA8ul%2F&show_text=false&width=500';
 
 
-// Biblioteca de publicaciones recientes de Instagram y Facebook del taller.
+// Álbum: publicaciones del último año de Instagram y Facebook, sin repetidas entre redes.
 const SOCIAL_LIBRARY: { platform: 'instagram' | 'facebook'; date: string; title: string; url: string; image: string }[] = [
-  { platform: 'instagram', date: '9 dic 2026', title: 'Video del taller y enlace a nuestro sitio', url: 'https://www.instagram.com/reel/Dgv_7YEBIaH/', image: 'https://www.instagram.com/p/Dgv_7YEBIaH/media/?size=l' },
-  { platform: 'instagram', date: '1 dic 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/reel/DgaoFswhC7R/', image: 'https://www.instagram.com/p/DgaoFswhC7R/media/?size=l' },
-  { platform: 'instagram', date: '30 nov 2026', title: 'Trabajo del taller en Nogales', url: 'https://www.instagram.com/p/DgYXhhbkpKz/', image: 'https://www.instagram.com/p/DgYXhhbkpKz/media/?size=l' },
-  { platform: 'instagram', date: '30 nov 2026', title: 'Enderezado y pintura con garantía', url: 'https://www.instagram.com/p/DgYWXb_Esj4/', image: 'https://www.instagram.com/p/DgYWXb_Esj4/media/?size=l' },
-  { platform: 'facebook', date: '30 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid02W8bzJ3EMYpomLSiSWrKuAwCBKGvyTQ7GNsB6qK3iR1qJDWJG4YoDkmUwS1z2UqaDl/', image: '/assets/workshop/camaro-frente.jpg' },
-  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0U0WSjtF/', image: 'https://www.instagram.com/p/DgV0U0WSjtF/media/?size=l' },
-  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0Ql1yiMR/', image: 'https://www.instagram.com/p/DgV0Ql1yiMR/media/?size=l' },
-  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgV0JWfy3VK/', image: 'https://www.instagram.com/p/DgV0JWfy3VK/media/?size=l' },
-  { platform: 'facebook', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid02HCSTouxSaXYLDcXeRpvKhwUxREdHvsNyqRX5aVzCZkLU8LWwX7HAB2davpGeoCwvl/', image: '/assets/workshop/corolla-azul-oscuro-pulido.jpg' },
-  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgVz-3syLzi/', image: 'https://www.instagram.com/p/DgVz-3syLzi/media/?size=l' },
-  { platform: 'instagram', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://www.instagram.com/p/DgVz6jgS8pf/', image: 'https://www.instagram.com/p/DgVz6jgS8pf/media/?size=l' },
-  { platform: 'facebook', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid0JpucqgLktPpW9YGg59KZkR4RCbhdecPzYFzWLxMzeFaouZbNpxJji51HWDWyWQaVl/', image: '/assets/workshop/pulido-hellcat.jpg' },
-  { platform: 'instagram', date: '29 nov 2026', title: 'Pintura, carrocería y pulido: trabajos reales', url: 'https://www.instagram.com/p/DgVzzRASDCu/', image: 'https://www.instagram.com/p/DgVzzRASDCu/media/?size=l' },
-  { platform: 'facebook', date: '29 nov 2026', title: 'Foto de trabajo del taller', url: 'https://facebook.com/61585396411916/posts/pfbid0iinMj5PWdPGp8Ar1SfVfZXKuLC42uDtimuTFtTmTTatkpQuAbtr1yAWxJed4eKKal/', image: '/assets/workshop/jeep-cofre-abierto.jpg' },
+  { platform: 'instagram', date: "9 dic 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/Dgv_7YEBIaH/", image: "https://www.instagram.com/p/Dgv_7YEBIaH/media/?size=l" },
+  { platform: 'instagram', date: "1 dic 2026", title: "Cuidado y Perfección Automotriz", url: "https://www.instagram.com/reel/DgaoFswhC7R/", image: "https://www.instagram.com/p/DgaoFswhC7R/media/?size=l" },
+  { platform: 'facebook', date: "30 nov 2026", title: "Trabajo del taller", url: "https://facebook.com/61585396411916/posts/pfbid0S71GpE2nstAo7Ttcy9sUPFQGQW1JU4ffm1NiXLsWB1MC6XnMcwZy2XgNSseijisYl/", image: "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/936238169_122156011791179880_352177645633593414_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1920&ctp=p600x600&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=z-SeURqKwE0Q7kNvwFjpxaT&_nc_oc=AdpKYJCA2EfkWUJ86POqb9bx5RJOLc5NHrFQ3mIWBfZNS16D_xCVmEcYEK-p5UfjjU1jwXUXPz9WXBqmV5t2DTzv&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=uHDgsAtyQjGQi123fBEdlg&_nc_ss=7930f&oh=00_AQWhzVGHy7WFnoDlzi8DKvwh-8M6F8KLZRnwut4p6ciaew&oe=6B29F8E6" },
+  { platform: 'instagram', date: "30 nov 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DgYXhhbkpKz/", image: "https://www.instagram.com/p/DgYXhhbkpKz/media/?size=l" },
+  { platform: 'instagram', date: "30 nov 2026", title: "• Cuidado y Perfección Automotriz", url: "https://www.instagram.com/p/DgYWXb_Esj4/", image: "https://www.instagram.com/p/DgYWXb_Esj4/media/?size=l" },
+  { platform: 'facebook', date: "29 nov 2026", title: "Trabajo del taller", url: "https://facebook.com/61585396411916/posts/pfbid02HCSTouxSaXYLDcXeRpvKhwUxREdHvsNyqRX5aVzCZkLU8LWwX7HAB2davpGeoCwvl/", image: "/assets/workshop/corolla-azul-oscuro-pulido.jpg" },
+  { platform: 'facebook', date: "29 nov 2026", title: "Trabajo del taller", url: "https://facebook.com/61585396411916/posts/pfbid0JpucqgLktPpW9YGg59KZkR4RCbhdecPzYFzWLxMzeFaouZbNpxJji51HWDWyWQaVl/", image: "/assets/workshop/pulido-hellcat.jpg" },
+  { platform: 'facebook', date: "29 nov 2026", title: "Trabajo del taller", url: "https://facebook.com/61585396411916/posts/pfbid02iinMj5PWdPGp8Ar1SfVfZXKuLC42uDtimuTFtTmTTatkpQuAbtr1yAWxJed4eKKal/", image: "https://scontent-sjc3-1.xx.fbcdn.net/v/t39.30808-6/928606903_122155893903179880_4392822422131319912_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1800&ctp=p600x600&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QHyhJnxS7rwQ7kNvwHbBakZ&_nc_oc=AdqHAkIs4XUspHlfOzKIICUg4WDPGTilM3-LzSqdrD72_7VDCPPhuzzSC2W8CJtdETRFkdHc8wJ_Vv8asgOQoZML&_nc_zt=23&_nc_ht=scontent-sjc3-1.xx&_nc_gid=oFqAxgCTFZu96aELRhYF7g&_nc_ss=7930f&oh=00_AQVj7vPdxvUdMaaUs2vUeV5mBFLEBgXosMfx-gB82iryAA&oe=6B29DFD4" },
+  { platform: 'facebook', date: "29 nov 2026", title: "Trabajo del taller", url: "https://facebook.com/61585396411916/posts/pfbid0kKcUaZp7B4d1rDUHHhfSHuSCUADHtjA6a4V7HyjKDPSKwt2GAeU4kSi3FJduoge2l/", image: "https://scontent-sjc6-1.xx.fbcdn.net/v/t39.30808-6/936376825_122155893465179880_6681750777463699202_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1800&ctp=p600x600&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=EwVQNK1GdTgQ7kNvwHzfJO9&_nc_oc=AdqGgizbVM8BUONKw8jZq6Qw86YjS9vP_feQ7S6i0s1OHyMsOBjbaM3p-USclkaU8p0wkaOgr6kLqr829iqPJeuY&_nc_zt=23&_nc_ht=scontent-sjc6-1.xx&_nc_gid=tXl-1Ob6GbMymr3d_Pzhqw&_nc_ss=7930f&oh=00_AQXCC18T-Ociz9hthABGHonBwDAWBo0F6-L-RfjCb-0iog&oe=6B29F86E" },
+  { platform: 'instagram', date: "29 nov 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DgV0U0WSjtF/", image: "https://www.instagram.com/p/DgV0U0WSjtF/media/?size=l" },
+  { platform: 'instagram', date: "29 nov 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DgV0Ql1yiMR/", image: "https://www.instagram.com/p/DgV0Ql1yiMR/media/?size=l" },
+  { platform: 'instagram', date: "29 nov 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DgV0JWfy3VK/", image: "https://www.instagram.com/p/DgV0JWfy3VK/media/?size=l" },
+  { platform: 'instagram', date: "29 nov 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DgVz-3syLzi/", image: "https://www.instagram.com/p/DgVz-3syLzi/media/?size=l" },
+  { platform: 'instagram', date: "29 nov 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DgVz6jgS8pf/", image: "https://www.instagram.com/p/DgVz6jgS8pf/media/?size=l" },
+  { platform: 'instagram', date: "29 nov 2026", title: "¿Tu carro necesita pintura, carrocería o pulido?", url: "https://www.instagram.com/p/DgVzzRASDCu/", image: "https://www.instagram.com/p/DgVzzRASDCu/media/?size=l" },
+  { platform: 'instagram', date: "29 nov 2026", title: "¿Tu carro necesita pintura, carrocería o pulido?", url: "https://www.instagram.com/p/DgVzf0QygxR/", image: "https://www.instagram.com/p/DgVzf0QygxR/media/?size=l" },
+  { platform: 'instagram', date: "11 oct 2026", title: "✨ **¡Dale a tu carro el brillo y la protección que merece!** ✨", url: "https://www.instagram.com/p/DeWMkuoIJeb/", image: "https://www.instagram.com/p/DeWMkuoIJeb/media/?size=l" },
+  { platform: 'instagram', date: "29 sep 2026", title: "📍¿No sabes cómo llegar a nuestro taller? Aquí te mostramos el ca", url: "https://www.instagram.com/reel/Dd4OZEWKWTg/", image: "https://www.instagram.com/p/Dd4OZEWKWTg/media/?size=l" },
+  { platform: 'instagram', date: "26 sep 2026", title: "Bronco 2023", url: "https://www.instagram.com/p/Ddw1vKVHy6T/", image: "https://www.instagram.com/p/Ddw1vKVHy6T/media/?size=l" },
+  { platform: 'instagram', date: "26 sep 2026", title: "Cambio de color completo ✨", url: "https://www.instagram.com/p/Ddw0fI1nx39/", image: "https://www.instagram.com/p/Ddw0fI1nx39/media/?size=l" },
+  { platform: 'instagram', date: "26 sep 2026", title: "🔧✨ Defensa reparada, pintada y pulida en esta Traverse. También", url: "https://www.instagram.com/reel/DdvoBiJqr2N/", image: "https://www.instagram.com/p/DdvoBiJqr2N/media/?size=l" },
+  { platform: 'instagram', date: "26 sep 2026", title: "Lastima que solo quiso el puro cofre😤", url: "https://www.instagram.com/p/DdvngMglSIV/", image: "https://www.instagram.com/p/DdvngMglSIV/media/?size=l" },
+  { platform: 'instagram', date: "26 sep 2026", title: "🔧✨ ¡De regreso como nuevo!", url: "https://www.instagram.com/p/Ddvm1jRFQMZ/", image: "https://www.instagram.com/p/Ddvm1jRFQMZ/media/?size=l" },
+  { platform: 'instagram', date: "22 sep 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DdncgcBjjf-/", image: "https://www.instagram.com/p/DdncgcBjjf-/media/?size=l" },
+  { platform: 'instagram', date: "22 sep 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DdmNzo-xExt/", image: "https://www.instagram.com/p/DdmNzo-xExt/media/?size=l" },
+  { platform: 'instagram', date: "22 sep 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DdmMefiKxyE/", image: "https://www.instagram.com/p/DdmMefiKxyE/media/?size=l" },
+  { platform: 'facebook', date: "18 sep 2026", title: "Trabajo del taller", url: "https://facebook.com/reel/1397078455278551/", image: "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/813650441_17937231453364740_6587946247668902474_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=ZhjaZjngZRIQ7kNvwH3RIjn&_nc_oc=AdqsrfqKOJS96YY7avHuNiu17Pjk9cesoovGnpW5JVelGrCeJWqMIOvcwIJNNwZ3jz8rRYLq00hGpQ6KtdWHiR5y&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=-oF-s3GDFRmVvUSDj7r9nQ&_nc_ss=7930f&oh=00_AQXv5T_yNfe3h0pEJaItTMx4ZV4Jd8gUgqjABbImXivIWw&oe=6B29DFEE" },
+  { platform: 'instagram', date: "18 sep 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DdcHhNfKDvh/", image: "https://www.instagram.com/p/DdcHhNfKDvh/media/?size=l" },
+  { platform: 'instagram', date: "18 sep 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DdbzI2TRE2B/", image: "https://www.instagram.com/p/DdbzI2TRE2B/media/?size=l" },
+  { platform: 'facebook', date: "18 sep 2026", title: "Servicio a domicilio Nogales", url: "https://facebook.com/reel/2602009923580345/", image: "https://scontent-iad3-2.xx.fbcdn.net/v/t51.82787-15/813976631_17937154971364740_3189491003750292038_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=hgSlhYg4-gcQ7kNvwHuQr0v&_nc_oc=AdrRKnb-v_gMOJiXlRpoIeToRPfAlegzSWtptOR3s_W5yDuhGEMpsj0I78jkm8eqLbKYFLKJyXV9R-sPabJw2usB&_nc_zt=23&_nc_ht=scontent-iad3-2.xx&_nc_gid=H2OdkvNwy9Pwnphh6l6WrQ&_nc_ss=7930f&oh=00_AQU5jNjrERajJ0rO5XmBtRR-_koNYdheiafoVZeI3uObNw&oe=6B29F529" },
+  { platform: 'instagram', date: "17 sep 2026", title: "Servicio a domicilio Nogales", url: "https://www.instagram.com/reel/Ddajvz7qNT6/", image: "https://www.instagram.com/p/Ddajvz7qNT6/media/?size=l" },
+  { platform: 'instagram', date: "16 sep 2026", title: "Taller de Carrocería y Pintura | Nogales, Sonora", url: "https://www.instagram.com/p/DdV0bdWG6WP/", image: "https://www.instagram.com/p/DdV0bdWG6WP/media/?size=l" },
+  { platform: 'instagram', date: "16 sep 2026", title: "Ay quedo", url: "https://www.instagram.com/reel/DdVueojqg7K/", image: "https://www.instagram.com/p/DdVueojqg7K/media/?size=l" },
+  { platform: 'instagram', date: "16 sep 2026", title: "Me pongo nervioso con la gente❌️", url: "https://www.instagram.com/reel/DdVsdfDqRJm/", image: "https://www.instagram.com/p/DdVsdfDqRJm/media/?size=l" },
+  { platform: 'instagram', date: "15 sep 2026", title: "Taller de Carrocería y Pintura | Nogales, Sonora", url: "https://www.instagram.com/p/DdUmjtsH3zj/", image: "https://www.instagram.com/p/DdUmjtsH3zj/media/?size=l" },
+  { platform: 'instagram', date: "15 sep 2026", title: "Taller de Carrocería y Pintura | Nogales Sonora", url: "https://www.instagram.com/reel/DdUL6Q4Ro0_/", image: "https://www.instagram.com/p/DdUL6Q4Ro0_/media/?size=l" },
+  { platform: 'facebook', date: "14 sep 2026", title: "¿Tu carro se ve cansado, opaco o con la defensa raspada? 😮‍💨 Así", url: "https://facebook.com/61585396411916/posts/pfbid0uzWrfU8bHCsFsyAp9iBBoG1DTzg3yNQnskk5SsEhvAqVGbE5pfXXJL7XZEoYrXtVl/", image: "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/810659415_122145216105179880_1500943909952338017_n.jpg?stp=dst-jpg_tt6&cstp=mx1153x2048&ctp=p600x600&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=T0DRmZVgpnUQ7kNvwGF4pzw&_nc_oc=AdpJYHaL4XbUAPahamIBLA5J3mDnjcJj8ebc7Fvx4wP2keyuPV5fia0TG1qkt50M18gY6H9a7jCzJMwYyzojYzFo&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=DOckS2BNlGRUtupqgVTrKw&_nc_ss=7930f&oh=00_AQXQ0ZWDDgQ-bX6vPt-HAbTdAa59tXAgSZYB4YqvssWUFA&oe=6B29DDF3" },
+  { platform: 'instagram', date: "28 ago 2026", title: "🚨PULIDO PROFESIONAL + NANO CERÁMICA CON  GRAFENO🚨", url: "https://www.instagram.com/p/DcmiZozgZ4o/", image: "https://www.instagram.com/p/DcmiZozgZ4o/media/?size=l" },
+  { platform: 'facebook', date: "26 ago 2026", title: "📍 Servicio profesional en Nogales. 📩 Cotizaciones sin compromiso", url: "https://facebook.com/reel/2540236523120399/", image: "https://scontent-den2-1.xx.fbcdn.net/v/t15.5256-10/785233860_1959440104741163_1428850719046606362_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=596eb7&_nc_ohc=2GT4D7QOhEEQ7kNvwFrI3xY&_nc_oc=AdqZxzeVlospJEc9tp2zoru6Xc_YP6yYzn149_zUAVRj3NFv56ltDl-vn6BblIo5e9RR9NS4la8bj_zReR-XzsKw&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=oJ-wVJQ1fCMLKVOFX9jX0w&_nc_ss=7930f&oh=00_AQVr7tt6XwZqhmw2t2bGCK_cfUK7D295SZRSK8n_dY9lFg&oe=6B29CF83" },
+  { platform: 'instagram', date: "12 ago 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/Db-Dr7ZuVw9/", image: "https://www.instagram.com/p/Db-Dr7ZuVw9/media/?size=l" },
+  { platform: 'instagram', date: "12 ago 2026", title: "Taller De Carroceria y Pintura", url: "https://www.instagram.com/p/Db96oW-FA-I/", image: "https://www.instagram.com/p/Db96oW-FA-I/media/?size=l" },
+  { platform: 'instagram', date: "12 ago 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/Db9ESm_KFcD/", image: "https://www.instagram.com/p/Db9ESm_KFcD/media/?size=l" },
+  { platform: 'instagram', date: "12 ago 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/Db8asRFRijb/", image: "https://www.instagram.com/p/Db8asRFRijb/media/?size=l" },
+  { platform: 'instagram', date: "11 ago 2026", title: "📍Cualquier golpe, corrosión o reparación adicional se cotiza por", url: "https://www.instagram.com/reel/Db6R0ELqTHM/", image: "https://www.instagram.com/p/Db6R0ELqTHM/media/?size=l" },
+  { platform: 'instagram', date: "11 ago 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/Db6RsO5qlPI/", image: "https://www.instagram.com/p/Db6RsO5qlPI/media/?size=l" },
+  { platform: 'instagram', date: "11 ago 2026", title: "🚨Buenas tardes! Así es, el servicio incluye el pulido para elimi", url: "https://www.instagram.com/reel/Db5G4IqqmaW/", image: "https://www.instagram.com/p/Db5G4IqqmaW/media/?size=l" },
+  { platform: 'instagram', date: "11 ago 2026", title: "📍Cualquier golpe, corrosión o reparación adicional se cotiza por", url: "https://www.instagram.com/reel/Db5GhkWKqf3/", image: "https://www.instagram.com/p/Db5GhkWKqf3/media/?size=l" },
+  { platform: 'instagram', date: "11 ago 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/Db5GanRqwy_/", image: "https://www.instagram.com/p/Db5GanRqwy_/media/?size=l" },
+  { platform: 'instagram', date: "11 ago 2026", title: "Taller de Carrocería", url: "https://www.instagram.com/reel/Db5FTyPK6IL/", image: "https://www.instagram.com/p/Db5FTyPK6IL/media/?size=l" },
+  { platform: 'instagram', date: "8 ago 2026", title: "Taller de Carrocería Genesis", url: "https://www.instagram.com/p/Dbyp_oaDX7_/", image: "https://www.instagram.com/p/Dbyp_oaDX7_/media/?size=l" },
+  { platform: 'instagram', date: "7 ago 2026", title: "🚕🔥 ¡PROMOCIÓN ESPECIAL PARA TAXIS!", url: "https://www.instagram.com/p/DbwHKPjn5IO/", image: "https://www.instagram.com/p/DbwHKPjn5IO/media/?size=l" },
+  { platform: 'instagram', date: "7 ago 2026", title: "Una Chevrolet Colorado que no pasa desapercibida. 🔥💨", url: "https://www.instagram.com/reel/DbwFtaMK0MF/", image: "https://www.instagram.com/p/DbwFtaMK0MF/media/?size=l" },
+  { platform: 'instagram', date: "30 jul 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DbbU0PPKSzX/", image: "https://www.instagram.com/p/DbbU0PPKSzX/media/?size=l" },
+  { platform: 'instagram', date: "27 jul 2026", title: "No hubo tiempo de calentar. Empezamos la semana al chingazo🚨", url: "https://www.instagram.com/reel/DbUozyVKfU9/", image: "https://www.instagram.com/p/DbUozyVKfU9/media/?size=l" },
+  { platform: 'instagram', date: "27 jul 2026", title: "Así fue el proceso de este Chevrolet Malibu: desde la reparación", url: "https://www.instagram.com/reel/DbUnL_OqvBT/", image: "https://www.instagram.com/p/DbUnL_OqvBT/media/?size=l" },
+  { platform: 'instagram', date: "27 jul 2026", title: "Taller de Carrocería y Pintura", url: "https://www.instagram.com/p/DbSYRs2Djmd/", image: "https://www.instagram.com/p/DbSYRs2Djmd/media/?size=l" },
+  { platform: 'instagram', date: "24 jul 2026", title: "¿Tu carro perdió el brillo? ¿Tiene golpes, rayones o una pintura", url: "https://www.instagram.com/p/DbKtDr-FZxs/", image: "https://www.instagram.com/p/DbKtDr-FZxs/media/?size=l" },
+  { platform: 'instagram', date: "24 jul 2026", title: "Otro proyecto entregado", url: "https://www.instagram.com/reel/DbKrchpqebG/", image: "https://www.instagram.com/p/DbKrchpqebG/media/?size=l" },
+  { platform: 'facebook', date: "23 jul 2026", title: "Restauramos la presencia de tu vehículo. Calidad, precisión y at", url: "https://facebook.com/61585396411916/posts/pfbid0vhFXtJHdQ9hW3CmLivFKfe5Pr7iGWnfsLPgnXsYAs1xzCjZXTTf3s8EM4t3KAtCAl/", image: "https://scontent-atl3-1.xx.fbcdn.net/v/t39.30808-6/753557054_122138186223179880_5305314091051904915_n.jpg?stp=dst-jpg_tt6&cstp=mx1153x2048&ctp=p600x600&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=Bif18fK8c0wQ7kNvwFAR1jX&_nc_oc=Adq1V77UXjfM5EYwailsA89NxUo0dkxJgBbfAK0lVaYxHVL7SPpIzkISZAhH3XocoT7CPW_x2oKXTpIk_Kc3-0xt&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=d1qW8NPrk0ZrudShb2CYVQ&_nc_ss=7930f&oh=00_AQU5g8u52tzC1GaxsIkxTYwzR0MPnE16IwUUgLzelAqutA&oe=6B29F4DA" },
+  { platform: 'instagram', date: "20 jul 2026", title: "Taller de Carrocería y Pintura", url: "https://www.instagram.com/p/DbAhhlulTN-/", image: "https://www.instagram.com/p/DbAhhlulTN-/media/?size=l" },
+  { platform: 'instagram', date: "17 jul 2026", title: "¡Dale a tu auto el cuidado que se merece en Taller de Carrocería", url: "https://www.instagram.com/reel/Da658RVKtii/", image: "https://www.instagram.com/p/Da658RVKtii/media/?size=l" },
+  { platform: 'instagram', date: "17 jul 2026", title: "¡Dale a tu auto el cuidado que se merece en Taller de Carrocería", url: "https://www.instagram.com/p/Da6411Ll171/", image: "https://www.instagram.com/p/Da6411Ll171/media/?size=l" },
+  { platform: 'instagram', date: "11 jul 2026", title: "¡Dale a tu auto el cuidado que se merece en Taller de Carrocería", url: "https://www.instagram.com/reel/Dap-AvWRoN_/", image: "https://www.instagram.com/p/Dap-AvWRoN_/media/?size=l" },
+  { platform: 'instagram', date: "9 jul 2026", title: "✅ Carrocería y Pintura:", url: "https://www.instagram.com/p/DamDK1Wx2Wl/", image: "https://www.instagram.com/p/DamDK1Wx2Wl/media/?size=l" },
+  { platform: 'instagram', date: "8 jul 2026", title: "¿Por qué elegirnos?", url: "https://www.instagram.com/p/DaiPCXJqst4/", image: "https://www.instagram.com/p/DaiPCXJqst4/media/?size=l" },
+  { platform: 'instagram', date: "7 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/Dagpjf1Kz1Q/", image: "https://www.instagram.com/p/Dagpjf1Kz1Q/media/?size=l" },
+  { platform: 'instagram', date: "4 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaXSnZ4KD78/", image: "https://www.instagram.com/p/DaXSnZ4KD78/media/?size=l" },
+  { platform: 'instagram', date: "4 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaXR5NNKySj/", image: "https://www.instagram.com/p/DaXR5NNKySj/media/?size=l" },
+  { platform: 'instagram', date: "3 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaV9PImqiVr/", image: "https://www.instagram.com/p/DaV9PImqiVr/media/?size=l" },
+  { platform: 'instagram', date: "3 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaV8nDsK6hL/", image: "https://www.instagram.com/p/DaV8nDsK6hL/media/?size=l" },
+  { platform: 'instagram', date: "2 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaUauNwuov9/", image: "https://www.instagram.com/p/DaUauNwuov9/media/?size=l" },
+  { platform: 'instagram', date: "2 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaUakHgOvNN/", image: "https://www.instagram.com/p/DaUakHgOvNN/media/?size=l" },
+  { platform: 'instagram', date: "2 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaUaWwCOSO1/", image: "https://www.instagram.com/p/DaUaWwCOSO1/media/?size=l" },
+  { platform: 'instagram', date: "2 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaUaSaTOvXu/", image: "https://www.instagram.com/p/DaUaSaTOvXu/media/?size=l" },
+  { platform: 'instagram', date: "2 jul 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaUaMG_uMU8/", image: "https://www.instagram.com/p/DaUaMG_uMU8/media/?size=l" },
+  { platform: 'instagram', date: "2 jul 2026", title: "🔧 Nuestros Servicios", url: "https://www.instagram.com/reel/DaTwbrIqiq4/", image: "https://www.instagram.com/p/DaTwbrIqiq4/media/?size=l" },
+  { platform: 'instagram', date: "27 jun 2026", title: "✨ Corrección de pintura profesional en Tesla ✨", url: "https://www.instagram.com/reel/DaGaEy2FYbV/", image: "https://www.instagram.com/p/DaGaEy2FYbV/media/?size=l" },
+  { platform: 'instagram', date: "27 jun 2026", title: "✨ Corrección de pintura profesional en Tesla ✨", url: "https://www.instagram.com/reel/DaGWQAiqQqG/", image: "https://www.instagram.com/p/DaGWQAiqQqG/media/?size=l" },
+  { platform: 'instagram', date: "25 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DaB5sK-qvlZ/", image: "https://www.instagram.com/p/DaB5sK-qvlZ/media/?size=l" },
+  { platform: 'facebook', date: "24 jun 2026", title: "Corrección de pintura | Pulidos | Recubrimientos | Restauración", url: "https://facebook.com/reel/2265064504235078/", image: "https://scontent-mia3-2.xx.fbcdn.net/v/t15.5256-10/730171424_1001631175954568_208070224799685978_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=596eb7&_nc_ohc=f88qA04RzjoQ7kNvwFx7RHA&_nc_oc=AdoaAi146ol8v9_01eA7Uk6Rqq6AgrPAjzl5EMnEpCMPBrFWwOkecTfm5m8uvocALAF4pGJy-jumcekXzgEOlOM1&_nc_zt=23&_nc_ht=scontent-mia3-2.xx&_nc_gid=QWqC4fBtzhz6OcokI9ij3g&_nc_ss=7930f&oh=00_AQVGGS_ddaFRHOmGiyPbw8KTWxI0B4ggg9R_ktD2cgdA5g&oe=6B29D362" },
+  { platform: 'instagram', date: "23 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZ7p2vUxOv4/", image: "https://www.instagram.com/p/DZ7p2vUxOv4/media/?size=l" },
+  { platform: 'instagram', date: "23 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZ7Z0m-RqWS/", image: "https://www.instagram.com/p/DZ7Z0m-RqWS/media/?size=l" },
+  { platform: 'instagram', date: "23 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZ7WU3kRZMi/", image: "https://www.instagram.com/p/DZ7WU3kRZMi/media/?size=l" },
+  { platform: 'instagram', date: "20 jun 2026", title: "🎉 ¡PROMOCIÓN ESPECIAL DEL DÍA DEL PADRE! 👨‍🔧🚗", url: "https://www.instagram.com/reel/DZ1fh18qI8m/", image: "https://www.instagram.com/p/DZ1fh18qI8m/media/?size=l" },
+  { platform: 'instagram', date: "20 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZ1dLpVqukd/", image: "https://www.instagram.com/p/DZ1dLpVqukd/media/?size=l" },
+  { platform: 'instagram', date: "18 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZumZt6RHil/", image: "https://www.instagram.com/p/DZumZt6RHil/media/?size=l" },
+  { platform: 'instagram', date: "15 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZoY7cAKQf1/", image: "https://www.instagram.com/p/DZoY7cAKQf1/media/?size=l" },
+  { platform: 'instagram', date: "13 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/p/DZjX664jsMJ/", image: "https://www.instagram.com/p/DZjX664jsMJ/media/?size=l" },
+  { platform: 'instagram', date: "13 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/p/DZhS9iTE_w4/", image: "https://www.instagram.com/p/DZhS9iTE_w4/media/?size=l" },
+  { platform: 'instagram', date: "12 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZgvBNdKbIC/", image: "https://www.instagram.com/p/DZgvBNdKbIC/media/?size=l" },
+  { platform: 'instagram', date: "11 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZdSeRLKcq5/", image: "https://www.instagram.com/p/DZdSeRLKcq5/media/?size=l" },
+  { platform: 'instagram', date: "10 jun 2026", title: "Detallado y Restauración Automotriz Profesional | Polish, Recubr", url: "https://www.instagram.com/reel/DZb4oRxOD2B/", image: "https://www.instagram.com/p/DZb4oRxOD2B/media/?size=l" },
+  { platform: 'instagram', date: "10 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZb3O28uJAS/", image: "https://www.instagram.com/p/DZb3O28uJAS/media/?size=l" },
+  { platform: 'instagram', date: "9 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZZDjMQK21i/", image: "https://www.instagram.com/p/DZZDjMQK21i/media/?size=l" },
+  { platform: 'instagram', date: "9 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/p/DZY8tg7F83p/", image: "https://www.instagram.com/p/DZY8tg7F83p/media/?size=l" },
+  { platform: 'instagram', date: "9 jun 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DZY7aowqXul/", image: "https://www.instagram.com/p/DZY7aowqXul/media/?size=l" },
+  { platform: 'instagram', date: "9 jun 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DZY7OMIqpV1/", image: "https://www.instagram.com/p/DZY7OMIqpV1/media/?size=l" },
+  { platform: 'instagram', date: "4 jun 2026", title: "🛻 Dale a tu pickup la protección que merece", url: "https://www.instagram.com/p/DZLBt-QkXCz/", image: "https://www.instagram.com/p/DZLBt-QkXCz/media/?size=l" },
+  { platform: 'instagram', date: "3 jun 2026", title: "💎 Mercedes-Benz GLE AMG", url: "https://www.instagram.com/reel/DZJ5WfFObYg/", image: "https://www.instagram.com/p/DZJ5WfFObYg/media/?size=l" },
+  { platform: 'instagram', date: "3 jun 2026", title: "💎 Mercedes-Benz GLE AMG", url: "https://www.instagram.com/reel/DZJr2GQKqoL/", image: "https://www.instagram.com/p/DZJr2GQKqoL/media/?size=l" },
+  { platform: 'facebook', date: "27 may 2026", title: "Detallado y Restauración Automotriz Profesional | Polish, Recubr", url: "https://facebook.com/reel/1508427654292388/", image: "https://scontent-mia5-2.xx.fbcdn.net/v/t15.5256-10/708042493_26721941507476352_6558373770153433060_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=SuATa28Xrb0Q7kNvwGN5qL1&_nc_oc=AdokNQGViKrnUrO9fleei476SX72YF9n4a9xNBnxkgm6Nsu6NvpMO9zeYSyy7szI0aeUWhLp0_MCkqwH-4yDC35v&_nc_zt=23&_nc_ht=scontent-mia5-2.xx&_nc_gid=MHbXXR4E7-NQWuBeRayz9Q&_nc_ss=7930f&oh=00_AQUXPE7a1qztsiSsJmLW-rOo1XEfLoqqK4Vv60BiTP0Y8w&oe=6B29F999" },
+  { platform: 'instagram', date: "27 may 2026", title: "🚘🎨 ¿Golpes, rayones o piezas dañadas?", url: "https://www.instagram.com/reel/DY3HtTKKihB/", image: "https://www.instagram.com/p/DY3HtTKKihB/media/?size=l" },
+  { platform: 'instagram', date: "23 may 2026", title: "Silverado 95’ 💙", url: "https://www.instagram.com/reel/DYr9-M4RCtA/", image: "https://www.instagram.com/p/DYr9-M4RCtA/media/?size=l" },
+  { platform: 'instagram', date: "19 may 2026", title: "Detallado y Restauración Automotriz Profesional | Polish, Recubr", url: "https://www.instagram.com/p/DYi5V2aKSvb/", image: "https://www.instagram.com/p/DYi5V2aKSvb/media/?size=l" },
+  { platform: 'instagram', date: "18 may 2026", title: "Gracias a quienes regresan y siguen confiando en nuestro trabajo", url: "https://www.instagram.com/reel/DYgi5Jgu_A2/", image: "https://www.instagram.com/p/DYgi5Jgu_A2/media/?size=l" },
+  { platform: 'instagram', date: "9 may 2026", title: "✨ Toyota Corolla 2022 Blanco ✨", url: "https://www.instagram.com/reel/DYH2-u6jtWD/", image: "https://www.instagram.com/p/DYH2-u6jtWD/media/?size=l" },
+  { platform: 'instagram', date: "24 abr 2026", title: "No es perfección es evolución. Se falla, pero no se repite⏱️💎", url: "https://www.instagram.com/reel/DXig_HTqipd/", image: "https://www.instagram.com/p/DXig_HTqipd/media/?size=l" },
+  { platform: 'instagram', date: "23 abr 2026", title: "¿Quieres que tu carro voltee miradas? 👀🔥", url: "https://www.instagram.com/reel/DXeqaH-Kw1u/", image: "https://www.instagram.com/p/DXeqaH-Kw1u/media/?size=l" },
+  { platform: 'instagram', date: "20 abr 2026", title: "De opaco a espejo 🔥✨", url: "https://www.instagram.com/reel/DXX-3jeKdM8/", image: "https://www.instagram.com/p/DXX-3jeKdM8/media/?size=l" },
+  { platform: 'instagram', date: "20 abr 2026", title: "Beyond Gloss", url: "https://www.instagram.com/reel/DXXLHwYx9xN/", image: "https://www.instagram.com/p/DXXLHwYx9xN/media/?size=l" },
+  { platform: 'instagram', date: "17 abr 2026", title: "“Sin palabras, solo hechos.”", url: "https://www.instagram.com/reel/DXP2891KRh8/", image: "https://www.instagram.com/p/DXP2891KRh8/media/?size=l" },
+  { platform: 'instagram', date: "17 abr 2026", title: "Brillando como debe ✨", url: "https://www.instagram.com/reel/DXP0mesKhwy/", image: "https://www.instagram.com/p/DXP0mesKhwy/media/?size=l" },
+  { platform: 'instagram', date: "17 abr 2026", title: "Nissan Sentra 2015 listo para brillar como nunca ✨🔥Aplicamos rec", url: "https://www.instagram.com/reel/DXPyphkqVqc/", image: "https://www.instagram.com/p/DXPyphkqVqc/media/?size=l" },
+  { platform: 'instagram', date: "7 abr 2026", title: "Prestige in motion🔝💎💎", url: "https://www.instagram.com/reel/DW1_KNUDEkD/", image: "https://www.instagram.com/p/DW1_KNUDEkD/media/?size=l" },
+  { platform: 'instagram', date: "2 abr 2026", title: "⚠️ Cuidados Vitales", url: "https://www.instagram.com/p/DWp96qzCupj/", image: "https://www.instagram.com/p/DWp96qzCupj/media/?size=l" },
+  { platform: 'instagram', date: "16 mar 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DV9IlcJEQhw/", image: "https://www.instagram.com/p/DV9IlcJEQhw/media/?size=l" },
+  { platform: 'instagram', date: "16 mar 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DV9IXYhEYuV/", image: "https://www.instagram.com/p/DV9IXYhEYuV/media/?size=l" },
+  { platform: 'instagram', date: "16 mar 2026", title: "Detallado y Restauración Automotriz Profesional | Polish, Recubr", url: "https://www.instagram.com/reel/DV9Gb5akZaG/", image: "https://www.instagram.com/p/DV9Gb5akZaG/media/?size=l" },
+  { platform: 'instagram', date: "16 mar 2026", title: "Se reconoce el aporte de conocimiento y trabajo realizado", url: "https://www.instagram.com/reel/DV9GQ12kRuu/", image: "https://www.instagram.com/p/DV9GQ12kRuu/media/?size=l" },
+  { platform: 'instagram', date: "16 mar 2026", title: "Por qué elegir Acabado Superior?", url: "https://www.instagram.com/reel/DV9FzOwkT7-/", image: "https://www.instagram.com/p/DV9FzOwkT7-/media/?size=l" },
+  { platform: 'facebook', date: "16 mar 2026", title: "✅ Pulido de corrección (Elimina rayones y opacidad). ✅ Recubrimi", url: "https://facebook.com/reel/1230344242590444/", image: "https://scontent-mia5-1.xx.fbcdn.net/v/t15.5256-10/895648878_4611970872410867_6899149154037292022_n.avif?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=eCTx0A1KSnIQ7kNvwH-mVNi&_nc_oc=AdoVY3YJGLYLQmSc1kIV7n8jr0RNTQHikassvgXLsP4A1un4TnrdAymfvApRPoeR8ro3OD546gcfukEtpywVgsj9&_nc_zt=23&_nc_ht=scontent-mia5-1.xx&_nc_gid=CjGN3pwHDvGiC04RZ7M5-A&_nc_ss=7930f&oh=00_AQVkA2lj7TInALFLx1c0kBoNgW-c7n38WJEsW7CgB1sEpw&oe=6B29CF83" },
+  { platform: 'instagram', date: "15 mar 2026", title: "Acabado Superior", url: "https://www.instagram.com/reel/DV7TxBUCpLo/", image: "https://www.instagram.com/p/DV7TxBUCpLo/media/?size=l" },
+  { platform: 'instagram', date: "9 mar 2026", title: "Acabado Superior: Estética Automotriz. ✨", url: "https://www.instagram.com/reel/DVrjs44EgVs/", image: "https://www.instagram.com/p/DVrjs44EgVs/media/?size=l" },
+  { platform: 'instagram', date: "1 mar 2026", title: "Espejo real. Aquí no ocupamos filtros de Instagram. 💎", url: "https://www.instagram.com/reel/DVXaaxQioVh/", image: "https://www.instagram.com/p/DVXaaxQioVh/media/?size=l" },
+  { platform: 'instagram', date: "1 mar 2026", title: "Resaltando. 🚩", url: "https://www.instagram.com/reel/DVXZPEFioJQ/", image: "https://www.instagram.com/p/DVXZPEFioJQ/media/?size=l" },
+  { platform: 'instagram', date: "1 mar 2026", title: "Negro profundo. Así se ve cuando se hace bien.📈🖤", url: "https://www.instagram.com/reel/DVXYiq7CraB/", image: "https://www.instagram.com/p/DVXYiq7CraB/media/?size=l" },
+  { platform: 'instagram', date: "1 mar 2026", title: "Detalles que marcan la diferencia🔝", url: "https://www.instagram.com/p/DVXVhPPlx2J/", image: "https://www.instagram.com/p/DVXVhPPlx2J/media/?size=l" },
+  { platform: 'instagram', date: "1 mar 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DVWOY5nkRec/", image: "https://www.instagram.com/p/DVWOY5nkRec/media/?size=l" },
+  { platform: 'instagram', date: "28 feb 2026", title: "Muchos pulen, pero en los acabados están los niveles. 💎✨", url: "https://www.instagram.com/reel/DVUTZtokXT1/", image: "https://www.instagram.com/p/DVUTZtokXT1/media/?size=l" },
+  { platform: 'instagram', date: "19 feb 2026", title: "Renovación total para este Kia Optima. 💎🖤", url: "https://www.instagram.com/p/DU95ih-jvk8/", image: "https://www.instagram.com/p/DU95ih-jvk8/media/?size=l" },
+  { platform: 'instagram', date: "7 feb 2026", title: "!Mazda 6 Soul Red renovado! ✨", url: "https://www.instagram.com/p/DUfDFfNF3p0/", image: "https://www.instagram.com/p/DUfDFfNF3p0/media/?size=l" },
+  { platform: 'instagram', date: "4 feb 2026", title: "¿Por qué elegir Acabado Superior?", url: "https://www.instagram.com/p/DUXhClLjlrc/", image: "https://www.instagram.com/p/DUXhClLjlrc/media/?size=l" },
+  { platform: 'facebook', date: "29 ene 2026", title: "Elimina imperfecciones y recupera el tono original. Nuestro proc", url: "https://facebook.com/61585396411916/posts/pfbid02bhyYDNe8HnxLEe2yySAQZRs554n8AfAYffDsrXQAxDHNVZw8myyhQwwksRwYvTM8l/", image: "https://scontent-sjc3-1.xx.fbcdn.net/v/t39.30808-6/622409755_122111947527179880_5707508308206820353_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx720x960&ctp=p600x600&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=_7zVQeRWTJ4Q7kNvwEsG6xa&_nc_oc=AdqgGHS0IpAbAmySJLyILELJ0FHXVCfFBKA_UjhMvBczWciG6-j1qFAntMV5P1QCCwtIGb5Tu44i0MLw_jPiSsgU&_nc_zt=23&_nc_ht=scontent-sjc3-1.xx&_nc_gid=5Z_HcHQYvJU2lTAULxGjwA&_nc_ss=7930f&oh=00_AQUDzxsN6Q9MhFCT8m3wIGLhiYuyICIjRoqCvX3MNgFIdQ&oe=6B29E1A0" },
+  { platform: 'instagram', date: "29 ene 2026", title: "¿Por qué elegir Acabado Superior?", url: "https://www.instagram.com/reel/DUG14WakdP4/", image: "https://www.instagram.com/p/DUG14WakdP4/media/?size=l" },
+  { platform: 'instagram', date: "23 ene 2026", title: "¿Tu auto perdió su brillo original? Nosotros le devolvemos la vi", url: "https://www.instagram.com/p/DT4KXeoF_W3/", image: "https://www.instagram.com/p/DT4KXeoF_W3/media/?size=l" },
+  { platform: 'instagram', date: "20 ene 2026", title: "¡Revive el brillo de tu auto! ✨", url: "https://www.instagram.com/p/DTvqBdSkdFh/", image: "https://www.instagram.com/p/DTvqBdSkdFh/media/?size=l" },
+  { platform: 'instagram', date: "18 ene 2026", title: "POLISH•CERAMICA•SHAMPOO", url: "https://www.instagram.com/reel/DTqSwnNEdl3/", image: "https://www.instagram.com/p/DTqSwnNEdl3/media/?size=l" },
+  { platform: 'instagram', date: "18 ene 2026", title: "POLISH•CERAMICA•SHAMPOO", url: "https://www.instagram.com/reel/DTqSFYgEctW/", image: "https://www.instagram.com/p/DTqSFYgEctW/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DTjuhzFihVe/", image: "https://www.instagram.com/p/DTjuhzFihVe/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DTjuogVCt3h/", image: "https://www.instagram.com/p/DTjuogVCt3h/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DTjukN6CoXc/", image: "https://www.instagram.com/p/DTjukN6CoXc/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DTjukkACkK_/", image: "https://www.instagram.com/p/DTjukkACkK_/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DTjuesSip7E/", image: "https://www.instagram.com/p/DTjuesSip7E/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DTjucY8Clia/", image: "https://www.instagram.com/p/DTjucY8Clia/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/reel/DTjuYBICo15/", image: "https://www.instagram.com/p/DTjuYBICo15/media/?size=l" },
+  { platform: 'instagram', date: "15 ene 2026", title: "“Black on Black 🖤 Golden Hour x Denali”", url: "https://www.instagram.com/reel/DTibM4rEd4o/", image: "https://www.instagram.com/p/DTibM4rEd4o/media/?size=l" },
+  { platform: 'instagram', date: "13 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DTdT1EnFFWJ/", image: "https://www.instagram.com/p/DTdT1EnFFWJ/media/?size=l" },
+  { platform: 'instagram', date: "9 ene 2026", title: "POLISH•CERAMICA•SHAMPOO", url: "https://www.instagram.com/reel/DTTHImtCrYj/", image: "https://www.instagram.com/p/DTTHImtCrYj/media/?size=l" },
+  { platform: 'instagram', date: "8 ene 2026", title: "“💎 ACABADO SUPERIOR", url: "https://www.instagram.com/reel/DTSBxLHCv-n/", image: "https://www.instagram.com/p/DTSBxLHCv-n/media/?size=l" },
+  { platform: 'instagram', date: "8 ene 2026", title: "Trabajo del taller", url: "https://www.instagram.com/p/DTQajJ6CWXs/", image: "https://www.instagram.com/p/DTQajJ6CWXs/media/?size=l" },
+  { platform: 'instagram', date: "8 ene 2026", title: "Aprovechando la lluvia", url: "https://www.instagram.com/reel/DTQZoWBiXHw/", image: "https://www.instagram.com/p/DTQZoWBiXHw/media/?size=l" },
+  { platform: 'facebook', date: "4 ene 2026", title: "De vuelta a la vida 🏁 Restauración total con Polish + Cerámico.", url: "https://facebook.com/reel/864967466505182/", image: "https://scontent-den2-1.xx.fbcdn.net/v/t51.71878-15/610870141_1844086996241665_5256167096167653011_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=Pphg-qdJU8gQ7kNvwGdiKJW&_nc_oc=Adp5ofmiZsevBTjfbIuQ27OLsYPHNKxFl1NyWHXfzidrzmsm3BqzFW6tAnctZtbmaEAMqZpPgIbusMQQzM62GLdW&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=C3V7IYrdyD1xB0uE0SE_Vw&_nc_ss=7930f&oh=00_AQWhWGV2-4_gr5GfyDU_8hiZnejZGY6nkcXg2My2N8w0Lg&oe=6B29E132" },
+  { platform: 'instagram', date: "3 ene 2026", title: "CERÁMICA POLISH ENCERADOS SHAMPOO", url: "https://www.instagram.com/reel/DTEYZoAkUon/", image: "https://www.instagram.com/p/DTEYZoAkUon/media/?size=l" },
+  { platform: 'instagram', date: "31 dic 2025", title: "DALE BRILLO Y PROTECCIÓN A TU INVERSIÓN", url: "https://www.instagram.com/reel/DS8-mDpCk1w/", image: "https://www.instagram.com/p/DS8-mDpCk1w/media/?size=l" },
+  { platform: 'instagram', date: "31 dic 2025", title: "DALE BRILLO Y PROTECCIÓN A TU INVERSIÓN", url: "https://www.instagram.com/reel/DS846axCtOs/", image: "https://www.instagram.com/p/DS846axCtOs/media/?size=l" },
+  { platform: 'instagram', date: "31 dic 2025", title: "“!!!-LIMPIEZA DE CASAS, PATIOS, CISTERNAS Y TINACOS 💦🏡", url: "https://www.instagram.com/reel/DS8BzonihI2/", image: "https://www.instagram.com/p/DS8BzonihI2/media/?size=l" },
+  { platform: 'instagram', date: "25 dic 2025", title: "CERÁMICA•SHAMPOO•POLISH", url: "https://www.instagram.com/reel/DSsk0UBEvXQ/", image: "https://www.instagram.com/p/DSsk0UBEvXQ/media/?size=l" },
+  { platform: 'instagram', date: "24 dic 2025", title: "POLISH•CERAMICA•SHAMPOO", url: "https://www.instagram.com/reel/DSqZwNaEeQT/", image: "https://www.instagram.com/p/DSqZwNaEeQT/media/?size=l" },
+  { platform: 'instagram', date: "20 dic 2025", title: "POLISH•CERAMICA•SHAMPOO", url: "https://www.instagram.com/reel/DSf_BArkTsc/", image: "https://www.instagram.com/p/DSf_BArkTsc/media/?size=l" },
 ];
 
 type MediaType = 'feed' | 'videos' | 'reel' | 'post';
@@ -107,8 +255,8 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'instagram' | 'facebook'>('all');
-  const [openEmbed, setOpenEmbed] = useState<'instagram' | 'facebook' | null>(null);
-  const [albumOpen, setAlbumOpen] = useState(false);
+  const [openEmbed, setOpenEmbed] = useState<'instagram' | 'facebook' | 'tiktok' | null>(null);
+  const [albumCount, setAlbumCount] = useState(12);
   const [albumIndex, setAlbumIndex] = useState<number | null>(null);
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [posts, setPosts] = useState<SocialPostItem[]>(INITIAL_SOCIAL_FEED_POSTS);
@@ -319,11 +467,11 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             {lang === 'es' ? 'Álbum de publicaciones' : 'Posts album'}
           </h3>
           <p className="text-center text-xs text-neutral-300 mb-4">
-            {lang === 'es' ? 'Facebook e Instagram del taller. Toca una publicación para abrirla.' : 'Workshop Instagram and Facebook. Tap a post to open it.'}
+            {lang === 'es' ? 'Facebook, Instagram y TikTok del taller, último año sin repetidas. Toca una publicación para abrirla.' : 'Workshop Facebook, Instagram and TikTok, last year without duplicates. Tap a post to open it.'}
           </p>
 
           {/* Destacadas: dos tarjetas compactas lado a lado, se abren al tocar */}
-          <div className="grid grid-cols-2 gap-3 max-w-[560px] mx-auto">
+          <div className="grid grid-cols-3 gap-3 max-w-[640px] mx-auto">
             <button
               type="button"
               onClick={() => setOpenEmbed(openEmbed === 'facebook' ? null : 'facebook')}
@@ -348,6 +496,20 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                 <span className="truncate">@carroceriaypintura_</span>
               </span>
             </button>
+            <button
+              type="button"
+              onClick={() => setOpenEmbed(openEmbed === 'tiktok' ? null : 'tiktok')}
+              aria-expanded={openEmbed === 'tiktok'}
+              className={`rounded-2xl overflow-hidden border text-left cursor-pointer transition-all ${openEmbed === 'tiktok' ? 'border-white/70' : 'border-white/10 hover:border-white/40'} bg-[#1a1d26]`}
+            >
+              <span className="w-full aspect-square bg-black flex items-center justify-center">
+                <i className="fa-brands fa-tiktok text-5xl text-white" aria-hidden="true"></i>
+              </span>
+              <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
+                <i className="fa-brands fa-tiktok text-xs shrink-0" aria-hidden="true"></i>
+                <span className="truncate">@taller_decarroceria</span>
+              </span>
+            </button>
           </div>
 
           {openEmbed && (
@@ -355,8 +517,8 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               <div className="rounded-2xl overflow-hidden border border-white/10 bg-white shadow-xl">
                 <iframe
                   key={openEmbed}
-                  src={openEmbed === 'instagram' ? IG_POST_EMBED_SRC : FB_PAGE_POST_EMBED_SRC}
-                  title={openEmbed === 'instagram' ? 'Publicación de Instagram de @carroceriaypintura_' : 'Publicación de Facebook de Taller de Carrocería y Pintura'}
+                  src={openEmbed === 'instagram' ? IG_POST_EMBED_SRC : openEmbed === 'tiktok' ? TIKTOK_EMBED_SRC : FB_PAGE_POST_EMBED_SRC}
+                  title={openEmbed === 'instagram' ? 'Publicación de Instagram de @carroceriaypintura_' : openEmbed === 'tiktok' ? 'Video de TikTok de @taller_decarroceria' : 'Publicación de Facebook de Taller de Carrocería y Pintura'}
                   loading="lazy"
                   className="w-full block"
                   style={{ height: '520px', border: 0 }}
@@ -366,13 +528,13 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               </div>
               <div className="flex justify-center gap-2 mt-3">
                 <a
-                  href={openEmbed === 'instagram' ? IG_POST_URL : FB_PAGE_POST_URL}
+                  href={openEmbed === 'instagram' ? IG_POST_URL : openEmbed === 'tiktok' ? TIKTOK_PROFILE_URL : FB_PAGE_POST_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-bold text-xs shadow-md transition-all hover:scale-105 ${openEmbed === 'instagram' ? 'bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600' : 'bg-blue-600 hover:bg-blue-500'}`}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-white font-bold text-xs shadow-md transition-all hover:scale-105 ${openEmbed === 'instagram' ? 'bg-gradient-to-r from-amber-600 via-rose-600 to-purple-600' : openEmbed === 'tiktok' ? 'bg-black border border-white/30 hover:bg-neutral-900' : 'bg-blue-600 hover:bg-blue-500'}`}
                 >
-                  {openEmbed === 'instagram' ? <Instagram className="w-4 h-4" /> : <Facebook className="w-4 h-4" />}
-                  <span>{openEmbed === 'instagram' ? (lang === 'es' ? 'Ver en Instagram' : 'View on Instagram') : (lang === 'es' ? 'Ver en Facebook' : 'View on Facebook')}</span>
+                  {openEmbed === 'instagram' ? <Instagram className="w-4 h-4" /> : openEmbed === 'tiktok' ? <i className="fa-brands fa-tiktok text-sm" aria-hidden="true"></i> : <Facebook className="w-4 h-4" />}
+                  <span>{openEmbed === 'instagram' ? (lang === 'es' ? 'Ver en Instagram' : 'View on Instagram') : openEmbed === 'tiktok' ? (lang === 'es' ? 'Ver en TikTok' : 'View on TikTok') : (lang === 'es' ? 'Ver en Facebook' : 'View on Facebook')}</span>
                 </a>
                 <button
                   type="button"
@@ -392,7 +554,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               <button
                 key={value}
                 type="button"
-                onClick={() => { setLibraryFilter(value); setAlbumIndex(null); }}
+                onClick={() => { setLibraryFilter(value); setAlbumIndex(null); setAlbumCount(12); }}
                 className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${libraryFilter === value ? 'bg-amber-500 text-neutral-950 shadow-md' : 'bg-[#1a1d26] text-neutral-300 hover:text-white border border-white/10'}`}
               >
                 {label}
@@ -401,7 +563,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           </div>
           {(() => {
             const albumItems = SOCIAL_LIBRARY.filter((item) => libraryFilter === 'all' || item.platform === libraryFilter);
-            const visibleItems = albumOpen ? albumItems : albumItems.slice(0, 6);
+            const visibleItems = albumItems.slice(0, albumCount);
             return (
               <>
                 <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5">
@@ -420,15 +582,15 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                     </button>
                   ))}
                 </div>
-                {albumItems.length > 6 && (
+                {albumItems.length > albumCount && (
                   <div className="text-center mt-3">
                     <button
                       type="button"
-                      onClick={() => setAlbumOpen(!albumOpen)}
+                      onClick={() => setAlbumCount(albumCount + 48)}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1d26] border border-white/15 hover:border-amber-500/50 text-white font-bold text-xs cursor-pointer"
                     >
                       <ImageIcon className="w-4 h-4 text-amber-400" />
-                      <span>{albumOpen ? (lang === 'es' ? 'Cerrar álbum' : 'Close album') : `${lang === 'es' ? 'Abrir álbum' : 'Open album'} (${albumItems.length} ${lang === 'es' ? 'publicaciones' : 'posts'})`}</span>
+                      <span>{albumCount <= 12 ? `${lang === 'es' ? 'Abrir álbum' : 'Open album'} (${albumItems.length} ${lang === 'es' ? 'publicaciones' : 'posts'})` : (lang === 'es' ? 'Ver más publicaciones' : 'See more posts')}</span>
                     </button>
                   </div>
                 )}
