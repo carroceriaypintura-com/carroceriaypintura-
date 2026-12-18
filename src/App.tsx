@@ -59,7 +59,6 @@ export default function App() {
 
         <ServicesGrid lang={lang} />
         <PricePackages lang={lang} />
-        <ReviewsSection lang={lang} />
         <SocialShowcase lang={lang} />
         <QuoteEstimator lang={lang} />
         <div className="max-w-7xl mx-auto px-4 pb-8">
@@ -68,6 +67,8 @@ export default function App() {
             <LocationContact lang={lang} />
           </details>
         </div>
+        {/* Reseñas de clientes al final, por pedido del dueño. */}
+        <ReviewsSection lang={lang} />
       </main>
 
       {/* 8. Modern Quiet Footer */}

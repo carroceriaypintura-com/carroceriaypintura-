@@ -247,7 +247,7 @@ export default function Header() {
                     <i className="fa-brands fa-tiktok w-5 text-center text-lg text-sky-300" aria-hidden="true"></i>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-bold leading-snug">TikTok</span>
-                      <span className="block truncate text-xs leading-snug text-neutral-300">@taller_decarroceria</span>
+                      <span className="block truncate text-xs leading-snug text-neutral-300">@carroceriaypintura_</span>
                     </span>
                     <ChevronRight className="w-4 h-4 shrink-0 text-neutral-400" aria-hidden="true" />
                   </a>
