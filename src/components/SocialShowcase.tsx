@@ -397,7 +397,7 @@ const INITIAL_SOCIAL_FEED_POSTS: SocialPostItem[] = REAL_WORK_PHOTOS.filter(
 export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [activeMedia, setActiveMedia] = useState<MediaType>('feed');
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [libraryFilter, setLibraryFilter] = useState<'all' | 'instagram' | 'facebook' | 'tiktok'>('all');
+  const [libraryFilter, setLibraryFilter] = useState<'all' | 'instagram' | 'facebook' | 'tiktok' | 'taller'>('all');
   const [openEmbed, setOpenEmbed] = useState<'instagram' | 'facebook' | 'tiktok' | null>(null);
   const [albumCount, setAlbumCount] = useState(12);
   const [albumIndex, setAlbumIndex] = useState<number | null>(null);
@@ -532,6 +532,29 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
     return post.platform === platformFilter;
   });
 
+  // Una sola galería: redes + fotos y videos del taller, recientes arriba.
+  const MONTHS_ES: Record<string, number> = { ene:0, feb:1, mar:2, abr:3, may:4, jun:5, jul:6, ago:7, sep:8, oct:9, nov:10, dic:11 };
+  const parseAlbumDate = (label: string, url: string) => {
+    const m = label.match(/(\d+)\s+(\w+)\s+(\d+)/);
+    if (m && MONTHS_ES[m[2]] !== undefined) return new Date(Number(m[3]), MONTHS_ES[m[2]], Number(m[1])).getTime();
+    const id = url.match(/\/(?:video|photo)\/(\d+)/)?.[1];
+    if (id) return Number(BigInt(id) >> 32n) * 1000;
+    return 0;
+  };
+  type AlbumItem = { key: string; platform: 'instagram'|'facebook'|'tiktok'|'taller'; date: string; sortTime: number; title: string; url: string; image: string; videoSrc?: string; postId?: string };
+  const unifiedAlbum: AlbumItem[] = [
+    ...posts.filter((post) => post.isUserAdded).map((post, i): AlbumItem => ({ key: `user-${post.id}`, platform: 'taller', date: lang === 'es' ? 'Reciente' : 'Recent', sortTime: Number.MAX_SAFE_INTEGER - i, title: lang === 'es' ? post.titleEs : post.titleEn, url: '', image: post.image, postId: post.id })),
+    ...SOCIAL_LIBRARY.map((item): AlbumItem => {
+      const sortTime = parseAlbumDate(item.date, item.url);
+      const date = item.date || new Date(sortTime).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+      return { key: item.url, platform: item.platform, date, sortTime, title: item.title, url: item.url, image: item.image };
+    }),
+    // Sin fecha en los datos: van hasta abajo, en su orden de siempre.
+    ...posts.filter((post) => !post.isUserAdded).map((post): AlbumItem => ({ key: `taller-foto-${post.id}`, platform: 'taller', date: '', sortTime: 0, title: lang === 'es' ? post.titleEs : post.titleEn, url: '', image: post.image, postId: post.id })),
+    ...videos.map((video): AlbumItem => ({ key: `taller-video-${video.id}`, platform: 'taller', date: '', sortTime: 0, title: lang === 'es' ? video.title : video.titleEn, url: '', image: '', videoSrc: video.src })),
+  ].sort((a, b) => b.sortTime - a.sortTime);
+
+
   const content = {
     es: {
       tabFeed: 'Fotos del Taller',
@@ -610,7 +633,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             {lang === 'es' ? 'Álbum de publicaciones' : 'Posts album'}
           </h3>
           <p className="text-center text-xs text-neutral-300 mb-4">
-            {lang === 'es' ? 'Facebook, Instagram y TikTok del taller, último año sin repetidas. Toca una publicación para abrirla.' : 'Workshop Facebook, Instagram and TikTok, last year without duplicates. Tap a post to open it.'}
+            {lang === 'es' ? 'Una sola galería: redes, fotos y videos del taller, recientes arriba. Toca para abrir.' : 'One gallery: social posts, workshop photos and videos, newest first. Tap to open.'}
           </p>
 
           {/* Destacadas: dos tarjetas compactas lado a lado, se abren al tocar */}
@@ -693,7 +716,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
 
           {/* Biblioteca como álbum: cuadrícula compacta, abrir al tocar */}
           <div className="flex flex-wrap justify-center gap-2 mt-6 mb-3">
-            {([['all', lang === 'es' ? 'Todas' : 'All'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok']] as const).map(([value, label]) => (
+            {([['all', lang === 'es' ? 'Todas' : 'All'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['taller', lang === 'es' ? 'Taller' : 'Workshop']] as const).map(([value, label]) => (
               <button
                 key={value}
                 type="button"
@@ -704,15 +727,21 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               </button>
             ))}
           </div>
+          <div className="text-center mb-3">
+            <button type="button" onClick={() => setIsAddModalOpen(true)} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105 cursor-pointer">
+              <PlusCircle className="w-4 h-4" />
+              <span>{content.addBtn}</span>
+            </button>
+          </div>
           {(() => {
-            const albumItems = SOCIAL_LIBRARY.filter((item) => libraryFilter === 'all' || item.platform === libraryFilter);
+            const albumItems = unifiedAlbum.filter((item) => libraryFilter === 'all' || item.platform === libraryFilter);
             const visibleItems = albumItems.slice(0, albumCount);
             return (
               <>
                 <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5">
                   {visibleItems.map((item, idx) => (
                     <button
-                      key={item.url}
+                      key={item.key}
                       type="button"
                       onClick={() => setAlbumIndex(idx)}
                       aria-label={`${item.title} · ${item.date}`}
@@ -723,11 +752,16 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                           <i className="fa-brands fa-tiktok text-3xl" aria-hidden="true"></i>
                           <Play className="w-4 h-4 text-amber-400" />
                         </span>
+                      ) : item.videoSrc ? (
+                        <span className="relative block w-full aspect-square bg-black">
+                          <video src={item.videoSrc} muted playsInline preload="metadata" className="w-full h-full object-cover" />
+                          <span className="absolute inset-0 flex items-center justify-center"><Play className="w-6 h-6 text-white drop-shadow" /></span>
+                        </span>
                       ) : (
-                        <img src={item.image} alt={item.title} loading="lazy" className="w-full aspect-square object-cover transition-transform group-hover:scale-105" />
+                        <img src={item.image} alt={item.title} loading="lazy" onError={() => item.postId && handleImageError(item.postId)} className="w-full aspect-square object-cover transition-transform group-hover:scale-105" />
                       )}
                       <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 flex items-center justify-center">
-                        {item.platform === 'instagram' ? <Instagram className="w-3 h-3 text-rose-300" /> : item.platform === 'tiktok' ? <i className="fa-brands fa-tiktok text-[10px] text-white" aria-hidden="true"></i> : <Facebook className="w-3 h-3 text-blue-300" />}
+                        {item.platform === 'instagram' ? <Instagram className="w-3 h-3 text-rose-300" /> : item.platform === 'tiktok' ? <i className="fa-brands fa-tiktok text-[10px] text-white" aria-hidden="true"></i> : item.platform === 'taller' ? <Camera className="w-3 h-3 text-amber-300" /> : <Facebook className="w-3 h-3 text-blue-300" />}
                       </span>
                     </button>
                   ))}
@@ -740,7 +774,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1d26] border border-white/15 hover:border-amber-500/50 text-white font-bold text-xs cursor-pointer"
                     >
                       <ImageIcon className="w-4 h-4 text-amber-400" />
-                      <span>{albumCount <= 12 ? `${lang === 'es' ? 'Abrir álbum' : 'Open album'} (${albumItems.length} ${lang === 'es' ? 'publicaciones' : 'posts'})` : (lang === 'es' ? 'Ver más publicaciones' : 'See more posts')}</span>
+                      <span>{albumCount <= 12 ? `${lang === 'es' ? 'Abrir galería' : 'Open gallery'} (${albumItems.length} ${lang === 'es' ? 'fotos y videos' : 'photos and videos'})` : (lang === 'es' ? 'Ver más' : 'See more')}</span>
                     </button>
                   </div>
                 )}
@@ -758,20 +792,28 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                     <div className="max-w-md w-full bg-[#181b26] border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                       {albumItems[albumIndex].platform === 'tiktok' ? (
                         <iframe src={`https://www.tiktok.com/embed/v2/${albumItems[albumIndex].url.split('/').pop()}`} title={albumItems[albumIndex].title} loading="lazy" className="w-full block bg-black" style={{ height: '520px', border: 0 }} scrolling="no" allowTransparency />
+                      ) : albumItems[albumIndex].videoSrc ? (
+                        <video src={albumItems[albumIndex].videoSrc} controls playsInline preload="metadata" className="w-full max-h-[60vh] bg-black" />
                       ) : (
-                        <img src={albumItems[albumIndex].image} alt={albumItems[albumIndex].title} className="w-full max-h-[55vh] object-cover bg-black" />
+                        <img src={albumItems[albumIndex].image} alt={albumItems[albumIndex].title} className="w-full max-h-[55vh] object-contain bg-black" />
                       )}
                       <div className="p-4">
                         <div className="flex items-center gap-2 text-xs font-bold text-white mb-1">
-                          {albumItems[albumIndex].platform === 'instagram' ? <Instagram className="w-4 h-4 text-rose-400" /> : albumItems[albumIndex].platform === 'tiktok' ? <i className="fa-brands fa-tiktok text-sm text-white" aria-hidden="true"></i> : <Facebook className="w-4 h-4 text-blue-400" />}
-                          <span>{albumItems[albumIndex].platform === 'instagram' ? '@carroceriaypintura_' : albumItems[albumIndex].platform === 'tiktok' ? '@carroceriaypintura_' : '@carroceriaypintura.g'}</span>
-                          <span className="text-neutral-400 font-normal">· {albumItems[albumIndex].date}</span>
+                          {albumItems[albumIndex].platform === 'instagram' ? <Instagram className="w-4 h-4 text-rose-400" /> : albumItems[albumIndex].platform === 'tiktok' ? <i className="fa-brands fa-tiktok text-sm text-white" aria-hidden="true"></i> : albumItems[albumIndex].platform === 'taller' ? <Camera className="w-4 h-4 text-amber-400" /> : <Facebook className="w-4 h-4 text-blue-400" />}
+                          <span>{albumItems[albumIndex].platform === 'taller' ? (lang === 'es' ? 'Fotos y videos del taller' : 'Workshop photos and videos') : albumItems[albumIndex].platform === 'facebook' ? '@carroceriaypintura.g' : '@carroceriaypintura_'}</span>
+                          {albumItems[albumIndex].date && <span className="text-neutral-400 font-normal">· {albumItems[albumIndex].date}</span>}
                           <span className="ml-auto text-neutral-400 font-normal">{albumIndex + 1} / {albumItems.length}</span>
                         </div>
                         <p className="text-sm text-neutral-200">{albumItems[albumIndex].title}</p>
-                        <a href={albumItems[albumIndex].url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-bold">
-                          {lang === 'es' ? 'Ver publicación' : 'View post'} <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                        {albumItems[albumIndex].platform === 'taller' ? (
+                          <a href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(lang === 'es' ? `Hola Carrocería y Pintura Nogales, vi en su galería "${albumItems[albumIndex].title}" y me gustaría cotizar para mi vehículo.` : `Hello, I saw "${albumItems[albumIndex].title}" in your gallery and would like a quote.`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-bold">
+                            <MessageCircle className="w-3.5 h-3.5" /> {content.quoteBtn}
+                          </a>
+                        ) : (
+                          <a href={albumItems[albumIndex].url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs font-bold">
+                            {lang === 'es' ? 'Ver publicación' : 'View post'} <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -780,341 +822,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             );
           })()}
         </div>
-
-        {/* Pestañas de fotos y videos del taller, después de Facebook e Instagram */}
-        <div className="text-center max-w-5xl mx-auto mb-10">
-          {/* Social Media Selector Tabs & Add Photo Button */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
-            <button
-              type="button"
-              onClick={() => setActiveMedia('feed')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'feed'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <ImageIcon className="w-3.5 h-3.5" />
-              <span>{content.tabFeed} ({posts.length})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMedia('videos')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'videos'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{content.tabVideos} ({videos.length})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMedia('reel')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'reel'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{content.tabReel}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMedia('post')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeMedia === 'post'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md scale-105'
-                  : 'bg-[#1a1d26] text-neutral-300 hover:text-white hover:bg-[#202430] border border-white/10'
-              }`}
-            >
-              <Facebook className="w-3.5 h-3.5" />
-              <span>{content.tabPost}</span>
-            </button>
-
-            {/* Direct Button to Add Images from Social Networks */}
-            <button
-              type="button"
-              onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105 cursor-pointer ml-1"
-            >
-              <PlusCircle className="w-4 h-4" />
-              <span>{content.addBtn}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* View 1: Social Media Photo Feed Grid */}
-        {activeMedia === 'feed' && galleryOpen && (
-          <div className="space-y-8">
-            
-            {filteredPosts.length === 0 && (
-              <p className="text-center text-sm text-neutral-300 py-6">
-                {lang === 'es' ? 'No hay fotos agregadas de este canal. Selecciona Todas las Fotos para ver las fotos del taller.' : 'No photos added for this channel. Select All Photos to see the workshop photos.'}
-              </p>
-            )}
-
-            {/* Posts Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {(galleryOpen ? filteredPosts : []).map((post, idx) => (
-                <div
-                  key={post.id}
-                  onClick={() => setActiveLightboxIndex(idx)}
-                  className="bg-[#1a1d26] border border-white/10 hover:border-amber-500/40 rounded-2xl overflow-hidden shadow-md transition-all duration-300 hover:scale-[1.01] flex flex-col justify-between group cursor-pointer relative"
-                >
-                  <div>
-                    {/* Post Top Channel Header */}
-                    <div className="p-3.5 flex items-center justify-between border-b border-white/5 bg-[#14161f]">
-                      <div className="flex items-center gap-2">
-                        {post.platform === 'workshop' ? (
-                          <Camera className="w-6 h-6 text-amber-400" />
-                        ) : post.platform === 'facebook' ? (
-                          <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-                            f
-                          </div>
-                        ) : (
-                          <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center text-[10px] shadow-sm">
-                            <Instagram className="w-3.5 h-3.5" />
-                          </div>
-                        )}
-                        <div>
-                          <div className="text-xs font-bold text-white leading-tight flex items-center gap-1.5">
-                            <span>{post.channelName}</span>
-                            {post.isUserAdded && (
-                              <span className="px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 text-[9px] rounded font-semibold border border-emerald-500/30">
-                                {lang === 'es' ? 'Reciente' : 'New'}
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-[10px] text-neutral-400">
-                            Nogales, Sonora • {post.tag}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-1">
-                        {post.isUserAdded && (
-                          <button
-                            type="button"
-                            onClick={(e) => handleDeletePost(post.id, e)}
-                            className="text-neutral-500 hover:text-rose-400 p-1 transition-colors"
-                            title={lang === 'es' ? 'Eliminar de la lista' : 'Delete photo'}
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                        <a
-                          href={post.channelUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-neutral-400 hover:text-white p-1 transition-colors"
-                          title="Abrir enlace oficial"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Post Image with Hover Overlay */}
-                    <div className="relative aspect-[4/3] bg-black overflow-hidden">
-                      <img
-                        src={post.image}
-                        loading="lazy"
-                        onError={() => handleImageError(post.id)}
-                        alt={post.titleEs}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                        referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#1a1d26]/85 via-transparent to-transparent opacity-60" />
-                      
-                      {/* Zoom Indicator */}
-                      <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ZoomIn className="w-3.5 h-3.5" />
-                      </div>
-
-                    </div>
-
-                    {/* Post Caption */}
-                    <div className="p-4 space-y-2">
-                      <div className="text-sm font-bold text-white group-hover:text-amber-400 transition-colors">
-                        {lang === 'es' ? post.titleEs : post.titleEn}
-                      </div>
-                      <p className="text-xs text-neutral-300 leading-relaxed line-clamp-3">
-                        {lang === 'es' ? post.captionEs : post.captionEn}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Post Footer with Direct WhatsApp Action */}
-                  <div className="p-3.5 pt-0">
-                    <a
-                      href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
-                        lang === 'es'
-                          ? `Hola Carrocería y Pintura Nogales, vi en su galería la foto de "${post.titleEs}" y me gustaría cotizar para mi vehículo.`
-                          : `Hello, I saw your gallery photo of "${post.titleEn}" and would like a quote.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#12141c] hover:bg-amber-500 text-neutral-200 hover:text-neutral-950 border border-white/5 hover:border-amber-500 font-bold text-xs transition-all shadow-sm"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                      <span>{content.quoteBtn}</span>
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-          </div>
-        )}
-
-        {activeMedia === 'feed' && (
-          <div className="flex justify-center mt-8">
-            <button type="button" onClick={() => setGalleryOpen(!galleryOpen)} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-sm shadow-md transition-all hover:scale-105 cursor-pointer">
-              <ImageIcon className="w-4 h-4" />
-              <span>{galleryOpen ? (lang === 'es' ? 'Cerrar galería' : 'Close gallery') : (lang === 'es' ? `Abrir galería (${posts.length} fotos y ${videos.length} videos)` : `Open gallery (${posts.length} photos and ${videos.length} videos)`)}</span>
-            </button>
-          </div>
-        )}
-
-        {/* View 2: Video Reel or Single Facebook Post (Original Live Embeds) */}
-        {activeMedia === 'videos' && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
-            {videos.map((item) => (
-              <figure key={item.id} className="overflow-hidden rounded-xl border border-white/15 bg-black text-left">
-                <video src={item.src} muted loop playsInline controls preload="metadata" className="aspect-[9/16] w-full object-cover" />
-                <figcaption className="px-2 sm:px-3 py-2 text-[10px] sm:text-sm text-neutral-200">{lang === 'es' ? item.title : item.titleEn}</figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
-        {(activeMedia === 'reel' || activeMedia === 'post') && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
-            {/* Embed Container (6 cols) */}
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="w-full max-w-[500px] bg-[#1a1d26] border border-white/10 rounded-2xl p-2 sm:p-3 shadow-xl relative overflow-hidden flex flex-col items-center">
-                {activeMedia === 'reel' ? (
-                  <div className="w-full max-w-[280px] overflow-hidden rounded-xl bg-black flex justify-center shadow-inner">
-                    <iframe
-                      src={FB_REEL_IFRAME_SRC}
-                      width="267"
-                      height="591"
-                      style={{ border: 'none', overflow: 'hidden' }}
-                      scrolling="no"
-                      frameBorder="0"
-                      allowFullScreen={true}
-                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                      title="Taller de Carrocería y Pintura Facebook Reel Video"
-                      className="rounded-lg"
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full overflow-hidden rounded-xl bg-white flex justify-center shadow-inner">
-                    <iframe
-                      src={FB_POST_IFRAME_SRC}
-                      width="500"
-                      height="660"
-                      style={{ border: 'none', overflow: 'hidden' }}
-                      scrolling="no"
-                      frameBorder="0"
-                      allowFullScreen={true}
-                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                      title="Taller de Carrocería y Pintura Facebook Post"
-                      className="w-full max-w-full rounded-lg"
-                    />
-                  </div>
-                )}
-
-                {/* Direct Link Footnote */}
-                <div className="w-full pt-3 px-1 flex items-center justify-between text-[11px] text-neutral-400">
-                  <span className="truncate pr-2">Taller de Carrocería y Pintura</span>
-                  <a
-                    href={activeMedia === 'reel' ? FB_REEL_URL : FB_POST_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-400 hover:text-blue-300 inline-flex items-center gap-1 font-semibold shrink-0"
-                  >
-                    <span>{activeMedia === 'reel' ? 'Ver Reel en Facebook' : 'Ver Post en Facebook'}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Context & CTA Card (6 cols) */}
-            <div className="lg:col-span-6 space-y-5">
-              <div className="bg-[#1a1d26] border border-white/5 rounded-2xl p-6 sm:p-7 space-y-4 shadow-sm">
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-semibold">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  <span>
-                    {activeMedia === 'reel' ? 'Video en Vivo' : 'Publicación Oficial'} • Taller de Carrocería y Pintura
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-white tracking-tight">
-                  {activeMedia === 'reel'
-                    ? (lang === 'es' ? 'Proceso de Detallado en Acción' : 'Detailing Process in Action')
-                    : (lang === 'es' ? 'Trabajos y Resultados Recientes' : 'Recent Work & Results')}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                  {activeMedia === 'reel'
-                    ? (lang === 'es'
-                        ? 'Aprecia en video cómo nuestro equipo técnico trabaja la corrección de laca y pulido cerámico.'
-                        : 'Watch our skilled technicians execute paint correction and ceramic gloss.')
-                    : (lang === 'es'
-                        ? 'Inspecciona las fotos detalladas, acabados al horno e igualación precisa de color automotriz.'
-                        : 'Inspect high-resolution photos of oven-baked repainting and precision repair.')}
-                </p>
-
-                <div className="space-y-2.5 pt-1">
-                  <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{lang === 'es' ? 'Documentación directa en nuestras instalaciones en Los Encinos' : 'Filmed directly at our workshop on José Zazueta #16'}</span>
-                  </div>
-                  <div className="flex items-start gap-2.5 text-xs text-neutral-200">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{lang === 'es' ? 'Garantía por escrito en mano de obra y durabilidad' : 'Written warranty on workmanship and durability'}</span>
-                  </div>
-                </div>
-
-                <div className="pt-4 space-y-2.5 border-t border-white/5">
-                  <a
-                    href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
-                      lang === 'es'
-                        ? 'Hola Carrocería y Pintura Nogales, vi su publicación en Facebook y me gustaría cotizar para mi vehículo.'
-                        : 'Hello, I saw your Facebook post and would like to get a quote.'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-sm transition-all hover:scale-[1.02] cursor-pointer"
-                  >
-                    <MessageCircle className="w-4 h-4 fill-neutral-950" />
-                    <span>{content.quoteBtn}</span>
-                  </a>
-
-                  <a
-                    href={activeMedia === 'reel' ? FB_REEL_URL : FB_POST_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#12141c] hover:bg-[#202430] text-neutral-300 hover:text-white font-medium text-xs border border-white/10 transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>{lang === 'es' ? 'Abrir en Facebook' : 'Open in Facebook'}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
       </div>
 
@@ -1299,126 +1006,6 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
-
-      {/* LIGHTBOX MODAL: FULL RESOLUTION VIEWER */}
-      {activeLightboxIndex !== null && filteredPosts[activeLightboxIndex] && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4">
-          <button
-            type="button"
-            onClick={() => setActiveLightboxIndex(null)}
-            className="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
-            aria-label="Cerrar visor"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          {/* Navigation Arrows */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveLightboxIndex(
-                (prev) => ((prev ?? 0) - 1 + filteredPosts.length) % filteredPosts.length
-              );
-            }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveLightboxIndex(
-                (prev) => ((prev ?? 0) + 1) % filteredPosts.length
-              );
-            }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          <div className="max-w-4xl w-full bg-[#181b26] border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh]">
-            {/* Image on left/top */}
-            <div className="md:w-3/5 bg-black flex items-center justify-center relative min-h-[320px] md:min-h-[500px]">
-              <img
-                src={filteredPosts[activeLightboxIndex].image}
-                alt={filteredPosts[activeLightboxIndex].titleEs}
-                className="max-h-[85vh] w-full object-contain"
-              />
-            </div>
-
-            {/* Info on right */}
-            <div className="md:w-2/5 p-6 flex flex-col justify-between overflow-y-auto bg-[#141620]">
-              <div className="space-y-4">
-                <div className="flex items-center gap-2">
-                  {filteredPosts[activeLightboxIndex].platform === 'workshop' ? (
-                    <Camera className="w-6 h-6 text-amber-400" />
-                  ) : filteredPosts[activeLightboxIndex].platform === 'facebook' ? (
-                    <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
-                      f
-                    </div>
-                  ) : (
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center text-[10px]">
-                      <Instagram className="w-3.5 h-3.5" />
-                    </div>
-                  )}
-                  <div>
-                    <div className="text-xs font-bold text-white">
-                      {filteredPosts[activeLightboxIndex].channelName}
-                    </div>
-                    <div className="text-[10px] text-neutral-400">
-                      Nogales, Sonora • {filteredPosts[activeLightboxIndex].tag}
-                    </div>
-                  </div>
-                </div>
-
-                <h4 className="text-base font-bold text-white tracking-tight">
-                  {lang === 'es'
-                    ? filteredPosts[activeLightboxIndex].titleEs
-                    : filteredPosts[activeLightboxIndex].titleEn}
-                </h4>
-
-                <p className="text-xs text-neutral-300 leading-relaxed">
-                  {lang === 'es'
-                    ? filteredPosts[activeLightboxIndex].captionEs
-                    : filteredPosts[activeLightboxIndex].captionEn}
-                </p>
-
-              </div>
-
-              <div className="pt-6 space-y-2 border-t border-white/5 mt-6">
-                <a
-                  href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
-                    lang === 'es'
-                      ? `Hola Carrocería y Pintura Nogales, me interesa cotizar un trabajo como "${filteredPosts[activeLightboxIndex].titleEs}".`
-                      : `Hello, I'd like a quote for a job similar to "${filteredPosts[activeLightboxIndex].titleEn}".`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-md transition-all hover:scale-105"
-                >
-                  <MessageCircle className="w-4 h-4 fill-neutral-950" />
-                  <span>{content.quoteBtn}</span>
-                </a>
-
-                <a
-                  href={filteredPosts[activeLightboxIndex].channelUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white font-medium text-xs transition-colors"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>{filteredPosts[activeLightboxIndex].platform === 'workshop'
-                    ? (lang === 'es' ? 'Visitar Facebook del taller' : 'Visit workshop Facebook')
-                    : (lang === 'es' ? 'Ver en Red Social Original' : 'Open in Original Social Media')}</span>
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       )}
