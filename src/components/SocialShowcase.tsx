@@ -581,11 +581,11 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   }[lang];
 
   return (
-    <section id="redes-sociales" className="py-16 sm:py-24 glass-band border-b border-white/5 relative overflow-hidden">
+    <section id="redes-sociales" className="py-12 sm:py-20 glass-band border-b border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Redes sociales arriba, entre Reseñas y el título */}
-              <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8">
                 <a
                   href={BUSINESS_INFO.social.facebook}
                   target="_blank"
@@ -628,16 +628,16 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               </div>
 
         {/* Álbum compacto de publicaciones de Instagram y Facebook */}
-        <div className="max-w-[900px] mx-auto mb-8">
-          <h3 className="text-center text-white font-bold text-lg mb-1">
+        <div className="max-w-[860px] mx-auto mb-10">
+          <h3 className="text-center text-white font-bold text-base sm:text-lg mb-1.5">
             {lang === 'es' ? 'Álbum de publicaciones' : 'Posts album'}
           </h3>
-          <p className="text-center text-xs text-neutral-300 mb-4">
+          <p className="text-center text-xs text-neutral-300 mb-5">
             {lang === 'es' ? 'Una sola galería: redes, fotos y videos del taller, recientes arriba. Toca para abrir.' : 'One gallery: social posts, workshop photos and videos, newest first. Tap to open.'}
           </p>
 
           {/* Destacadas: dos tarjetas compactas lado a lado, se abren al tocar */}
-          <div className="grid grid-cols-3 gap-3 max-w-[640px] mx-auto">
+          <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-[560px] mx-auto">
             <button
               type="button"
               onClick={() => setOpenEmbed(openEmbed === 'facebook' ? null : 'facebook')}
@@ -716,7 +716,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
           )}
 
           {/* Biblioteca como álbum: cuadrícula compacta, abrir al tocar */}
-          <div className="flex flex-wrap justify-center gap-2 mt-6 mb-3">
+          <div className="flex flex-wrap justify-center gap-2 mt-8 mb-4">
             {([['all', lang === 'es' ? 'Todas' : 'All'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['taller', lang === 'es' ? 'Taller' : 'Workshop']] as const).map(([value, label]) => (
               <button
                 key={value}
@@ -728,7 +728,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               </button>
             ))}
           </div>
-          <div className="text-center mb-3">
+          <div className="text-center mb-5">
             <button type="button" onClick={() => setIsAddModalOpen(true)} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105 cursor-pointer">
               <PlusCircle className="w-4 h-4" />
               <span>{content.addBtn}</span>
@@ -739,7 +739,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
             const visibleItems = albumItems.slice(0, albumCount);
             return (
               <>
-                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5">
+                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
                   {visibleItems.map((item, idx) => (
                     <button
                       key={item.key}
@@ -770,7 +770,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                   ))}
                 </div>
                 {albumItems.length > albumCount && (
-                  <div className="text-center mt-3">
+                  <div className="text-center mt-5">
                     <button
                       type="button"
                       onClick={() => setAlbumCount(albumCount + 48)}
