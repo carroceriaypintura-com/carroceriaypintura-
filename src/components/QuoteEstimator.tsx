@@ -28,6 +28,8 @@ const MAX_PHOTO_BYTES = 250 * 1024;
 interface AttachedPhoto {
   file: File;
   preview: string;
+  status: 'checking' | 'ok' | 'failed';
+  dataUrl?: string;
 }
 
 interface SentQuote {
@@ -92,6 +94,7 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
   const [saveWarning, setSaveWarning] = useState<string | null>(null);
   const [popupBlocked, setPopupBlocked] = useState(false);
   const [sent, setSent] = useState<SentQuote | null>(null);
+  const [omitFailedPhotos, setOmitFailedPhotos] = useState(false);
   // Precios editados desde el panel de administración (site_content/general).
   // Si no hay nada guardado o la lectura falla, se usan los precios fijos.
   const [contentOverride, setContentOverride] = useState<SiteContentOverride | null>(null);
@@ -125,11 +128,33 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
     } else {
       setErrors((prev) => ({ ...prev, photos: undefined }));
     }
-    const added: AttachedPhoto[] = picked.map((file) => ({ file, preview: URL.createObjectURL(file) }));
+    const added: AttachedPhoto[] = picked.map((file) => ({ file, preview: URL.createObjectURL(file), status: 'checking' as const }));
+    setOmitFailedPhotos(false);
     setAttachedPhotos((prev) => [...prev, ...added]);
     e.target.value = '';
+    // Validar cada foto al adjuntarla: si falla o pesa demasiado, el aviso
+    // se ve en este paso y la confirmación queda bloqueada (ver abajo).
+    added.forEach((photo) => {
+      downscalePhoto(photo.file)
+        .then((dataUrl) => {
+          const approxBytes = Math.round((dataUrl.length * 3) / 4);
+          const ok = approxBytes <= MAX_PHOTO_BYTES;
+          setAttachedPhotos((prev) => prev.map((item) => item.preview === photo.preview ? { ...item, status: ok ? 'ok' as const : 'failed' as const, dataUrl: ok ? dataUrl : undefined } : item));
+        })
+        .catch(() => {
+          setAttachedPhotos((prev) => prev.map((item) => item.preview === photo.preview ? { ...item, status: 'failed' as const } : item));
+        });
+    });
   };
 
+  const failedPhotos = attachedPhotos.filter((photo) => photo.status === 'failed');
+  const checkingPhotos = attachedPhotos.some((photo) => photo.status === 'checking');
+  const photosBlocked = checkingPhotos || (failedPhotos.length > 0 && !omitFailedPhotos);
+  const removeFailedPhotos = () => {
+    attachedPhotos.forEach((photo) => { if (photo.status === 'failed') URL.revokeObjectURL(photo.preview); });
+    setAttachedPhotos((prev) => prev.filter((photo) => photo.status !== 'failed'));
+    setOmitFailedPhotos(false);
+  };
   const removePhoto = (idx: number) => {
     setAttachedPhotos((prev) => {
       const removed = prev[idx];
@@ -143,6 +168,7 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
     setSaveWarning(null);
     setPopupBlocked(false);
 
+    if (photosBlocked) { goToStep(2); return; }
     const nextErrors = validateQuoteContact(vehicleModel, clientPhone, lang);
     const vehicle = vehicleModel.trim();
     setErrors((prev) => ({ ...prev, ...nextErrors }));
@@ -153,29 +179,8 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
     let photoCount = 0;
     try {
       // Reducir las fotos antes de enviarlas para que quepan en la solicitud.
-      const photoData: string[] = [];
-      let skippedPhotos = 0;
-      for (const photo of attachedPhotos) {
-        try {
-          const dataUrl = await downscalePhoto(photo.file);
-          const approxBytes = Math.round((dataUrl.length * 3) / 4);
-          if (approxBytes > MAX_PHOTO_BYTES) {
-            skippedPhotos += 1;
-            continue;
-          }
-          photoData.push(dataUrl);
-        } catch {
-          skippedPhotos += 1;
-        }
-      }
-      if (skippedPhotos > 0) {
-        setErrors((prev) => ({
-          ...prev,
-          photos: lang === 'es'
-            ? `${skippedPhotos} foto(s) no se pudieron adjuntar por su tamaño.`
-            : `${skippedPhotos} photo(s) could not be attached because of their size.`,
-        }));
-      }
+      const okPhotos = attachedPhotos.filter((photo) => photo.status === 'ok' && photo.dataUrl);
+      const photoData: string[] = okPhotos.map((photo) => photo.dataUrl as string);
       photoCount = photoData.length;
 
       // Guardar la cotización en el sistema ANTES de abrir WhatsApp.
@@ -191,7 +196,7 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
           serviceId: activeService.id,
           estimatedRange: `$${activeService.minMxn.toLocaleString()} - $${activeService.maxMxn.toLocaleString()} MXN`,
           description: damageNotes.trim(),
-          photos: photoData.map((data, i) => ({ name: attachedPhotos[i]?.file.name || `foto-${i + 1}.jpg`, data })),
+          photos: photoData.map((data, i) => ({ name: okPhotos[i]?.file.name || `foto-${i + 1}.jpg`, data })),
         }),
       });
       const result = await response.json().catch(() => null);
@@ -252,6 +257,7 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
   };
 
   const reviewDetails = () => {
+    if (photosBlocked) return;
     const nextErrors = validateQuoteContact(vehicleModel, clientPhone, lang);
     setErrors((prev) => ({ ...prev, vehicle: nextErrors.vehicle, phone: nextErrors.phone }));
     if (nextErrors.vehicle || nextErrors.phone) {
@@ -357,12 +363,23 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
                 <label className="quote-upload" htmlFor={photoInputId}><Upload aria-hidden="true" /><span><strong>{es ? 'Adjuntar fotos' : 'Attach photos'}</strong><small>{es ? 'Hasta 3 imágenes de tu auto' : 'Up to 3 images of your car'}</small></span><span aria-hidden="true">+</span></label>
                 <input id={photoInputId} type="file" accept="image/*" multiple onChange={handlePhotoUpload} className="quote-file-input" />
                 {errors.photos && <p role="alert" className="quote-error">{errors.photos}</p>}
+                {checkingPhotos && <p role="status" className="quote-error">{es ? 'Revisando tus fotos…' : 'Checking your photos…'}</p>}
+                {failedPhotos.length > 0 && !omitFailedPhotos && (
+                  <div role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200 space-y-2">
+                    <p>{es ? `${failedPhotos.length} foto(s) no se pudieron adjuntar por su tamaño o formato (${failedPhotos.map((f) => f.file.name).join(', ')}). Quítala(s) y adjunta otra, u omítela(s) para enviar sin esa foto.` : `${failedPhotos.length} photo(s) could not be attached due to size or format (${failedPhotos.map((f) => f.file.name).join(', ')}). Remove and attach another, or skip to send without it.`}</p>
+                    <div className="flex gap-2 flex-wrap">
+                      <button type="button" onClick={removeFailedPhotos} className="underline underline-offset-4 font-semibold">{es ? 'Quitar foto(s) fallida(s)' : 'Remove failed photo(s)'}</button>
+                      <button type="button" onClick={() => setOmitFailedPhotos(true)} className="underline underline-offset-4 font-semibold">{es ? 'Omitir y enviar sin esa foto' : 'Skip and send without it'}</button>
+                    </div>
+                  </div>
+                )}
+                {failedPhotos.length > 0 && omitFailedPhotos && <p role="status" className="quote-error">{es ? 'Enviarás la cotización sin la(s) foto(s) fallida(s).' : 'You will send the quote without the failed photo(s).'}</p>}
               </div>
           {attachedPhotos.length > 0 && (
             <div className="flex gap-2.5 overflow-x-auto py-1">
               {attachedPhotos.map((photo, i) => (
                 <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border border-white/10 shrink-0 shadow-md">
-                  <img src={photo.preview} alt={`Foto ${i + 1}`} className="w-full h-full object-cover" />
+                  <img src={photo.preview} alt={`Foto ${i + 1}`} className="w-full h-full object-cover" />{photo.status === 'failed' && <span className="absolute inset-x-0 bottom-0 bg-amber-500 text-black text-[10px] font-bold text-center">{es ? 'No se adjuntó' : 'Not attached'}</span>}
                   <button
                     type="button"
                     onClick={() => removePhoto(i)}
@@ -384,11 +401,12 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
               <p className="quote-usd">{es ? 'Aprox.' : 'Approx.'} ${usdMin} – ${usdMax} USD</p>
               <div className="quote-assurances"><p><Check aria-hidden="true" />{es ? 'Presupuesto sin compromiso' : 'No-obligation estimate'}</p><p><ShieldCheck aria-hidden="true" />{es ? 'Garantía por escrito' : 'Written warranty'}</p></div>
               <p className="quote-disclaimer">{es ? 'Precio final sujeto a revisión física del vehículo.' : 'Final price subject to physical inspection of the vehicle.'}</p>
-              <div className="quote-review-details"><Car aria-hidden="true" /><span>{vehicleModel}<small>{clientPhone} · {attachedPhotos.length} {es ? 'foto(s)' : 'photo(s)'}</small></span><button type="button" disabled={sending} onClick={() => goToStep(2)}>{es ? 'Editar' : 'Edit'}</button></div>
+              {failedPhotos.length > 0 && !omitFailedPhotos && <p role="alert" className="quote-error">{es ? 'Una foto no se pudo adjuntar. Vuelve a editar para quitarla u omitirla antes de enviar.' : 'A photo could not be attached. Go back to remove or skip it before sending.'}</p>}
+              <div className="quote-review-details"><Car aria-hidden="true" /><span>{vehicleModel}<small>{clientPhone} · {attachedPhotos.filter((p) => p.status === 'ok').length} {es ? 'foto(s)' : 'photo(s)'}</small></span><button type="button" disabled={sending} onClick={() => goToStep(2)}>{es ? 'Editar' : 'Edit'}</button></div>
             </div>}
             <footer className="quote-step-footer">
               <p>0{step} / {steps[step - 1]}</p>
-              <button type="submit" className="quote-primary" disabled={sending || (step === 3 && Boolean(sent))}>
+              <button type="submit" className="quote-primary" disabled={sending || (step === 3 && Boolean(sent)) || (step > 1 && photosBlocked)}>
                 <span>{step === 1 ? (es ? 'Continuar' : 'Continue') : step === 2 ? (es ? 'Ver mi estimado' : 'See my estimate') : sending ? (es ? 'Guardando…' : 'Saving…') : sent ? (es ? 'Solicitud enviada' : 'Request sent') : (es ? 'Enviar por WhatsApp' : 'Send via WhatsApp')}</span>{step === 3 ? <MessageCircle aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
               </button>
             </footer>
