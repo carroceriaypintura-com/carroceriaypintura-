@@ -668,8 +668,9 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               aria-expanded={openEmbed === 'tiktok'}
               className={`rounded-2xl overflow-hidden border text-left cursor-pointer transition-all ${openEmbed === 'tiktok' ? 'border-white/70' : 'border-white/10 hover:border-white/40'} bg-[#1a1d26]`}
             >
-              <span className="w-full aspect-square bg-black flex items-center justify-center">
-                <i className="fa-brands fa-tiktok text-5xl text-white" aria-hidden="true"></i>
+              <span className="relative block w-full aspect-square bg-neutral-900 overflow-hidden">
+                <iframe src={TIKTOK_EMBED_SRC} title="Video de TikTok de @carroceriaypintura_" loading="lazy" tabIndex={-1} className="absolute inset-0 w-full h-full pointer-events-none" style={{ border: 0 }} allow="encrypted-media; picture-in-picture" />
+                <span className="absolute inset-0 flex items-center justify-center pointer-events-none"><Play className="w-8 h-8 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" /></span>
               </span>
               <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
                 <i className="fa-brands fa-tiktok text-xs shrink-0" aria-hidden="true"></i>
@@ -685,11 +686,11 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                   key={openEmbed}
                   src={openEmbed === 'instagram' ? IG_POST_EMBED_SRC : openEmbed === 'tiktok' ? TIKTOK_EMBED_SRC : FB_PAGE_POST_EMBED_SRC}
                   title={openEmbed === 'instagram' ? 'Publicación de Instagram de @carroceriaypintura_' : openEmbed === 'tiktok' ? 'Video de TikTok de @carroceriaypintura_' : 'Publicación de Facebook de Taller de Carrocería y Pintura'}
-                  loading="lazy"
                   className="w-full block"
-                  style={{ height: '520px', border: 0 }}
-                  scrolling="no"
-                  allowTransparency
+                  style={{ height: 'min(560px, 72vh)', border: 0 }}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
               <div className="flex justify-center gap-2 mt-3">
@@ -748,9 +749,11 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                       className="relative rounded-lg overflow-hidden border border-white/10 hover:border-amber-500/50 cursor-pointer group bg-neutral-900"
                     >
                       {item.platform === 'tiktok' ? (
-                        <span className="w-full aspect-square bg-black flex flex-col items-center justify-center gap-1 text-white">
-                          <i className="fa-brands fa-tiktok text-3xl" aria-hidden="true"></i>
-                          <Play className="w-4 h-4 text-amber-400" />
+                        <span className="relative block w-full aspect-square bg-neutral-900 overflow-hidden">
+                          <iframe src={`https://www.tiktok.com/embed/v2/${item.url.split('/').pop()}`} title={item.title} loading="lazy" tabIndex={-1} className="absolute inset-0 w-full h-full pointer-events-none" style={{ border: 0 }} allow="encrypted-media; picture-in-picture" />
+                          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-1.5 pt-5 pb-1.5 text-left pointer-events-none">
+                            <span className="flex items-center gap-1 text-[10px] font-bold text-white leading-tight"><Play className="w-3 h-3 shrink-0 text-amber-400" /><span className="line-clamp-2">{item.title}</span></span>
+                          </span>
                         </span>
                       ) : item.videoSrc ? (
                         <span className="relative block w-full aspect-square bg-black">
@@ -791,7 +794,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                     </button>
                     <div className="max-w-md w-full bg-[#181b26] border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                       {albumItems[albumIndex].platform === 'tiktok' ? (
-                        <iframe src={`https://www.tiktok.com/embed/v2/${albumItems[albumIndex].url.split('/').pop()}`} title={albumItems[albumIndex].title} loading="lazy" className="w-full block bg-black" style={{ height: '520px', border: 0 }} scrolling="no" allowTransparency />
+                        <iframe src={`https://www.tiktok.com/embed/v2/${albumItems[albumIndex].url.split('/').pop()}`} title={albumItems[albumIndex].title} className="w-full block bg-black" style={{ height: 'min(560px, 72vh)', border: 0 }} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
                       ) : albumItems[albumIndex].videoSrc ? (
                         <video src={albumItems[albumIndex].videoSrc} controls playsInline preload="metadata" className="w-full max-h-[60vh] bg-black" />
                       ) : (
