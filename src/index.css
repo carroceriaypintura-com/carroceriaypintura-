@@ -485,3 +485,18 @@ main input:not([type="file"]), main textarea, main select {
   .menu-toggle { padding: .45rem .7rem; font-size: .82rem; }
   #inicio .action-pill { min-width: 12.5rem; }
 }
+
+/* Diego pidió quitar el logo grande flotante de WhatsApp de la esquina
+   inferior derecha (widget que inyecta Tag Manager fuera del sitio).
+   Solo se oculta ese elemento externo: la píldora con el número y la
+   flecha azul viven dentro de #root y quedan intactas. */
+body > a[href*="wa.me"],
+body > a[href*="api.whatsapp.com"],
+body > a[class*="whatsapp" i],
+body > a[id*="whatsapp" i],
+body > div[class*="whatsapp" i],
+body > div[id*="whatsapp" i],
+body > div:not(#root) > a[href*="wa.me"],
+body > div:not(#root) > a[href*="api.whatsapp.com"] {
+  display: none !important;
+}
