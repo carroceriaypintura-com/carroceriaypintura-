@@ -26,45 +26,90 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MDGCKCBT"></script>
+
+    <!-- Consentimiento de cookies: la medición no carga hasta aceptar. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied',
+        ad_personalization: 'denied', analytics_storage: 'denied',
+        functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      window.__cpLoadMeasurement = function () {
+        if (window.__cpMeasurementLoaded) return;
+        window.__cpMeasurementLoaded = true;
+        gtag('consent', 'update', {
+          ad_storage: 'granted', ad_user_data: 'granted',
+          ad_personalization: 'granted', analytics_storage: 'granted'
+        });
+        gtag('js', new Date());
+        var gtm = document.createElement('script');
+        gtm.async = true;
+        gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MDGCKCBT';
+        document.head.appendChild(gtm);
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+        (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2078744196101901');
+        fbq('track', 'PageView');
+        window.fbAsyncInit = function() {
+          FB.init({appId:'1133529849209619',autoLogAppEvents:true,xfbml:true,version:'v27.0'});
+        };
+        var sdk = document.createElement('script');
+        sdk.async = true; sdk.defer = true; sdk.crossOrigin = 'anonymous';
+        sdk.src = 'https://connect.facebook.net/en_US/sdk.js';
+        document.body.appendChild(sdk);
+      };
+      window.__cpClearMeasurementCookies = function () {
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (/^(_ga|_gid|_gat|_gcl_|_fbp|_fbc|hubspotutk|__hstc|__hssc|__hssrc)/.test(name)) {
+            ['','; domain=.carroceriaypintura.com','; domain=carroceriaypintura.com'].forEach(function (d) {
+              document.cookie = name + '=; Max-Age=0; path=/' + d + '; SameSite=Lax';
+            });
+          }
+        });
+      };
+      try {
+        if (localStorage.getItem('cp_cookie_consent') === 'accepted') {
+          window.addEventListener('DOMContentLoaded', window.__cpLoadMeasurement);
+        }
+      } catch (e) {}
     </script>
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2078744196101901');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2078744196101901&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
   </head>
   <body class="bg-[#12141c] text-neutral-100 antialiased selection:bg-amber-500 selection:text-neutral-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <div id="cp-cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden
+      style="position:fixed;left:12px;bottom:12px;z-index:9999;width:min(320px,calc(100vw - 24px));padding:14px;border-radius:16px;background:rgba(13,16,24,.92);backdrop-filter:blur(14px);border:1px solid rgba(245,197,66,.45);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#f5f5f4;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+      <p style="margin:0 0 6px;font-weight:800;font-size:15px">Cookies</p>
+      <p style="margin:0 0 12px;font-size:13px;line-height:1.45;color:#d6d3d1">Medición y anuncios (Google, Meta, HubSpot) solo si confirmas. Si rechazas, todo funciona igual.</p>
+      <div style="display:flex;gap:10px">
+        <button id="cp-cookie-reject" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid #a8a29e;background:transparent;color:#fff;font-weight:700;font-size:15px;cursor:pointer">Rechazar</button>
+        <button id="cp-cookie-accept" type="button" style="flex:1;padding:10px;border-radius:999px;border:0;background:#f5c542;color:#111;font-weight:800;font-size:15px;cursor:pointer">Confirmar</button>
+      </div>
+    </div>
     <script>
-      window.fbAsyncInit = function() {
-        FB.init({
-          appId            : '1133529849209619',
-          autoLogAppEvents : true,
-          xfbml            : true,
-          version          : 'v27.0'
-        });
-      };
-    </script>
-    <script async defer crossorigin="anonymous"
-      src="https://connect.facebook.net/en_US/sdk.js">
+      (function () {
+        var banner = document.getElementById('cp-cookie-banner');
+        var choice = null;
+        try { choice = localStorage.getItem('cp_cookie_consent'); } catch (e) {}
+        if (!choice) banner.hidden = false;
+        function decide(value) {
+          try { localStorage.setItem('cp_cookie_consent', value); } catch (e) {}
+          banner.hidden = true;
+          window.dispatchEvent(new CustomEvent('cp-cookie-consent', {detail: value}));
+          if (value === 'accepted') window.__cpLoadMeasurement();
+          else window.__cpClearMeasurementCookies();
+        }
+        document.getElementById('cp-cookie-accept').addEventListener('click', function(){decide('accepted');});
+        document.getElementById('cp-cookie-reject').addEventListener('click', function(){decide('rejected');});
+      })();
     </script>
   </body>
 </html>
