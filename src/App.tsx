@@ -17,6 +17,15 @@ import { trackWhatsAppClick } from './lib/analytics';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('es');
+  const [cookiesAccepted, setCookiesAccepted] = useState(
+    () => { try { return localStorage.getItem('cp_cookie_consent') === 'accepted'; } catch { return false; } }
+  );
+
+  useEffect(() => {
+    const onConsent = (e: Event) => setCookiesAccepted((e as CustomEvent).detail === 'accepted');
+    window.addEventListener('cp-cookie-consent', onConsent);
+    return () => window.removeEventListener('cp-cookie-consent', onConsent);
+  }, []);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
   // Video de fondo en computadora y en celular, por pedido del dueño.
   // Es un video de 15 MB, así que en celular con datos móviles tarda
@@ -99,11 +108,8 @@ export default function App() {
         </a>
       </div>
 
-      {/* Vercel Speed Insights */}
-      <SpeedInsights />
-      
-      {/* Vercel Web Analytics */}
-      <Analytics />
+      {/* Medición solo con consentimiento de cookies */}
+      {cookiesAccepted && (<><SpeedInsights /><Analytics /></>)}
     </div>
   );
 }
