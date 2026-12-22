@@ -1,6 +1,5 @@
-import { Wrench, Images, MapPin, Calculator, Navigation, Phone, MessageCircle, Clock } from 'lucide-react';
+import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock } from 'lucide-react';
 import { BUSINESS_INFO, FEATURED_WORK_PHOTO } from '../data/content';
-import { trackWhatsAppClick } from '../lib/analytics';
 import { useSiteContent } from '../lib/siteContent';
 
 export default function FlagshipHomepage() {
@@ -15,9 +14,6 @@ export default function FlagshipHomepage() {
           <p className="text-xs font-semibold tracking-widest text-amber-300 uppercase">Carrocería · Pintura · Detallado</p>
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
           <p className="text-sm text-neutral-300">Tu taller en Los Encinos, Nogales.</p>
-          <a href={`${BUSINESS_INFO.social.whatsapp}?text=${encodeURIComponent('Hola, me gustaría cotizar una reparación para mi auto.')}`} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick('heroe')} className="action-pill action-green w-full sm:w-auto justify-center">
-            <MessageCircle aria-hidden="true" />Cotiza por WhatsApp
-          </a>
         </div>
         <figure className="rounded-2xl overflow-hidden border border-white/15 bg-black">
           <img src={FEATURED_WORK_PHOTO.src} alt={FEATURED_WORK_PHOTO.title} fetchPriority="high" className="w-full h-[300px] sm:h-[420px] lg:h-[440px] object-contain" />
