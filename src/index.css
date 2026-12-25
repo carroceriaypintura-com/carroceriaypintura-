@@ -500,3 +500,52 @@ body > div:not(#root) > a[href*="wa.me"],
 body > div:not(#root) > a[href*="api.whatsapp.com"] {
   display: none !important;
 }
+
+/* ============================================================
+   Unificación móvil (vista previa 2026-12-24, pedido del dueño):
+   misma identidad de escritorio en celular/tablet; solo se
+   adaptan tamaños y distribución. Escritorio intacto.
+   - Redes del encabezado: objetivo táctil mínimo de 44px,
+     Facebook/Instagram conservan su nombre como en escritorio.
+   - En pantallas estrechas la fila se reparte en dos filas
+     tocables en vez de encogerse o cortarse.
+   No se quita ninguna sección, botón, imagen ni contenido.
+   ============================================================ */
+@media (max-width: 767px) {
+  header nav[aria-label="Contacto y redes sociales"] {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: .45rem;
+  }
+  header nav[aria-label="Contacto y redes sociales"] a {
+    min-height: 44px;
+    min-width: 44px;
+    width: 44px;
+  }
+  header nav[aria-label="Contacto y redes sociales"] a:nth-child(2),
+  header nav[aria-label="Contacto y redes sociales"] a:nth-child(3) {
+    width: auto;
+    min-width: 44px;
+    padding-left: .8rem;
+    padding-right: .8rem;
+  }
+  .menu-toggle { min-height: 44px; }
+}
+@media (max-width: 374px) {
+  header nav[aria-label="Contacto y redes sociales"] {
+    justify-content: center;
+    column-gap: .5rem;
+  }
+  header nav[aria-label="Contacto y redes sociales"] a {
+    min-height: 44px;
+    min-width: 44px;
+    width: 44px;
+  }
+  header nav[aria-label="Contacto y redes sociales"] a:nth-child(2),
+  header nav[aria-label="Contacto y redes sociales"] a:nth-child(3) {
+    width: auto;
+    padding-left: .7rem;
+    padding-right: .7rem;
+    font-size: .72rem;
+  }
+}
