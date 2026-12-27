@@ -41,7 +41,7 @@ export default function ServicesGrid({ lang }: ServicesGridProps) {
   useEffect(() => {
     const updateRadius = () => {
       const w = window.innerWidth;
-      setRadius(w < 640 ? 235 : w < 1024 ? 285 : 330);
+      setRadius(w < 360 ? 178 : w < 420 ? 194 : w < 640 ? 214 : w < 1024 ? 285 : 330);
     };
     updateRadius();
     window.addEventListener('resize', updateRadius);
@@ -140,7 +140,7 @@ export default function ServicesGrid({ lang }: ServicesGridProps) {
                       if (!dragged.current) go(i);
                     }}
                     aria-label={lang === 'es' ? srv.title : srv.titleEn}
-                    className="absolute text-left rounded-[22px] p-4 sm:p-5 focus:outline-none"
+                    className="service-card absolute text-left rounded-[22px] p-4 sm:p-5 focus:outline-none"
                     style={{
                       width: 224,
                       height: 258,
