@@ -621,3 +621,5 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
   }
   #servicios .svc-arrow { width: 36px !important; height: 36px !important; }
 }
+
+/* Build de vista previa móvil en Cloudflare; no afecta estilos ni producción. */
