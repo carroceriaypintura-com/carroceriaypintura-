@@ -576,3 +576,50 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
   header nav[aria-label="Contacto y redes sociales"] a:nth-child(2),
   header nav[aria-label="Contacto y redes sociales"] a:nth-child(3) { padding: 0 6px; font-size: 9.5px; }
 }
+
+
+/* Ajuste fino del carrusel 3D en teléfonos estrechos.
+   Mantiene las mismas tarjetas, efectos y controles; solo reduce
+   ligeramente su huella para que no se crucen con las flechas. */
+@media (max-width: 639px) {
+  #servicios .service-card {
+    width: 212px !important;
+    height: 250px !important;
+    left: -106px !important;
+    top: -125px !important;
+    padding: .85rem !important;
+  }
+}
+@media (max-width: 419px) {
+  #servicios .service-card {
+    width: 200px !important;
+    height: 244px !important;
+    left: -100px !important;
+    top: -122px !important;
+    padding: .75rem !important;
+  }
+  #servicios .service-card .svc-float > span:first-child {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: .55rem;
+  }
+  #servicios .service-card .svc-float > span:nth-child(2) {
+    font-size: 14px;
+    min-height: 2.35rem;
+  }
+  #servicios .service-card .svc-float > span:nth-child(3),
+  #servicios .service-card .svc-float > span:nth-child(4) {
+    font-size: 12px;
+  }
+}
+@media (max-width: 359px) {
+  #servicios .service-card {
+    width: 188px !important;
+    height: 236px !important;
+    left: -94px !important;
+    top: -118px !important;
+  }
+  #servicios .svc-arrow { width: 36px !important; height: 36px !important; }
+}
+
+/* Build de vista previa móvil en Cloudflare; no afecta estilos ni producción. */
