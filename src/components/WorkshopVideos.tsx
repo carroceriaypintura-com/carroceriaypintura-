@@ -3,26 +3,11 @@ import { createPortal } from 'react-dom';
 import { Play, X, Film } from 'lucide-react';
 import { Language } from '../types';
 import { WORKSHOP_VIDEOS } from '../data/content';
-import { subscribeToWorkshopVideos, StoredWorkshopVideo } from '../lib/siteContent';
 
 export default function WorkshopVideos({ lang }: { lang: Language }) {
-  // Videos guardados en Firestore (colección workshop_videos).
-  // Si la lectura falla o no hay nada, se muestran solo los videos fijos.
-  const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => subscribeToWorkshopVideos(setExtraVideos), []);
-  const videos = [
-    ...extraVideos.map((v) => ({
-      id: `stored-${v.id}`,
-      src: v.url,
-      title: v.title || 'Video del taller',
-      titleEn: v.title || 'Workshop video',
-      desc: '',
-      descEn: '',
-    })),
-    ...WORKSHOP_VIDEOS,
-  ];
+  const videos = WORKSHOP_VIDEOS;
   // 4 videos principales: los 4 primeros de WORKSHOP_VIDEOS (Yukon Denali
   // blanca, Toyota rojo, Mustang/Challenger y detallado de auto negro).
   // El resto va dentro de la biblioteca de videos.

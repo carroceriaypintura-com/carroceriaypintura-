@@ -3,28 +3,12 @@ import { createPortal } from 'react-dom';
 import { Images, X, ChevronLeft, ChevronRight, MessageCircle, ZoomIn } from 'lucide-react';
 import { Language } from '../types';
 import { REAL_WORK_PHOTOS, BUSINESS_INFO } from '../data/content';
-import { subscribeToGalleryPhotos, StoredGalleryPhoto } from '../lib/siteContent';
 
 export default function RealGallery({ lang }: { lang: Language }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  // Fotos guardadas en Firestore (colección gallery_photos). Si la lectura falla o no hay nada, la galería muestra
-  // solo las fotos fijas, sin errores.
-  const [extraPhotos, setExtraPhotos] = useState<StoredGalleryPhoto[]>([]);
-  useEffect(() => subscribeToGalleryPhotos(setExtraPhotos), []);
-  const allPhotos = [
-    ...extraPhotos.map((p) => ({
-      id: `stored-${p.id}`,
-      src: p.imageData,
-      title: p.title || 'Foto del taller',
-      titleEn: p.title || 'Workshop photo',
-      desc: '',
-      descEn: '',
-      category: 'Taller',
-    })),
-    ...REAL_WORK_PHOTOS,
-  ];
+  const allPhotos = REAL_WORK_PHOTOS;
   const featured = ['jeep-vino-frente', 'camaro-gris-choque-reparado', 'tacoma-beige-antes-despues', 'bmw-x5-azul-antes-despues'];
   const photos = featured.map((id) => REAL_WORK_PHOTOS.find((photo) => photo.id === id)!);
   const photo = active === null ? null : allPhotos[active];

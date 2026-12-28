@@ -10,8 +10,6 @@ export default defineConfig({
         codeSplitting: {
           // Cache the large SDKs separately without hiding bundle-size warnings.
           groups: [
-            { name: 'firebase-firestore', test: /node_modules[\\/]@firebase[\\/]firestore[\\/]/ },
-            { name: 'firebase-auth', test: /node_modules[\\/]@firebase[\\/]auth[\\/]/ },
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
           ],
         },

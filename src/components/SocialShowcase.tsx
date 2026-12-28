@@ -20,7 +20,6 @@ import {
 } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO, REAL_WORK_PHOTOS, WORKSHOP_VIDEOS } from '../data/content';
-import { subscribeToWorkshopVideos, StoredWorkshopVideo } from '../lib/siteContent';
 
 interface SocialShowcaseProps {
   lang: Language;
@@ -403,12 +402,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
   const [albumIndex, setAlbumIndex] = useState<number | null>(null);
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
   const [posts, setPosts] = useState<SocialPostItem[]>(INITIAL_SOCIAL_FEED_POSTS);
-  const [extraVideos, setExtraVideos] = useState<StoredWorkshopVideo[]>([]);
-  useEffect(() => subscribeToWorkshopVideos(setExtraVideos), []);
-  const videos = [
-    ...extraVideos.map((v) => ({ id: `stored-${v.id}`, src: v.url, title: v.title || 'Video del taller', titleEn: v.title || 'Workshop video' })),
-    ...WORKSHOP_VIDEOS,
-  ];
+  const videos = WORKSHOP_VIDEOS;
   
   // Modal for Adding a New Social Photo
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);

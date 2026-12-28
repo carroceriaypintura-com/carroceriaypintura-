@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
-import { useSiteContent } from '../lib/siteContent';
 import StoreLocator from './StoreLocator';
 
 interface LocationContactProps {
@@ -62,11 +61,8 @@ const NOGALES_LANDMARKS = [
 
 export default function LocationContact({ lang }: LocationContactProps) {
   const [userOrigin, setUserOrigin] = useState('');
-  // Horario editado desde el panel de administración; si no hay nada
-  // guardado o la lectura falla, se usa el horario fijo.
-  const siteContent = useSiteContent();
-  const hoursWeekday = siteContent?.hoursWeekday || BUSINESS_INFO.hoursWeekday;
-  const hoursDetailing = siteContent?.hoursDetailing || BUSINESS_INFO.hoursDetailing;
+  const hoursWeekday = BUSINESS_INFO.hoursWeekday;
+  const hoursDetailing = BUSINESS_INFO.hoursDetailing;
 
   const handleLaunchDirections = (originParam?: string) => {
     const origin = originParam || userOrigin.trim();

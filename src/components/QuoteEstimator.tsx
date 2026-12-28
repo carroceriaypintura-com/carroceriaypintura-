@@ -1,11 +1,10 @@
 import { useState, useId, useEffect, useRef } from 'react';
-import { Wrench, Upload, Trash2, MessageCircle, Check, AlertTriangle, RotateCcw, ArrowLeft, ArrowRight, Car, ShieldCheck } from 'lucide-react';
+import { Wrench, MessageCircle, Check, RotateCcw, ArrowLeft, ArrowRight, Car, ShieldCheck } from 'lucide-react';
 import './QuoteEstimator.css';
 import { validateQuoteContact } from '../lib/quoteValidation';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
 import { trackLead } from '../lib/analytics';
-import { subscribeToSiteContent, findServiceOverride, SiteContentOverride } from '../lib/siteContent';
 
 interface QuoteEstimatorProps {
   lang: Language;
@@ -22,56 +21,8 @@ export const COMMON_SERVICES = [
   { id: 'chasis', nameEs: 'Hojalatería de Colisión', nameEn: 'Collision Bodywork', minMxn: 3000, maxMxn: 6500 },
 ];
 
-const MAX_PHOTOS = 3;
-const MAX_PHOTO_BYTES = 250 * 1024;
-
-interface AttachedPhoto {
-  file: File;
-  preview: string;
-  status: 'checking' | 'ok' | 'failed';
-  dataUrl?: string;
-}
-
 interface SentQuote {
-  quoteId: string | null;
   whatsappUrl: string;
-}
-
-function fileToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error('No se pudo leer la foto.'));
-    reader.readAsDataURL(file);
-  });
-}
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('No se pudo cargar la foto.'));
-    img.src = src;
-  });
-}
-
-// Reduce la foto a un tamaño apto para guardarla junto con la cotización
-// (máx. 1000 px por el lado mayor, JPEG). Una foto de celular de 12 MP
-// queda normalmente entre 80 y 180 KB después de este paso.
-async function downscalePhoto(file: File): Promise<string> {
-  const src = await fileToDataUrl(file);
-  const img = await loadImage(src);
-  const maxDim = 1000;
-  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-  const width = Math.max(1, Math.round(img.width * scale));
-  const height = Math.max(1, Math.round(img.height * scale));
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('No se pudo procesar la foto.');
-  ctx.drawImage(img, 0, 0, width, height);
-  return canvas.toDataURL('image/jpeg', 0.75);
 }
 
 export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
@@ -88,149 +39,33 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [damageNotes, setDamageNotes] = useState('');
-  const [attachedPhotos, setAttachedPhotos] = useState<AttachedPhoto[]>([]);
-  const [errors, setErrors] = useState<{ vehicle?: string; phone?: string; photos?: string }>({});
-  const [sending, setSending] = useState(false);
-  const [saveWarning, setSaveWarning] = useState<string | null>(null);
+  const [errors, setErrors] = useState<{ vehicle?: string; phone?: string }>({});
   const [popupBlocked, setPopupBlocked] = useState(false);
   const [sent, setSent] = useState<SentQuote | null>(null);
-  const [omitFailedPhotos, setOmitFailedPhotos] = useState(false);
-  // Precios editados desde el panel de administración (site_content/general).
-  // Si no hay nada guardado o la lectura falla, se usan los precios fijos.
-  const [contentOverride, setContentOverride] = useState<SiteContentOverride | null>(null);
-  useEffect(() => subscribeToSiteContent(setContentOverride), []);
-  const services = COMMON_SERVICES.map((s) => {
-    const o = findServiceOverride(contentOverride?.services, s.id);
-    if (!o) return s;
-    return {
-      ...s,
-      nameEs: o.title ?? s.nameEs,
-      minMxn: o.minMxn ?? s.minMxn,
-      maxMxn: o.maxMxn ?? s.maxMxn,
-    };
-  });
+  const services = COMMON_SERVICES;
   const activeService = services.find((s) => s.id === selectedService) || services[0];
   const usdMin = Math.round(activeService.minMxn / 18.5);
   const usdMax = Math.round(activeService.maxMxn / 18.5);
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
-    const room = MAX_PHOTOS - attachedPhotos.length;
-    if (room <= 0) {
-      setErrors((prev) => ({ ...prev, photos: lang === 'es' ? `Máximo ${MAX_PHOTOS} fotos por cotización.` : `Maximum ${MAX_PHOTOS} photos per quote.` }));
-      e.target.value = '';
-      return;
-    }
-    const picked = Array.from(files).slice(0, room);
-    if (files.length > room) {
-      setErrors((prev) => ({ ...prev, photos: lang === 'es' ? `Solo se tomaron las primeras ${MAX_PHOTOS} fotos.` : `Only the first ${MAX_PHOTOS} photos were kept.` }));
-    } else {
-      setErrors((prev) => ({ ...prev, photos: undefined }));
-    }
-    const added: AttachedPhoto[] = picked.map((file) => ({ file, preview: URL.createObjectURL(file), status: 'checking' as const }));
-    setOmitFailedPhotos(false);
-    setAttachedPhotos((prev) => [...prev, ...added]);
-    e.target.value = '';
-    // Validar cada foto al adjuntarla: si falla o pesa demasiado, el aviso
-    // se ve en este paso y la confirmación queda bloqueada (ver abajo).
-    added.forEach((photo) => {
-      downscalePhoto(photo.file)
-        .then((dataUrl) => {
-          const approxBytes = Math.round((dataUrl.length * 3) / 4);
-          const ok = approxBytes <= MAX_PHOTO_BYTES;
-          setAttachedPhotos((prev) => prev.map((item) => item.preview === photo.preview ? { ...item, status: ok ? 'ok' as const : 'failed' as const, dataUrl: ok ? dataUrl : undefined } : item));
-        })
-        .catch(() => {
-          setAttachedPhotos((prev) => prev.map((item) => item.preview === photo.preview ? { ...item, status: 'failed' as const } : item));
-        });
-    });
-  };
-
-  const failedPhotos = attachedPhotos.filter((photo) => photo.status === 'failed');
-  const checkingPhotos = attachedPhotos.some((photo) => photo.status === 'checking');
-  const photosBlocked = checkingPhotos || (failedPhotos.length > 0 && !omitFailedPhotos);
-  const removeFailedPhotos = () => {
-    attachedPhotos.forEach((photo) => { if (photo.status === 'failed') URL.revokeObjectURL(photo.preview); });
-    setAttachedPhotos((prev) => prev.filter((photo) => photo.status !== 'failed'));
-    setOmitFailedPhotos(false);
-  };
-  const removePhoto = (idx: number) => {
-    setAttachedPhotos((prev) => {
-      const removed = prev[idx];
-      if (removed) URL.revokeObjectURL(removed.preview);
-      return prev.filter((_, i) => i !== idx);
-    });
-  };
-
-  const handleSendWhatsApp = async () => {
-    if (sending || sent) return;
-    setSaveWarning(null);
+  const handleSendWhatsApp = () => {
+    if (sent) return;
     setPopupBlocked(false);
 
-    if (photosBlocked) { goToStep(2); return; }
     const nextErrors = validateQuoteContact(vehicleModel, clientPhone, lang);
     const vehicle = vehicleModel.trim();
     setErrors((prev) => ({ ...prev, ...nextErrors }));
     if (nextErrors.vehicle || nextErrors.phone) return;
 
-    setSending(true);
-    let quoteId: string | null = null;
-    let photoCount = 0;
-    try {
-      // Reducir las fotos antes de enviarlas para que quepan en la solicitud.
-      const okPhotos = attachedPhotos.filter((photo) => photo.status === 'ok' && photo.dataUrl);
-      const photoData: string[] = okPhotos.map((photo) => photo.dataUrl as string);
-      photoCount = photoData.length;
-
-      // Guardar la cotización en el sistema ANTES de abrir WhatsApp.
-      // Si el guardado falla, no se bloquea el envío: se avisa y se
-      // sigue a WhatsApp con los datos.
-      const response = await fetch('/api/quote', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          clientName: clientName.trim(),
-          clientPhone: clientPhone.trim(),
-          vehicle,
-          serviceId: activeService.id,
-          estimatedRange: `$${activeService.minMxn.toLocaleString()} - $${activeService.maxMxn.toLocaleString()} MXN`,
-          description: damageNotes.trim(),
-          photos: photoData.map((data, i) => ({ name: okPhotos[i]?.file.name || `foto-${i + 1}.jpg`, data })),
-        }),
-      });
-      const result = await response.json().catch(() => null);
-      if (response.ok && result?.ok) {
-        quoteId = result.quoteId as string;
-      } else {
-        setSaveWarning(
-          lang === 'es'
-            ? 'No se pudo guardar tu solicitud en el sistema, pero puedes enviarla por WhatsApp con el botón de abajo.'
-            : 'Your request could not be saved in our system, but you can still send it via WhatsApp with the button below.'
-        );
-      }
-    } catch {
-      setSaveWarning(
-        lang === 'es'
-          ? 'No se pudo guardar tu solicitud en el sistema, pero puedes enviarla por WhatsApp con el botón de abajo.'
-          : 'Your request could not be saved in our system, but you can still send it via WhatsApp with the button below.'
-      );
-    }
-
-    const photoLine =
-      photoCount > 0
-        ? `\n*Fotos:* ${photoCount} foto(s) adjunta(s) en la solicitud web, visibles en el panel del taller.`
-        : '';
     const text =
 `*SOLICITUD DE VALORACIÓN - CARROCERÍA Y PINTURA NOGALES*
----------------------------------------${quoteId ? `\n*Folio web:* ${quoteId}` : ''}
+---------------------------------------
 *Cliente:* ${clientName.trim() || 'Cliente web'}
 *Teléfono:* ${clientPhone.trim()}
 *Servicio solicitado:* ${activeService.nameEs}
 *Vehículo:* ${vehicle}
 *Estimado orientativo:* $${activeService.minMxn.toLocaleString()} - $${activeService.maxMxn.toLocaleString()} MXN (Aprox. $${usdMin} - $${usdMax} USD)
 Precio final sujeto a revisión física del vehículo.
-*Detalles:* ${damageNotes.trim() || 'Sin notas'}${photoLine}
+*Detalles:* ${damageNotes.trim() || 'Sin notas'}
 ---------------------------------------
 _Hola, envío mis datos para una valoración personalizada de mi auto en José Zazueta #16, Los Encinos._`;
 
@@ -238,26 +73,21 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
     const opened = window.open(url, '_blank');
     if (!opened) setPopupBlocked(true);
     trackLead(activeService.id, activeService.minMxn);
-    setSent({ quoteId, whatsappUrl: url });
-    setSending(false);
+    setSent({ whatsappUrl: url });
   };
 
   const resetForm = () => {
-    attachedPhotos.forEach((p) => URL.revokeObjectURL(p.preview));
-    setAttachedPhotos([]);
     setVehicleModel('');
     setClientName('');
     setClientPhone('');
     setDamageNotes('');
     setErrors({});
-    setSaveWarning(null);
     setPopupBlocked(false);
     setSent(null);
     goToStep(1);
   };
 
   const reviewDetails = () => {
-    if (photosBlocked) return;
     const nextErrors = validateQuoteContact(vehicleModel, clientPhone, lang);
     setErrors((prev) => ({ ...prev, vehicle: nextErrors.vehicle, phone: nextErrors.phone }));
     if (nextErrors.vehicle || nextErrors.phone) {
@@ -282,7 +112,7 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
         </div>
         <div className="quote-device">
           <header className="quote-topbar">
-            <button type="button" className="quote-round" disabled={step === 1 || sending} onClick={() => goToStep(step === 3 ? 2 : 1)} aria-label={es ? 'Paso anterior' : 'Previous step'}><ArrowLeft aria-hidden="true" /></button>
+            <button type="button" className="quote-round" disabled={step === 1} onClick={() => goToStep(step === 3 ? 2 : 1)} aria-label={es ? 'Paso anterior' : 'Previous step'}><ArrowLeft aria-hidden="true" /></button>
             <div><span>{es ? 'CARROCERÍA Y PINTURA' : 'AUTO BODY & PAINT'}</span><strong>{es ? 'Tu cotización' : 'Your estimate'}</strong></div>
             <span className="quote-count">0{step}</span>
           </header>
@@ -299,26 +129,15 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
                 </span>
                 <div>
                   <div className="text-sm sm:text-base font-bold text-white">
-                    {lang === 'es' ? '¡Solicitud enviada!' : 'Request sent!'}
+                    {lang === 'es' ? 'Falta un paso: envía el mensaje' : 'One more step: send the message'}
                   </div>
                   <p className="text-xs sm:text-sm text-neutral-300 mt-1 leading-relaxed">
                     {lang === 'es'
-                      ? 'Tu solicitud quedó registrada y se abrió WhatsApp con tus datos. Te contestamos por WhatsApp.'
-                      : 'Your request was registered and WhatsApp opened with your details. We will reply on WhatsApp.'}
+                      ? 'Se abrió WhatsApp con tus datos. Toca enviar y, si quieres, adjunta fotos del daño en el chat.'
+                      : 'WhatsApp opened with your details. Tap send and, if you like, attach photos of the damage in the chat.'}
                   </p>
-                  {sent.quoteId && (
-                    <p className="text-xs text-emerald-300 font-semibold mt-1">
-                      {lang === 'es' ? 'Folio web:' : 'Web reference:'} {sent.quoteId}
-                    </p>
-                  )}
                 </div>
               </div>
-              {saveWarning && (
-                <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{saveWarning}</span>
-                </div>
-              )}
               {popupBlocked && (
                 <a
                   href={sent.whatsappUrl}
@@ -359,41 +178,7 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
               <div><label htmlFor={`${photoInputId}-phone`}>{es ? 'Teléfono o WhatsApp *' : 'Phone or WhatsApp *'}</label><input id={`${photoInputId}-phone`} type="tel" autoComplete="tel" required value={clientPhone} placeholder={es ? 'Tu número de contacto' : 'Your contact number'} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? `${photoInputId}-phone-error` : undefined} onChange={(e) => { setClientPhone(e.target.value); setErrors((prev) => ({ ...prev, phone: undefined })); }} />
                 {errors.phone && <p id={`${photoInputId}-phone-error`} className="quote-error" role="alert">{errors.phone}</p>}
               </div>
-              <div><div className="quote-photo-heading"><label htmlFor={photoInputId}>{es ? 'Fotos del daño' : 'Damage photos'}</label><span>{es ? 'Opcional' : 'Optional'}</span></div>
-                <label className="quote-upload" htmlFor={photoInputId}><Upload aria-hidden="true" /><span><strong>{es ? 'Adjuntar fotos' : 'Attach photos'}</strong><small>{es ? 'Hasta 3 imágenes de tu auto' : 'Up to 3 images of your car'}</small></span><span aria-hidden="true">+</span></label>
-                <input id={photoInputId} type="file" accept="image/*" multiple onChange={handlePhotoUpload} className="quote-file-input" />
-                {errors.photos && <p role="alert" className="quote-error">{errors.photos}</p>}
-                {checkingPhotos && <p role="status" className="quote-error">{es ? 'Revisando tus fotos…' : 'Checking your photos…'}</p>}
-                {failedPhotos.length > 0 && !omitFailedPhotos && (
-                  <div role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200 space-y-2">
-                    <p>{es ? `${failedPhotos.length} foto(s) no se pudieron adjuntar por su tamaño o formato (${failedPhotos.map((f) => f.file.name).join(', ')}). Quítala(s) y adjunta otra, u omítela(s) para enviar sin esa foto.` : `${failedPhotos.length} photo(s) could not be attached due to size or format (${failedPhotos.map((f) => f.file.name).join(', ')}). Remove and attach another, or skip to send without it.`}</p>
-                    <div className="flex gap-2 flex-wrap">
-                      <button type="button" onClick={removeFailedPhotos} className="underline underline-offset-4 font-semibold">{es ? 'Quitar foto(s) fallida(s)' : 'Remove failed photo(s)'}</button>
-                      <button type="button" onClick={() => setOmitFailedPhotos(true)} className="underline underline-offset-4 font-semibold">{es ? 'Omitir y enviar sin esa foto' : 'Skip and send without it'}</button>
-                    </div>
-                  </div>
-                )}
-                {failedPhotos.length > 0 && omitFailedPhotos && <p role="status" className="quote-error">{es ? 'Enviarás la cotización sin la(s) foto(s) fallida(s).' : 'You will send the quote without the failed photo(s).'}</p>}
-              </div>
-          {attachedPhotos.length > 0 && (
-            <div className="flex gap-2.5 overflow-x-auto py-1">
-              {attachedPhotos.map((photo, i) => (
-                <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border border-white/10 shrink-0 shadow-md">
-                  <img src={photo.preview} alt={`Foto ${i + 1}`} className="w-full h-full object-cover" />{photo.status === 'failed' && <span className="absolute inset-x-0 bottom-0 bg-amber-500 text-black text-[10px] font-bold text-center">{es ? 'No se adjuntó' : 'Not attached'}</span>}
-                  <button
-                    type="button"
-                    onClick={() => removePhoto(i)}
-                    aria-label={lang === 'es' ? `Quitar foto ${i + 1}` : `Remove photo ${i + 1}`}
-                    className="absolute top-1 right-1 bg-black/80 hover:bg-rose-600 text-white p-1 rounded-full transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-
-
+              <p className="quote-required-note">{es ? 'Las fotos del daño puedes mandarlas en el chat de WhatsApp.' : 'You can send photos of the damage in the WhatsApp chat.'}</p>
               <p className="quote-required-note">{es ? '* Datos necesarios para tu cotización.' : '* Required for your estimate.'}</p>
             </div>}
             {step === 3 && <div className="quote-review">
@@ -401,13 +186,12 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
               <p className="quote-usd">{es ? 'Aprox.' : 'Approx.'} ${usdMin} – ${usdMax} USD</p>
               <div className="quote-assurances"><p><Check aria-hidden="true" />{es ? 'Presupuesto sin compromiso' : 'No-obligation estimate'}</p><p><ShieldCheck aria-hidden="true" />{es ? 'Garantía por escrito' : 'Written warranty'}</p></div>
               <p className="quote-disclaimer">{es ? 'Precio final sujeto a revisión física del vehículo.' : 'Final price subject to physical inspection of the vehicle.'}</p>
-              {failedPhotos.length > 0 && !omitFailedPhotos && <p role="alert" className="quote-error">{es ? 'Una foto no se pudo adjuntar. Vuelve a editar para quitarla u omitirla antes de enviar.' : 'A photo could not be attached. Go back to remove or skip it before sending.'}</p>}
-              <div className="quote-review-details"><Car aria-hidden="true" /><span>{vehicleModel}<small>{clientPhone} · {attachedPhotos.filter((p) => p.status === 'ok').length} {es ? 'foto(s)' : 'photo(s)'}</small></span><button type="button" disabled={sending} onClick={() => goToStep(2)}>{es ? 'Editar' : 'Edit'}</button></div>
+              <div className="quote-review-details"><Car aria-hidden="true" /><span>{vehicleModel}<small>{clientPhone}</small></span><button type="button" onClick={() => goToStep(2)}>{es ? 'Editar' : 'Edit'}</button></div>
             </div>}
             <footer className="quote-step-footer">
               <p>0{step} / {steps[step - 1]}</p>
-              <button type="submit" className="quote-primary" disabled={sending || (step === 3 && Boolean(sent)) || (step > 1 && photosBlocked)}>
-                <span>{step === 1 ? (es ? 'Continuar' : 'Continue') : step === 2 ? (es ? 'Ver mi estimado' : 'See my estimate') : sending ? (es ? 'Guardando…' : 'Saving…') : sent ? (es ? 'Solicitud enviada' : 'Request sent') : (es ? 'Enviar por WhatsApp' : 'Send via WhatsApp')}</span>{step === 3 ? <MessageCircle aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
+              <button type="submit" className="quote-primary" disabled={step === 3 && Boolean(sent)}>
+                <span>{step === 1 ? (es ? 'Continuar' : 'Continue') : step === 2 ? (es ? 'Ver mi estimado' : 'See my estimate') : sent ? (es ? 'WhatsApp abierto' : 'WhatsApp opened') : (es ? 'Enviar por WhatsApp' : 'Send via WhatsApp')}</span>{step === 3 ? <MessageCircle aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
               </button>
             </footer>
           </form>
