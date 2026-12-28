@@ -635,3 +635,20 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
   transform: translateZ(1px);
 }
 .tarjeta-3d img.tarjeta-reverso { transform: rotateY(180deg) translateZ(1px); }
+
+/* Celular y tablet con el mismo acomodo que la computadora
+   (pedido del dueño 2026-12-28). */
+@media (min-width: 700px) and (max-width: 1023px) {
+  header > div { display: flex; flex-wrap: nowrap; gap: .6rem; padding-left: 1rem; padding-right: 1rem; }
+  header > div .menu-toggle { order: 3; }
+  header nav[aria-label="Contacto y redes sociales"] { order: 2; width: auto; margin-left: auto; flex-wrap: nowrap; gap: .3rem; }
+  header a[href="#"] .font-serif-luxury { font-size: 1.05rem; white-space: nowrap; }
+  header a[href="#"] > div:last-child > div:last-child { display: none; }
+  #inicio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ubicacion > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #inicio #home-title { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+}
+@media (max-width: 699px) {
+  nav[aria-label="Secciones del taller"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; padding-left: .75rem; padding-right: .75rem; }
+  nav[aria-label="Secciones del taller"] .action-pill { flex-direction: column; gap: .25rem; padding: .5rem .2rem; font-size: .68rem; text-align: center; line-height: 1.15; }
+}
