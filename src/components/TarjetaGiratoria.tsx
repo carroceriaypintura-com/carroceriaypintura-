@@ -112,9 +112,9 @@ export default function TarjetaGiratoria() {
         className="tarjeta-escena"
       >
         <div ref={cardRef} className="tarjeta-3d">
-          <img src="/assets/tarjeta/frente.jpg" width={1320} height={752} draggable={false} fetchPriority="high"
+          <img src="/assets/tarjeta/frente.jpg" width={1248} height={832} draggable={false} fetchPriority="high"
             alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
-          <img src="/assets/tarjeta/reverso.jpg" width={1320} height={752} draggable={false} className="tarjeta-reverso"
+          <img src="/assets/tarjeta/reverso.jpg" width={1248} height={832} draggable={false} className="tarjeta-reverso"
             alt="Reverso de la tarjeta con código QR para escribir por WhatsApp." />
         </div>
       </div>

@@ -619,7 +619,7 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
 .tarjeta-escena:active { cursor: grabbing; }
 .tarjeta-3d {
   position: relative;
-  aspect-ratio: 1320 / 752;
+  aspect-ratio: 3 / 2;
   transform-style: preserve-3d;
   will-change: transform;
 }
