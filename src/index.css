@@ -635,4 +635,3 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
   transform: translateZ(1px);
 }
 .tarjeta-3d img.tarjeta-reverso { transform: rotateY(180deg) translateZ(1px); }
-#inicio .tarjeta-controles .action-pill { min-width: 3.25rem; width: auto; justify-self: auto; }

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { Pause, Play, RotateCcw, RotateCw } from 'lucide-react';
 
 const SPEED = 45; // grados por segundo del giro automático
 
@@ -117,15 +116,6 @@ export default function TarjetaGiratoria() {
           <img src="/assets/tarjeta/reverso.jpg" width={1248} height={832} draggable={false} className="tarjeta-reverso"
             alt="Reverso de la tarjeta con código QR para escribir por WhatsApp." />
         </div>
-      </div>
-      <div className="tarjeta-controles flex flex-wrap items-center justify-center gap-2">
-        <button type="button" onClick={() => flip(-1)} aria-label="Girar a la izquierda" className="action-pill svc-btn !px-4"><RotateCcw aria-hidden="true" /></button>
-        <button type="button" onClick={() => { motion.current.target = null; setPlaying((p) => !p); }} className="action-pill svc-btn">
-          {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-          {playing ? 'Pausar' : 'Girar'}
-        </button>
-        <button type="button" onClick={() => flip(1)} aria-label="Girar a la derecha" className="action-pill svc-btn !px-4"><RotateCw aria-hidden="true" /></button>
-        <p className="w-full text-center text-xs text-neutral-400">Arrastra la tarjeta para moverla</p>
       </div>
     </div>
   );
