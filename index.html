@@ -64,6 +64,16 @@
         sdk.src = 'https://connect.facebook.net/en_US/sdk.js';
         document.body.appendChild(sdk);
       };
+      // Las herramientas de Cloudflare Zaraz obedecen al aviso pequeño.
+      window.__cpSyncZaraz = function () {
+        var choice = null;
+        try { choice = localStorage.getItem('cp_cookie_consent'); } catch (e) {}
+        var api = window.zaraz && window.zaraz.consent;
+        if (!choice || !api || !api.APIReady) return;
+        api.setAll(choice === 'accepted');
+        if (choice === 'accepted') api.sendQueuedEvents();
+      };
+      document.addEventListener('zarazConsentAPIReady', window.__cpSyncZaraz);
       window.__cpClearMeasurementCookies = function () {
         document.cookie.split(';').forEach(function (c) {
           var name = c.split('=')[0].trim();
@@ -106,6 +116,7 @@
           window.dispatchEvent(new CustomEvent('cp-cookie-consent', {detail: value}));
           if (value === 'accepted') window.__cpLoadMeasurement();
           else window.__cpClearMeasurementCookies();
+          window.__cpSyncZaraz();
         }
         document.getElementById('cp-cookie-accept').addEventListener('click', function(){decide('accepted');});
         document.getElementById('cp-cookie-reject').addEventListener('click', function(){decide('rejected');});
