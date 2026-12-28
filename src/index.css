@@ -606,36 +606,6 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
 
 /* Build de vista previa móvil en Cloudflare; no afecta estilos ni producción. */
 
-/* Tarjeta 3D de la portada */
-.tarjeta-escena {
-  perspective: 1200px;
-  padding: 2.5rem 0.75rem;
-  cursor: grab;
-  touch-action: pan-y; /* deslizar hacia abajo sigue moviendo la página */
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-.tarjeta-escena:active { cursor: grabbing; }
-.tarjeta-3d {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-.tarjeta-3d img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  box-shadow: 0 0 28px rgba(30, 144, 255, 0.35);
-  transform: translateZ(1px);
-}
-.tarjeta-3d img.tarjeta-reverso { transform: rotateY(180deg) translateZ(1px); }
-
 /* Celular y tablet con el mismo acomodo que la computadora
    (pedido del dueño 2026-12-28). */
 @media (min-width: 700px) and (max-width: 1023px) {

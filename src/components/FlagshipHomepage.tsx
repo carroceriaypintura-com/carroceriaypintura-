@@ -1,6 +1,5 @@
 import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
-import TarjetaGiratoria from './TarjetaGiratoria';
 
 export default function FlagshipHomepage() {
   const hoursWeekday = BUSINESS_INFO.hoursWeekday;
@@ -12,7 +11,8 @@ export default function FlagshipHomepage() {
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
           <p className="text-sm text-neutral-300">Tu taller en Los Encinos, Nogales.</p>
         </div>
-        <TarjetaGiratoria />
+        <img src="/assets/tarjeta/portada.jpg" width={1072} height={617} fetchPriority="high" className="w-full max-w-xl h-auto min-w-0 justify-self-center rounded-[2.8%/4.9%]"
+          alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
       </section>
 
       <section id="ubicacion" aria-labelledby="location-title" className="border-y border-white/10 glass-band">
