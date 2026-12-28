@@ -1,5 +1,6 @@
 import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock } from 'lucide-react';
-import { BUSINESS_INFO, FEATURED_WORK_PHOTO } from '../data/content';
+import { BUSINESS_INFO } from '../data/content';
+import TarjetaGiratoria from './TarjetaGiratoria';
 
 export default function FlagshipHomepage() {
   const hoursWeekday = BUSINESS_INFO.hoursWeekday;
@@ -11,9 +12,7 @@ export default function FlagshipHomepage() {
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
           <p className="text-sm text-neutral-300">Tu taller en Los Encinos, Nogales.</p>
         </div>
-        <figure className="rounded-2xl overflow-hidden border border-white/15 bg-black">
-          <img src={FEATURED_WORK_PHOTO.src} alt={FEATURED_WORK_PHOTO.title} fetchPriority="high" className="w-full h-[300px] sm:h-[420px] lg:h-[440px] object-contain" />
-        </figure>
+        <TarjetaGiratoria />
       </section>
 
       <section id="ubicacion" aria-labelledby="location-title" className="border-y border-white/10 glass-band">

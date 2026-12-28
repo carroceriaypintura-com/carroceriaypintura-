@@ -1014,6 +1014,3 @@ export const SERVICES_LIST = [
     warranty: 'Todo trabajo garantizado y de calidad',
   },
 ];
-
-// Chosen explicitly by the workshop owner for the homepage.
-export const FEATURED_WORK_PHOTO = REAL_WORK_PHOTOS.find((photo) => photo.id === 'jeep-cofre-abierto')!;

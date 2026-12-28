@@ -356,7 +356,6 @@ main input:not([type="file"]), main textarea, main select {
   /* Secciones y tarjetas: menos aire, mismo contenido. */
   main section[id] { padding-top: 1.6rem; padding-bottom: 1.6rem; }
   #inicio { padding-top: 1rem; padding-bottom: 1rem; gap: 1rem; }
-  #inicio figure img { height: 15rem; }
   main [class~="p-6"], main [class~="p-7"], main [class~="p-8"] { padding: 1rem; }
   main [class~="gap-6"], main [class~="gap-8"] { gap: 1rem; }
   main [class~="gap-5"] { gap: .85rem; }
@@ -401,16 +400,6 @@ main input:not([type="file"]), main textarea, main select {
   #home-title { font-size: 1.92rem; line-height: 1.12; }
   #inicio .action-pill { min-height: 3rem; font-size: .92rem; border-radius: 999px; }
 
-  /* Foto del héroe: llena el cuadro, sin bandas negras laterales.
-     Recorte centrado en el Jeep (cofre, parrilla y defensa). */
-  #inicio figure {
-    border-radius: 1.35rem;
-    box-shadow: 0 22px 48px rgba(0,0,0,.5), 0 0 28px rgba(80,160,255,.16);
-  }
-  #inicio figure img {
-    width: 100%; height: 16.75rem;
-    object-fit: cover; object-position: 50% 62%;
-  }
 
   /* Ubicación: mapa y botones parejos. */
   #ubicacion > div { padding: 1.35rem 1rem; gap: 1.1rem; }
@@ -437,8 +426,6 @@ main input:not([type="file"]), main textarea, main select {
   img, video, iframe { max-width: 100%; }
   main, main section, main nav, footer { min-width: 0; }
   main h1, main h2, main h3, main p, main li, main a, main button { overflow-wrap: break-word; }
-  /* Foto del héroe llena el cuadro también en tablet, sin bandas negras. */
-  #inicio figure img { object-fit: cover; object-position: 50% 62%; }
   /* Rejillas: ninguna columna empuja fuera de la pantalla. */
   main [class*="grid"] > * { min-width: 0; }
 }
@@ -466,8 +453,6 @@ main input:not([type="file"]), main textarea, main select {
   /* Héroe: botón píldora como en escritorio, no barra completa. */
   #inicio .action-pill { width: auto; min-width: 13.5rem; justify-self: start; padding-left: 1.4rem; padding-right: 1.4rem; }
   #home-title { font-size: clamp(1.85rem, 8.6vw, 2.15rem); }
-  #inicio figure { width: 100%; }
-  #inicio figure img { height: clamp(15rem, 68vw, 17.5rem); }
   /* Ubicación y secciones: mismo orden y botones parejos. */
   #ubicacion iframe { width: 100%; }
   nav[aria-label="Secciones del taller"] .action-pill { width: 100%; }
@@ -543,8 +528,6 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
   #inicio p:first-child { font-size: 9px; letter-spacing: .16em; }
   #home-title { font-size: 26px; line-height: 1.12; }
   #inicio p:last-child { font-size: 12px; }
-  #inicio figure { border-radius: 16px; width: 100%; }
-  #inicio figure img { width: 100%; height: 225px; object-fit: cover; object-position: 50% 62%; }
 
   /* Visítanos compacto, botones parejos como la captura */
   #ubicacion > div { padding: 14px; gap: 10px; }
@@ -566,7 +549,6 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
   header nav[aria-label="Contacto y redes sociales"] a:nth-child(2),
   header nav[aria-label="Contacto y redes sociales"] a:nth-child(3) { padding: 0 7px; font-size: 10px; }
   #home-title { font-size: 24px; }
-  #inicio figure img { height: 200px; }
 }
 @media (max-width: 340px) {
   header nav[aria-label="Contacto y redes sociales"] { gap: 3px; }
@@ -623,3 +605,34 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
 }
 
 /* Build de vista previa móvil en Cloudflare; no afecta estilos ni producción. */
+
+/* Tarjeta 3D de la portada */
+.tarjeta-escena {
+  perspective: 1200px;
+  padding: 2.5rem 0.75rem;
+  cursor: grab;
+  touch-action: pan-y; /* deslizar hacia abajo sigue moviendo la página */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.tarjeta-escena:active { cursor: grabbing; }
+.tarjeta-3d {
+  position: relative;
+  aspect-ratio: 1320 / 752;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tarjeta-3d img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 0 28px rgba(30, 144, 255, 0.35);
+  transform: translateZ(1px);
+}
+.tarjeta-3d img.tarjeta-reverso { transform: rotateY(180deg) translateZ(1px); }
+#inicio .tarjeta-controles .action-pill { min-width: 3.25rem; width: auto; justify-self: auto; }
