@@ -44,7 +44,7 @@ export default function Miniatura({ red, url, src, titulo }: Props) {
   return (
     <span ref={ref} className="relative block w-full aspect-square overflow-hidden bg-neutral-900">
       {imagen && !fallo ? (
-        <img src={imagen} alt={titulo} loading="lazy" referrerPolicy="no-referrer" onError={() => setFallo(true)} className="w-full h-full object-cover" />
+        <img src={imagen} alt={titulo} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFallo(true)} className="w-full h-full object-cover" />
       ) : (
         <span className={`w-full h-full flex flex-col items-center justify-center gap-1.5 p-2 bg-gradient-to-br ${fondo} text-white text-center`}>
           {red === 'instagram' ? <Instagram className="w-7 h-7" /> : red === 'facebook' ? <Facebook className="w-7 h-7" /> : <i className="fa-brands fa-tiktok text-2xl" aria-hidden="true"></i>}

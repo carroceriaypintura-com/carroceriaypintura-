@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { trackWhatsAppClick } from '../lib/analytics';
+import { ESFERA_LOGO } from '../data/esferaLogo';
 
 const menuGroups = [
   {
@@ -74,12 +75,12 @@ export default function Header() {
           href="#" 
           className="flex items-center gap-2.5 sm:gap-4 group min-w-0 shrink-0"
         >
-          {/* Silver Chrome Shield Logo with Car Silhouette */}
-          <div className="relative w-10 h-12 sm:w-14 sm:h-16 shrink-0 transition-transform duration-300 group-hover:scale-105">
+          {/* Esfera dorada de Diego en lugar del logo */}
+          <div className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-105">
             <img
-              src="/assets/new_design/shield_badge.png"
-              alt="Carrocería y Pintura Nogales"
-              className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(255,255,255,0.12)]"
+              src={ESFERA_LOGO}
+              alt="Esfera Taller de Carrocería y Pintura"
+              className="block w-full h-full object-contain object-center filter drop-shadow-[0_4px_12px_rgba(212,175,55,0.35)]"
             />
           </div>
 

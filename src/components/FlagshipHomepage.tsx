@@ -1,5 +1,6 @@
-import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock } from 'lucide-react';
+import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock, CalendarCheck, Box } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
+import { TARJETA_TRANSPARENTE } from '../data/tarjetaTransparente';
 
 export default function FlagshipHomepage() {
   const hoursWeekday = BUSINESS_INFO.hoursWeekday;
@@ -9,12 +10,44 @@ export default function FlagshipHomepage() {
         <div className="space-y-4">
           <p className="text-xs font-semibold tracking-widest text-amber-300 uppercase">Carrocería · Pintura · Detallado</p>
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
-          <p className="text-sm text-neutral-300">Tu taller en Los Encinos, Nogales.</p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <a href="https://www.smsreminder.co/book/rJlOppKTmB3xLbGe/taller-de-carroceria?placement=gbp_book" target="_blank" rel="noopener noreferrer" className="hero-btn hero-btn-azul"><CalendarCheck aria-hidden="true" />Agendar Cita</a>
+            <a href="#redes-sociales" className="hero-btn hero-btn-carbono"><Box aria-hidden="true" />Ver Trabajos</a>
+          </div>
         </div>
-        <img src="/assets/tarjeta/portada.jpg" width={1072} height={617} fetchPriority="high" className="w-full max-w-xl h-auto min-w-0 justify-self-center rounded-[2.8%/4.9%]"
-          alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
+        {/* Tarjeta HORIZONTAL de Diego, reducida un poco, con efecto 3D
+            (perspectiva + inclinacion + flotacion suave), sobre el UNICO
+            video de fondo de la pagina (el video fijo de App.tsx).
+            Fondo oscuro transparente: ese video se ve a traves de ella. */}
+        <style>{`
+          .tarjeta-3d-wrap{perspective:1100px;justify-self:center;width:86%;max-width:28rem;min-width:0}
+          .tarjeta-3d{display:block;width:100%;height:auto;border-radius:18px;
+            transform:rotateY(-9deg) rotateX(4deg);
+            transform-style:preserve-3d;will-change:transform;
+            filter:drop-shadow(0 0 22px rgba(56,189,248,.45)) drop-shadow(0 24px 35px rgba(0,0,0,.6));
+            animation:tarjeta3dFlota 6s ease-in-out infinite}
+          @keyframes tarjeta3dFlota{
+            0%,100%{transform:rotateY(-9deg) rotateX(4deg) translateY(0)}
+            50%{transform:rotateY(-5deg) rotateX(2deg) translateY(-8px)}}
+          .hero-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:16px;font-weight:700;font-size:1rem;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s ease,filter .2s ease}
+          .hero-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+          .hero-btn svg{width:22px;height:22px}
+          .hero-btn-azul{background:linear-gradient(180deg,#2f7de1,#1d5fc0);border:1px solid rgba(125,190,255,.55)}
+          .hero-btn-rojo{background:linear-gradient(180deg,#e03434,#b91c1c);border:1px solid rgba(255,140,140,.5)}
+          .hero-btn-carbono{background:repeating-linear-gradient(45deg,#1a1d22 0 6px,#121418 6px 12px),repeating-linear-gradient(-45deg,#1a1d22 0 6px,#121418 6px 12px);border:2px solid #c62f3b}
+          .hero-btn-pill{border-radius:999px;flex:1;justify-content:center;min-width:10rem}
+          @media (max-width:640px){
+            .hero-btn{gap:.4rem;padding:.55rem .9rem;border-radius:12px;font-size:.85rem;line-height:1.15;white-space:nowrap}
+            .hero-btn svg{width:18px;height:18px;flex:none}
+            .hero-btn-pill{min-width:0;padding:.6rem .45rem}
+          }
+          @media (prefers-reduced-motion:reduce){.tarjeta-3d{animation:none}}
+        `}</style>
+        <div className="tarjeta-3d-wrap">
+          <img src={TARJETA_TRANSPARENTE} width={1498} height={998} fetchPriority="high" className="tarjeta-3d"
+            alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
+        </div>
       </section>
-
       <section id="ubicacion" aria-labelledby="location-title" className="border-y border-white/10 glass-band">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid md:grid-cols-2 gap-5 items-center">
           <div className="space-y-3">
@@ -22,19 +55,18 @@ export default function FlagshipHomepage() {
             <address className="not-italic text-sm text-neutral-300">{BUSINESS_INFO.address}<br />{BUSINESS_INFO.city}</address>
             <p className="text-xs text-neutral-400 flex items-center gap-2"><Clock className="w-4 h-4 shrink-0" aria-hidden="true" />{hoursWeekday}</p>
             <div className="flex flex-wrap gap-2">
-              <a href={BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="action-pill svc-btn"><Navigation aria-hidden="true" />Cómo llegar</a>
-              <a href={`tel:${BUSINESS_INFO.phoneCall}`} className="action-pill svc-btn"><Phone aria-hidden="true" />Llamar</a>
+              <a href={BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="hero-btn hero-btn-azul hero-btn-pill"><Navigation aria-hidden="true" />Cómo llegar</a>
+              <a href={`tel:${BUSINESS_INFO.phoneCall}`} className="hero-btn hero-btn-rojo hero-btn-pill"><Phone aria-hidden="true" />Llamar al taller</a>
             </div>
           </div>
           <iframe title="Mini mapa del taller en Los Encinos, Nogales" src="https://maps.google.com/maps?q=31.2988874,-110.9549794&z=16&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="w-full h-48 sm:h-56 rounded-2xl border border-white/15" />
         </div>
       </section>
-
-      <nav aria-label="Secciones del taller" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-        <a href="#servicios" className="action-pill svc-btn"><Wrench aria-hidden="true" />Servicios</a>
-        <a href="#cotizador" className="action-pill svc-btn"><Calculator aria-hidden="true" />Cotizar</a>
-        <a href="#redes-sociales" className="action-pill svc-btn"><Images aria-hidden="true" />Videos y fotos</a>
-        <a href="#ubicacion" className="action-pill svc-btn"><MapPin aria-hidden="true" />Ubicación</a>
+      <nav aria-label="Secciones del taller" className="taller-nav-grid max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 sm:grid-cols-4">
+        <a href="#servicios" className="taller-btn"><Wrench aria-hidden="true" /><span>Servicios</span></a>
+        <a href="#cotizador" className="taller-btn taller-btn-destacado"><Calculator aria-hidden="true" /><span>Cotizar</span></a>
+        <a href="#redes-sociales" className="taller-btn"><Images aria-hidden="true" /><span>Videos y fotos</span></a>
+        <a href="#ubicacion" className="taller-btn"><MapPin aria-hidden="true" /><span>Ubicación</span></a>
       </nav>
     </div>
   );
