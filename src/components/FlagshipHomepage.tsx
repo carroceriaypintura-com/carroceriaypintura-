@@ -24,7 +24,7 @@ export default function FlagshipHomepage() {
           .tarjeta-3d{display:block;width:100%;height:auto;border-radius:18px;
             transform:rotateY(-9deg) rotateX(4deg);
             transform-style:preserve-3d;will-change:transform;
-            filter:drop-shadow(0 0 22px rgba(56,189,248,.45)) drop-shadow(0 24px 35px rgba(0,0,0,.6));
+            filter:saturate(1.45) contrast(1.1) brightness(1.06) drop-shadow(0 0 30px rgba(47,123,255,.8)) drop-shadow(0 24px 35px rgba(0,0,0,.6));
             animation:tarjeta3dFlota 6s ease-in-out infinite}
           @keyframes tarjeta3dFlota{
             0%,100%{transform:rotateY(-9deg) rotateX(4deg) translateY(0)}
@@ -32,9 +32,9 @@ export default function FlagshipHomepage() {
           .hero-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:16px;font-weight:700;font-size:1rem;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s ease,filter .2s ease}
           .hero-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
           .hero-btn svg{width:22px;height:22px}
-          .hero-btn-azul{background:linear-gradient(180deg,#2f7de1,#1d5fc0);border:1px solid rgba(125,190,255,.55)}
-          .hero-btn-rojo{background:linear-gradient(180deg,#e03434,#b91c1c);border:1px solid rgba(255,140,140,.5)}
-          .hero-btn-carbono{background:repeating-linear-gradient(45deg,#1a1d22 0 6px,#121418 6px 12px),repeating-linear-gradient(-45deg,#1a1d22 0 6px,#121418 6px 12px);border:2px solid #c62f3b}
+          .hero-btn-azul{background:linear-gradient(180deg,#2f7bff,#0047d6);border:1px solid #7fb3ff;box-shadow:0 10px 28px rgba(47,123,255,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+          .hero-btn-rojo{background:linear-gradient(180deg,#f43f3f,#c40000);border:1px solid rgba(255,160,160,.7);box-shadow:0 10px 28px rgba(220,38,38,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+          .hero-btn-carbono{background:repeating-linear-gradient(45deg,#1a1d22 0 6px,#121418 6px 12px),repeating-linear-gradient(-45deg,#1a1d22 0 6px,#121418 6px 12px);border:2px solid #e11d2e;box-shadow:0 10px 28px rgba(47,123,255,.35),inset 0 1px 0 rgba(255,255,255,.2)}
           .hero-btn-pill{border-radius:999px;flex:1;justify-content:center;min-width:10rem}
           @media (max-width:640px){
             .hero-btn{gap:.4rem;padding:.55rem .9rem;border-radius:12px;font-size:.85rem;line-height:1.15;white-space:nowrap}
