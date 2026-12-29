@@ -76,11 +76,11 @@ export default function Header() {
           className="flex items-center gap-2.5 sm:gap-4 group min-w-0 shrink-0"
         >
           {/* Esfera dorada de Diego en lugar del logo */}
-          <div className="relative w-11 h-14 sm:w-14 sm:h-16 shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-105">
             <img
               src={ESFERA_LOGO}
               alt="Esfera Taller de Carrocería y Pintura"
-              className="w-full h-full object-cover rounded-[45%] filter drop-shadow-[0_4px_12px_rgba(212,175,55,0.35)]"
+              className="block w-full h-full object-contain object-center filter drop-shadow-[0_4px_12px_rgba(212,175,55,0.35)]"
             />
           </div>
 

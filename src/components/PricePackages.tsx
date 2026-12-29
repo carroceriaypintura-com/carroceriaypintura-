@@ -12,6 +12,8 @@ interface PricePackagesProps {
 // no publicar sin su aprobación viendo esta sección.
 const PACKAGES = [
   {
+    label: 'Paquete 1',
+    labelEn: 'Package 1',
     name: 'Interior completo',
     nameEn: 'Full interior',
     price: 1500,
@@ -23,6 +25,8 @@ const PACKAGES = [
     itemsEn: ['Carpet and seat wash', 'Interior detailing', 'Plastic and glass cleaning'],
   },
   {
+    label: 'Paquete 2',
+    labelEn: 'Package 2',
     name: 'Pulido y faros',
     nameEn: 'Polish and headlights',
     price: 1800,
@@ -30,8 +34,10 @@ const PACKAGES = [
     itemsEn: ['Mirror polish', 'Headlight restoration', 'Tire and plastic shine'],
   },
   {
-    name: 'Paquete 2',
-    nameEn: 'Package 2',
+    label: 'Paquete 3',
+    labelEn: 'Package 3',
+    name: 'Lavado, pulida y cerámica',
+    nameEn: 'Wash, polish and ceramic',
     price: 2500,
     items: [
       'Lavado de alfombra y asientos',
@@ -42,8 +48,10 @@ const PACKAGES = [
     itemsEn: ['Carpet and seat wash', 'Polish', 'Ceramic', 'Tire and plastic shine'],
   },
   {
-    name: 'Paquete 1',
-    nameEn: 'Package 1',
+    label: 'Paquete 4',
+    labelEn: 'Package 4',
+    name: 'Corrección y detallado',
+    nameEn: 'Paint correction and detailing',
     price: 3000,
     items: [
       'Corrección de pintura',
@@ -54,6 +62,8 @@ const PACKAGES = [
     itemsEn: ['Paint correction', 'Ceramic', 'Full interior detailing', 'Headlight polish'],
   },
   {
+    label: 'Paquete 5',
+    labelEn: 'Package 5',
     name: 'Motor y chasis',
     nameEn: 'Engine and chassis',
     price: 4000,
@@ -61,6 +71,8 @@ const PACKAGES = [
     itemsEn: ['Engine wash', 'Chassis wash', 'Engine plastic shine'],
   },
   {
+    label: 'Paquete 6',
+    labelEn: 'Package 6',
     name: 'Cerámico',
     nameEn: 'Ceramic',
     price: 4500,
@@ -152,10 +164,12 @@ export default function PricePackages({ lang }: PricePackagesProps) {
         >
           {PACKAGES.map((pkg) => {
             const name = es ? pkg.name : pkg.nameEn;
+            const label = es ? pkg.label : pkg.labelEn;
             const items = es ? pkg.items : pkg.itemsEn;
             return (
               <article key={pkg.name} className="glass-panel rounded-2xl p-5 flex flex-col">
-                <h3 className="text-lg font-bold text-white">{name}</h3>
+                <span className="inline-flex w-fit rounded-full border border-cyan-300/40 bg-cyan-400/10 px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide text-cyan-200">{label}</span>
+                <h3 className="mt-2 text-lg font-bold text-white">{name}</h3>
                 <p className="mt-1 text-4xl font-extrabold text-white tracking-tight">
                   ${pkg.price.toLocaleString(es ? 'es-MX' : 'en-US')}
                   <span className="ml-1 text-sm font-semibold text-neutral-300">MXN</span>
@@ -169,7 +183,7 @@ export default function PricePackages({ lang }: PricePackagesProps) {
                   ))}
                 </ul>
                 <a
-                  href={whatsappHref(name, pkg.price)}
+                  href={whatsappHref(`${label} — ${name}`, pkg.price)}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackWhatsAppClick('paquetes')}
