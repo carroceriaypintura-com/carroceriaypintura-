@@ -15,7 +15,7 @@ export default function FlagshipHomepage() {
         {/* Pura tarjeta inclinada (sin flechas, sin 360, sin base), chiquita,
             sobre el UNICO video de fondo de la pagina (el video fijo de App.tsx).
             Transparente alrededor: el video se ve continuo detras de ella. */}
-        <img src={TARJETA_TRANSPARENTE} width={1000} height={669} fetchPriority="high" className="w-[84%] max-w-md h-auto min-w-0 justify-self-center drop-shadow-[0_0_22px_rgba(56,189,248,0.45)] drop-shadow-[0_18px_35px_rgba(0,0,0,0.55)]"
+        <img src={TARJETA_TRANSPARENTE} width={1000} height={669} fetchPriority="high" className="w-[76%] max-w-sm h-auto min-w-0 justify-self-center drop-shadow-[0_0_22px_rgba(56,189,248,0.45)] drop-shadow-[0_18px_35px_rgba(0,0,0,0.55)]"
           alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
       </section>
       <section id="ubicacion" aria-labelledby="location-title" className="border-y border-white/10 glass-band">
