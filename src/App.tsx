@@ -12,6 +12,7 @@ import SocialShowcase from './components/SocialShowcase';
 import QuoteEstimator from './components/QuoteEstimator';
 import LocationContact from './components/LocationContact';
 import Footer from './components/Footer';
+import HelpAgent from './components/HelpAgent';
 import { BACKGROUND_VIDEO, BACKGROUND_POSTER, BUSINESS_INFO } from './data/content';
 import { trackWhatsAppClick } from './lib/analytics';
 
@@ -82,6 +83,8 @@ export default function App() {
 
       {/* 8. Modern Quiet Footer */}
       <Footer lang={lang} />
+
+      <HelpAgent />
 
       {/* Floating Action Buttons */}
       <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5">
