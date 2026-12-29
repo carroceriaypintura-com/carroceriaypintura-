@@ -639,7 +639,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
               aria-expanded={openEmbed === 'facebook'}
               className={`rounded-2xl overflow-hidden border text-left cursor-pointer transition-all ${openEmbed === 'facebook' ? 'border-blue-400/70' : 'border-white/10 hover:border-blue-400/40'} bg-[#1a1d26]`}
             >
-              <img src="/assets/workshop/tahoe-negra-lona-genesis.jpg" alt="Publicación de Facebook @carroceriaypintura.g" loading="lazy" className="w-full aspect-square object-cover bg-neutral-900" />
+              <img src="/assets/workshop/tahoe-negra-lona-genesis.jpg" alt="Publicación de Facebook @carroceriaypintura.g" loading="lazy" decoding="async" className="w-full aspect-square object-cover bg-neutral-900" />
               <span className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold text-white">
                 <Facebook className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <span className="truncate">@carroceriaypintura.g</span>
@@ -748,7 +748,7 @@ export default function SocialShowcase({ lang }: SocialShowcaseProps) {
                           <span className="absolute inset-0 flex items-center justify-center"><Play className="w-6 h-6 text-white drop-shadow" /></span>
                         </span>
                       ) : (
-                        <img src={item.image} alt={item.title} loading="lazy" onError={() => item.postId && handleImageError(item.postId)} className="w-full aspect-square object-cover transition-transform group-hover:scale-105" />
+                        <img src={item.image} alt={item.title} loading="lazy" decoding="async" onError={() => item.postId && handleImageError(item.postId)} className="w-full aspect-square object-cover transition-transform group-hover:scale-105" />
                       )}
                       <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 flex items-center justify-center">
                         {item.platform === 'instagram' ? <Instagram className="w-3 h-3 text-rose-300" /> : item.platform === 'tiktok' ? <i className="fa-brands fa-tiktok text-[10px] text-white" aria-hidden="true"></i> : item.platform === 'taller' ? <Camera className="w-3 h-3 text-amber-300" /> : <Facebook className="w-3 h-3 text-blue-300" />}

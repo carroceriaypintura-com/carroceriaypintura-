@@ -720,3 +720,32 @@ nav[aria-label="Secciones del taller"] .taller-btn-destacado:hover svg { color: 
     height: 20px;
   }
 }
+
+/* Optimización móvil profesional (vista previa PR #76, 2026-12-28).
+   Cambios pequeños sobre el diseño existente: no quita secciones,
+   no cambia textos, colores ni lógica. Solo espaciado, legibilidad,
+   áreas táctiles y rendimiento en pantallas pequeñas. */
+html { -webkit-tap-highlight-color: transparent; }
+img, video, iframe { max-width: 100%; }
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+@media (max-width: 767px) {
+  body { text-rendering: optimizeLegibility; }
+  main section { scroll-margin-top: 128px; }
+  main h1 { line-height: 1.08; letter-spacing: -.01em; }
+  main h2 { line-height: 1.15; text-wrap: balance; }
+  main p { text-wrap: pretty; }
+  /* Tarjetas y paneles: proporción y aire consistentes */
+  main .glass-panel { border-radius: 1rem; }
+  /* Cotizador y formularios: 16px evita el zoom automático de iOS */
+  main input, main select, main textarea { font-size: 16px !important; min-height: 44px; }
+  main button, main summary { touch-action: manipulation; }
+  /* Mapa de ubicación: altura útil sin dominar la pantalla */
+  #ubicacion iframe { min-height: 220px; }
+  /* Galería: mosaicos sin saltos de carga */
+  #redes-sociales img { background: rgba(15,23,42,.6); }
+  /* WhatsApp flotante: respeta la zona segura del teléfono */
+  body > #root .fixed.bottom-3 { bottom: max(.75rem, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 419px) {
+  main section { scroll-margin-top: 118px; }
+}

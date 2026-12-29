@@ -58,7 +58,7 @@ export default function RealGallery({ lang }: { lang: Language }) {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
           {photos.map((item) => (
             <button type="button" key={item.id} aria-label={`${lang === 'es' ? 'Ampliar' : 'Enlarge'}: ${item.title}`} onClick={() => { setActive(allPhotos.indexOf(item)); setOpen(true); }} className="group overflow-hidden rounded-xl border border-white/15 bg-black text-left focus-visible:outline-2 focus-visible:outline-purple-400">
-              <img src={item.src} alt={item.title} loading="lazy" className="aspect-square sm:aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform" />
+              <img src={item.src} alt={item.title} loading="lazy" decoding="async" className="aspect-square sm:aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform" />
               <span className="flex items-center justify-between gap-1 text-xs sm:text-sm px-2 sm:px-3 py-2 text-neutral-200"><span className="truncate">{lang === 'es' ? item.title : item.titleEn}</span><ZoomIn aria-hidden="true" className="w-4 h-4 shrink-0 text-purple-300" /></span>
             </button>
           ))}
@@ -86,7 +86,7 @@ export default function RealGallery({ lang }: { lang: Language }) {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3 sm:p-4">
                 {allPhotos.map((item, index) => (
                   <button key={item.id} type="button" onClick={() => setActive(index)} className="rounded-xl overflow-hidden border border-white/10 bg-black text-left">
-                    <img src={item.src} alt={item.title} loading="lazy" className="aspect-[4/3] w-full object-contain" />
+                    <img src={item.src} alt={item.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-contain" />
                     <span className="block p-2 text-xs text-neutral-200">{lang === 'es' ? item.title : item.titleEn}</span>
                   </button>
                 ))}
