@@ -32,11 +32,11 @@ export default function FlagshipHomepage() {
           <iframe title="Mini mapa del taller en Los Encinos, Nogales" src="https://maps.google.com/maps?q=31.2988874,-110.9549794&z=16&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="w-full h-48 sm:h-56 rounded-2xl border border-white/15" />
         </div>
       </section>
-      <nav aria-label="Secciones del taller" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-        <a href="#servicios" className="action-pill svc-btn"><Wrench aria-hidden="true" />Servicios</a>
-        <a href="#cotizador" className="action-pill svc-btn"><Calculator aria-hidden="true" />Cotizar</a>
-        <a href="#redes-sociales" className="action-pill svc-btn"><Images aria-hidden="true" />Videos y fotos</a>
-        <a href="#ubicacion" className="action-pill svc-btn"><MapPin aria-hidden="true" />Ubicación</a>
+      <nav aria-label="Secciones del taller" className="taller-nav-grid max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 sm:grid-cols-4">
+        <a href="#servicios" className="taller-btn"><Wrench aria-hidden="true" /><span>Servicios</span></a>
+        <a href="#cotizador" className="taller-btn taller-btn-destacado"><Calculator aria-hidden="true" /><span>Cotizar</span></a>
+        <a href="#redes-sociales" className="taller-btn"><Images aria-hidden="true" /><span>Videos y fotos</span></a>
+        <a href="#ubicacion" className="taller-btn"><MapPin aria-hidden="true" /><span>Ubicación</span></a>
       </nav>
     </div>
   );

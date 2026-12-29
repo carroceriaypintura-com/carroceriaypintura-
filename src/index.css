@@ -622,3 +622,91 @@ body > div:not(#root) > a[href*="api.whatsapp.com"] {
   nav[aria-label="Secciones del taller"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; padding-left: .75rem; padding-right: .75rem; }
   nav[aria-label="Secciones del taller"] .action-pill { flex-direction: column; gap: .25rem; padding: .5rem .2rem; font-size: .68rem; text-align: center; line-height: 1.15; }
 }
+
+/* Opción 3 — Estilo Automotriz Slate & Cian (Efecto Deportivo).
+   Solo los 4 botones de secciones: Servicios, Cotizar, Videos y fotos, Ubicación. */
+nav[aria-label="Secciones del taller"].taller-nav-grid {
+  gap: 14px;
+}
+nav[aria-label="Secciones del taller"] .taller-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 14px;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+nav[aria-label="Secciones del taller"] .taller-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 3px;
+  background: #06b6d4;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 0 10px #06b6d4;
+  transition: all 0.25s ease;
+}
+nav[aria-label="Secciones del taller"] .taller-btn svg {
+  width: 28px;
+  height: 28px;
+  color: #94a3b8;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+nav[aria-label="Secciones del taller"] .taller-btn:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
+  filter: none;
+}
+nav[aria-label="Secciones del taller"] .taller-btn:hover svg {
+  color: #22d3ee;
+  transform: scale(1.08);
+}
+nav[aria-label="Secciones del taller"] .taller-btn:hover::after {
+  left: 10%;
+  width: 80%;
+  background: #22d3ee;
+  box-shadow: 0 0 15px #22d3ee;
+}
+nav[aria-label="Secciones del taller"] .taller-btn-destacado {
+  background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+  border: 1px solid #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(6, 182, 212, 0.35);
+}
+nav[aria-label="Secciones del taller"] .taller-btn-destacado svg { color: #ffffff; }
+nav[aria-label="Secciones del taller"] .taller-btn-destacado::after {
+  background: #ffffff;
+  box-shadow: 0 0 12px #ffffff;
+}
+nav[aria-label="Secciones del taller"] .taller-btn-destacado:hover {
+  background: linear-gradient(135deg, #22d3ee 0%, #0369a1 100%);
+  box-shadow: 0 8px 25px rgba(6, 182, 212, 0.55);
+}
+nav[aria-label="Secciones del taller"] .taller-btn-destacado:hover svg { color: #ffffff; }
+@media (max-width: 640px) {
+  nav[aria-label="Secciones del taller"].taller-nav-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  nav[aria-label="Secciones del taller"] .taller-btn {
+    padding: 16px 10px;
+    font-size: 14px;
+  }
+}
