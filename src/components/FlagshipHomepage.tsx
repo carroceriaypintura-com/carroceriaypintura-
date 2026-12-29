@@ -36,6 +36,11 @@ export default function FlagshipHomepage() {
           .hero-btn-rojo{background:linear-gradient(180deg,#e03434,#b91c1c);border:1px solid rgba(255,140,140,.5)}
           .hero-btn-carbono{background:repeating-linear-gradient(45deg,#1a1d22 0 6px,#121418 6px 12px),repeating-linear-gradient(-45deg,#1a1d22 0 6px,#121418 6px 12px);border:2px solid #c62f3b}
           .hero-btn-pill{border-radius:999px;flex:1;justify-content:center;min-width:10rem}
+          @media (max-width:640px){
+            .hero-btn{gap:.4rem;padding:.55rem .9rem;border-radius:12px;font-size:.85rem;line-height:1.15;white-space:nowrap}
+            .hero-btn svg{width:18px;height:18px;flex:none}
+            .hero-btn-pill{min-width:0;padding:.6rem .45rem}
+          }
           @media (prefers-reduced-motion:reduce){.tarjeta-3d{animation:none}}
         `}</style>
         <div className="tarjeta-3d-wrap">

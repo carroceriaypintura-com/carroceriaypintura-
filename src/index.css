@@ -702,11 +702,21 @@ nav[aria-label="Secciones del taller"] .taller-btn-destacado:hover {
 nav[aria-label="Secciones del taller"] .taller-btn-destacado:hover svg { color: #ffffff; }
 @media (max-width: 640px) {
   nav[aria-label="Secciones del taller"].taller-nav-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding-top: .75rem;
+    padding-bottom: .75rem;
   }
   nav[aria-label="Secciones del taller"] .taller-btn {
-    padding: 16px 10px;
-    font-size: 14px;
+    gap: 5px;
+    padding: 10px 4px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+  }
+  nav[aria-label="Secciones del taller"] .taller-btn svg {
+    width: 20px;
+    height: 20px;
   }
 }
