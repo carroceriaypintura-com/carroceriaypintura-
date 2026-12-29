@@ -12,11 +12,26 @@ export default function FlagshipHomepage() {
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
           <p className="text-sm text-neutral-300">Tu taller en Los Encinos, Nogales.</p>
         </div>
-        {/* Pura tarjeta inclinada (sin flechas, sin 360, sin base), chiquita,
-            sobre el UNICO video de fondo de la pagina (el video fijo de App.tsx).
-            Transparente alrededor: el video se ve continuo detras de ella. */}
-        <img src={TARJETA_TRANSPARENTE} width={1000} height={669} fetchPriority="high" className="w-[76%] max-w-sm h-auto min-w-0 justify-self-center drop-shadow-[0_0_22px_rgba(56,189,248,0.45)] drop-shadow-[0_18px_35px_rgba(0,0,0,0.55)]"
-          alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
+        {/* Tarjeta HORIZONTAL de Diego, reducida un poco, con efecto 3D
+            (perspectiva + inclinacion + flotacion suave), sobre el UNICO
+            video de fondo de la pagina (el video fijo de App.tsx).
+            Fondo oscuro transparente: ese video se ve a traves de ella. */}
+        <style>{`
+          .tarjeta-3d-wrap{perspective:1100px;justify-self:center;width:86%;max-width:28rem;min-width:0}
+          .tarjeta-3d{display:block;width:100%;height:auto;border-radius:18px;
+            transform:rotateY(-9deg) rotateX(4deg);
+            transform-style:preserve-3d;will-change:transform;
+            filter:drop-shadow(0 0 22px rgba(56,189,248,.45)) drop-shadow(0 24px 35px rgba(0,0,0,.6));
+            animation:tarjeta3dFlota 6s ease-in-out infinite}
+          @keyframes tarjeta3dFlota{
+            0%,100%{transform:rotateY(-9deg) rotateX(4deg) translateY(0)}
+            50%{transform:rotateY(-5deg) rotateX(2deg) translateY(-8px)}}
+          @media (prefers-reduced-motion:reduce){.tarjeta-3d{animation:none}}
+        `}</style>
+        <div className="tarjeta-3d-wrap">
+          <img src={TARJETA_TRANSPARENTE} width={1000} height={667} fetchPriority="high" className="tarjeta-3d"
+            alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
+        </div>
       </section>
       <section id="ubicacion" aria-labelledby="location-title" className="border-y border-white/10 glass-band">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid md:grid-cols-2 gap-5 items-center">
