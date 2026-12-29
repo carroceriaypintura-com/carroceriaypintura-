@@ -1,4 +1,4 @@
-import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock } from 'lucide-react';
+import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock, CalendarCheck } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { TARJETA_TRANSPARENTE } from '../data/tarjetaTransparente';
 
@@ -10,7 +10,10 @@ export default function FlagshipHomepage() {
         <div className="space-y-4">
           <p className="text-xs font-semibold tracking-widest text-amber-300 uppercase">Carrocería · Pintura · Detallado</p>
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
-          <p className="text-sm text-neutral-300">Tu taller en Los Encinos, Nogales.</p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <a href="https://www.smsreminder.co/book/rJlOppKTmB3xLbGe/taller-de-carroceria?placement=gbp_book" target="_blank" rel="noopener noreferrer" className="action-pill svc-btn"><CalendarCheck aria-hidden="true" />Reservar</a>
+            <a href={`tel:${BUSINESS_INFO.phoneCall}`} className="action-pill svc-btn"><Phone aria-hidden="true" />Llamar al taller</a>
+          </div>
         </div>
         {/* Tarjeta HORIZONTAL de Diego, reducida un poco, con efecto 3D
             (perspectiva + inclinacion + flotacion suave), sobre el UNICO
@@ -29,7 +32,7 @@ export default function FlagshipHomepage() {
           @media (prefers-reduced-motion:reduce){.tarjeta-3d{animation:none}}
         `}</style>
         <div className="tarjeta-3d-wrap">
-          <img src={TARJETA_TRANSPARENTE} width={1000} height={667} fetchPriority="high" className="tarjeta-3d"
+          <img src={TARJETA_TRANSPARENTE} width={1498} height={998} fetchPriority="high" className="tarjeta-3d"
             alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
         </div>
       </section>
