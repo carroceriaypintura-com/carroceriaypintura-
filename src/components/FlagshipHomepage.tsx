@@ -12,10 +12,11 @@ export default function FlagshipHomepage() {
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
           <p className="text-sm text-neutral-300">Tu taller en Los Encinos, Nogales.</p>
         </div>
-        <div className="relative w-full max-w-xl min-w-0 justify-self-center overflow-hidden rounded-[2.8%/4.9%]">
-          <video className="absolute inset-0 h-full w-full object-cover" src="/assets/media-local/videos/promo-nogales-jeep-remolque-recortado.mp4" autoPlay muted loop playsInline aria-hidden="true" />
-          <img src={TARJETA_TRANSPARENTE} width={1072} height={617} fetchPriority="high" className="relative w-full h-auto" alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
-        </div>
+        {/* Tarjeta transparente sobre el UNICO video de fondo de la pagina
+            (el video fijo de App.tsx). Sin video propio dentro de la tarjeta:
+            el fondo se ve a traves de ella, continuo con el resto de la portada. */}
+        <img src={TARJETA_TRANSPARENTE} width={1072} height={617} fetchPriority="high" className="w-full max-w-xl h-auto min-w-0 justify-self-center rounded-[2.8%/4.9%]"
+          alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
       </section>
       <section id="ubicacion" aria-labelledby="location-title" className="border-y border-white/10 glass-band">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid md:grid-cols-2 gap-5 items-center">
