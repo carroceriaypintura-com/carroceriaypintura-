@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { trackWhatsAppClick } from '../lib/analytics';
+import { TARJETA_TRANSPARENTE } from '../data/tarjetaTransparente';
 
 const menuGroups = [
   {
@@ -74,12 +75,12 @@ export default function Header() {
           href="#" 
           className="flex items-center gap-2.5 sm:gap-4 group min-w-0 shrink-0"
         >
-          {/* Silver Chrome Shield Logo with Car Silhouette */}
-          <div className="relative w-10 h-12 sm:w-14 sm:h-16 shrink-0 transition-transform duration-300 group-hover:scale-105">
+          {/* Tarjeta original transparente de Diego en lugar del logo */}
+          <div className="relative w-24 sm:w-32 shrink-0 transition-transform duration-300 group-hover:scale-105">
             <img
-              src="/assets/new_design/shield_badge.png"
-              alt="Carrocería y Pintura Nogales"
-              className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(255,255,255,0.12)]"
+              src={TARJETA_TRANSPARENTE}
+              alt="Tarjeta Taller de Carrocería y Pintura"
+              className="w-full h-auto object-contain filter drop-shadow-[0_4px_12px_rgba(56,189,248,0.35)]"
             />
           </div>
 
