@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bot, MessageCircle, Send, X } from 'lucide-react';
+import { MessageCircle, Send, SprayCan, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { trackWhatsAppClick } from '../lib/analytics';
 
@@ -64,6 +64,20 @@ const FALLBACK =
   'Eso te lo confirmamos directo por WhatsApp al (631) 132-2616. Si es cotización, manda fotos del carro con marca, modelo y año.';
 
 const QUICK = ['Paquetes', 'Precios', 'Horario', 'Ubicación', 'Cotizar un golpe'];
+// Muestrario de pintura: cada opción rápida es una muestra de color.
+const SWATCHES = ['#2f7bff', '#0047d6', '#00c2ff', '#d4af37', '#ff3b30'];
+// Fibra de carbono del taller, sin archivos ni costo.
+const CARBON = {
+  backgroundColor: '#070b14',
+  backgroundImage:
+    'repeating-linear-gradient(45deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 4px)',
+} as const;
+// Esfera dorada del logo, recreada con luz y sombra.
+const GOLD_SPHERE = {
+  background:
+    'radial-gradient(circle at 32% 28%, #fff3c4 0%, #f5d76e 28%, #d4af37 55%, #8a6414 82%, #5c430c 100%)',
+  boxShadow: 'inset -3px -4px 8px rgba(0,0,0,0.45), 0 0 14px rgba(212,175,55,0.55)',
+} as const;
 
 function answerFor(raw: string): string {
   const q = raw.toLowerCase();
@@ -77,7 +91,7 @@ export default function HelpAgent() {
   const [msgs, setMsgs] = useState<Msg[]>([
     {
       from: 'bot',
-      text: 'Hola, soy el asistente del taller. Pregúntame por paquetes, precios, horario o ubicación, o toca una opción.',
+      text: 'Hola, soy el asistente de cabina del taller. Pregúntame por paquetes, precios, horario o ubicación, o toca una muestra de color.',
     },
   ]);
   const endRef = useRef<HTMLDivElement>(null);
@@ -97,31 +111,44 @@ export default function HelpAgent() {
     <>
       <button
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Cerrar asistente de ayuda' : 'Abrir asistente de ayuda'}
-        className="fixed bottom-20 left-3 sm:bottom-24 sm:left-6 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0047d6] hover:bg-[#2f7bff] text-white font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(47,123,255,0.45)] transition-all hover:scale-105 cursor-pointer"
+        aria-label={open ? 'Cerrar asistente de cabina' : 'Abrir asistente de cabina'}
+        style={CARBON}
+        className="fixed bottom-20 left-3 sm:bottom-24 sm:left-6 z-40 flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full border border-[#d4af37]/70 text-white font-bold text-xs sm:text-sm shadow-[0_0_22px_rgba(47,123,255,0.5)] transition-all hover:scale-105 cursor-pointer"
       >
-        {open ? <X className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+        <span style={GOLD_SPHERE} className="grid place-items-center w-8 h-8 rounded-full shrink-0">
+          {open ? <X className="w-4 h-4 text-[#231a05]" /> : <SprayCan className="w-4 h-4 text-[#231a05]" />}
+        </span>
         <span>Ayuda</span>
+        <span aria-hidden className="flex gap-0.5">
+          <i className="w-1 h-1 rounded-full bg-[#00c2ff]" />
+          <i className="w-1 h-1 rounded-full bg-[#2f7bff] mt-0.5" />
+          <i className="w-1 h-1 rounded-full bg-[#d4af37]" />
+        </span>
       </button>
 
       {open && (
         <section
-          aria-label="Asistente de ayuda del taller"
-          className="fixed bottom-32 left-3 right-3 sm:right-auto sm:left-6 sm:bottom-36 z-40 sm:w-[360px] max-h-[65vh] flex flex-col rounded-2xl border border-[#2f7bff]/50 bg-[#0a0f1a]/95 backdrop-blur shadow-[0_0_30px_rgba(47,123,255,0.35)] overflow-hidden"
+          aria-label="Asistente de cabina del taller"
+          style={CARBON}
+          className="fixed bottom-32 left-3 right-3 sm:right-auto sm:left-6 sm:bottom-36 z-40 sm:w-[360px] max-h-[65vh] flex flex-col rounded-[1.4rem] border border-[#d4af37]/50 shadow-[0_0_34px_rgba(47,123,255,0.45)] overflow-hidden"
         >
-          <header className="flex items-center gap-2 px-4 py-3 bg-[#0047d6] text-white">
-            <Bot className="w-5 h-5" />
-            <div className="leading-tight">
-              <p className="font-bold text-sm">Asistente del taller</p>
-              <p className="text-[11px] opacity-90">Respuestas rápidas · Lun a Sáb 8:00–18:00</p>
+          <header className="relative flex items-center gap-2.5 px-4 py-3 text-white overflow-hidden bg-gradient-to-r from-[#0047d6] via-[#0a1f4d] to-black">
+            <span aria-hidden className="absolute -right-3 top-0 h-full w-24 -skew-x-[24deg] bg-gradient-to-r from-transparent via-[#2f7bff]/50 to-[#d4af37]/60" />
+            <span style={GOLD_SPHERE} className="relative grid place-items-center w-10 h-10 rounded-full shrink-0">
+              <SprayCan className="w-5 h-5 text-[#231a05]" />
+            </span>
+            <div className="relative leading-tight">
+              <p className="font-black tracking-wide text-sm uppercase">Asistente de cabina</p>
+              <p className="text-[11px] text-[#bcd6ff]">Carrocería y Pintura · Lun a Sáb 8:00–18:00</p>
             </div>
             <button
               onClick={() => setOpen(false)}
               aria-label="Cerrar"
-              className="ml-auto p-1 rounded-full hover:bg-white/20 cursor-pointer"
+              className="relative ml-auto p-1 rounded-full hover:bg-white/20 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
+            <span aria-hidden className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#00c2ff] via-[#2f7bff] to-[#d4af37]" />
           </header>
 
           <div className="flex-1 overflow-y-auto px-3 py-3 space-y-2 text-sm">
@@ -130,8 +157,8 @@ export default function HelpAgent() {
                 key={i}
                 className={
                   m.from === 'user'
-                    ? 'ml-auto w-fit max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-[#2f7bff] text-white px-3 py-2'
-                    : 'mr-auto w-fit max-w-[85%] whitespace-pre-line rounded-2xl rounded-bl-sm bg-white/10 text-neutral-100 px-3 py-2'
+                    ? 'ml-auto w-fit max-w-[85%] whitespace-pre-line rounded-2xl rounded-br-sm bg-gradient-to-br from-[#2f7bff] to-[#0047d6] text-white px-3 py-2 shadow-[0_4px_14px_rgba(47,123,255,0.35)]'
+                    : 'mr-auto w-fit max-w-[85%] whitespace-pre-line rounded-2xl rounded-bl-sm bg-[#101a2e]/95 border-l-2 border-[#d4af37] text-neutral-100 px-3 py-2'
                 }
               >
                 {m.text}
@@ -141,12 +168,13 @@ export default function HelpAgent() {
           </div>
 
           <div className="flex flex-wrap gap-1.5 px-3 pb-2">
-            {QUICK.map((q) => (
+            {QUICK.map((q, i) => (
               <button
                 key={q}
                 onClick={() => ask(q)}
-                className="px-2.5 py-1 rounded-full border border-[#2f7bff]/60 text-[#7db4ff] text-[11px] font-semibold hover:bg-[#2f7bff]/20 cursor-pointer"
+                className="flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-black/50 border border-white/20 text-[#cfe4ff] text-[11px] font-semibold hover:border-[#d4af37]/70 cursor-pointer"
               >
+                <i aria-hidden className="w-3.5 h-3.5 rounded-full border border-white/40" style={{ background: `linear-gradient(135deg, ${SWATCHES[i]} 55%, #05070d 130%)` }} />
                 {q}
               </button>
             ))}
@@ -169,7 +197,7 @@ export default function HelpAgent() {
             <button
               type="submit"
               aria-label="Enviar pregunta"
-              className="p-2.5 rounded-full bg-[#0047d6] hover:bg-[#2f7bff] text-white cursor-pointer"
+              className="p-2.5 rounded-full bg-gradient-to-br from-[#2f7bff] to-[#0047d6] border border-[#d4af37]/60 text-white shadow-[0_0_14px_rgba(47,123,255,0.45)] cursor-pointer"
             >
               <Send className="w-4 h-4" />
             </button>
