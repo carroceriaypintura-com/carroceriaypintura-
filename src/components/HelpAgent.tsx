@@ -113,7 +113,7 @@ export default function HelpAgent() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Cerrar asistente de cabina' : 'Abrir asistente de cabina'}
         style={CARBON}
-        className="fixed bottom-20 left-3 sm:bottom-24 sm:left-6 z-40 flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full border border-[#d4af37]/70 text-white font-bold text-xs sm:text-sm shadow-[0_0_22px_rgba(47,123,255,0.5)] transition-all hover:scale-105 cursor-pointer"
+        className="fixed bottom-20 right-3 sm:bottom-24 sm:right-6 z-40 flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full border border-[#d4af37]/70 text-white font-bold text-xs sm:text-sm shadow-[0_0_22px_rgba(47,123,255,0.5)] transition-all hover:scale-105 cursor-pointer"
       >
         <span style={GOLD_SPHERE} className="grid place-items-center w-8 h-8 rounded-full shrink-0">
           {open ? <X className="w-4 h-4 text-[#231a05]" /> : <SprayCan className="w-4 h-4 text-[#231a05]" />}
@@ -130,7 +130,7 @@ export default function HelpAgent() {
         <section
           aria-label="Asistente de cabina del taller"
           style={CARBON}
-          className="fixed bottom-32 left-3 right-3 sm:right-auto sm:left-6 sm:bottom-36 z-40 sm:w-[360px] max-h-[65vh] flex flex-col rounded-[1.4rem] border border-[#d4af37]/50 shadow-[0_0_34px_rgba(47,123,255,0.45)] overflow-hidden"
+          className="fixed bottom-32 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-36 z-40 sm:w-[360px] max-h-[65vh] flex flex-col rounded-[1.4rem] border border-[#d4af37]/50 shadow-[0_0_34px_rgba(47,123,255,0.45)] overflow-hidden"
         >
           <header className="relative flex items-center gap-2.5 px-4 py-3 text-white overflow-hidden bg-gradient-to-r from-[#0047d6] via-[#0a1f4d] to-black">
             <span aria-hidden className="absolute -right-3 top-0 h-full w-24 -skew-x-[24deg] bg-gradient-to-r from-transparent via-[#2f7bff]/50 to-[#d4af37]/60" />
