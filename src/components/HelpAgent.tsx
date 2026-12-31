@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Send, SprayCan, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
+import { PACKAGES, SERVICE_PRICES, formatMXN, packagePrice, servicePrice } from '../data/pricing';
 import { trackWhatsAppClick } from '../lib/analytics';
 
 // Agente de ayuda gratuito: respuestas preparadas en el propio sitio,
@@ -9,14 +10,27 @@ type Msg = { from: 'bot' | 'user'; text: string };
 
 const WA = `https://wa.me/${BUSINESS_INFO.whatsappNumber}`;
 
+
+const pkgText = PACKAGES.map((p, i) => `${i + 1}. ${p.name} — ${formatMXN(p.price)}`).join('\n');
+const svc = (id: string) => SERVICE_PRICES.find((s) => s.id === id)!;
+const rangeText = (id: string) => { const r = servicePrice(id); return r.max > r.min ? `${formatMXN(r.min)} a ${formatMXN(r.max)}` : formatMXN(r.min); };
+const svcText = [
+  `• Faros — ${rangeText('faros')}`,
+  `• Pulido — ${rangeText('pulido')}`,
+  `• Cerámico — ${rangeText('ceramico')}`,
+  `• Detallado interior — ${rangeText('interior')}`,
+  `• Limpieza de motor — ${rangeText('motor')}`,
+  `• Texturizado de caja de pickup — ${rangeText('texturizado')}`,
+].join('\n');
+
 const ANSWERS: { keys: string[]; text: string }[] = [
   {
     keys: ['paquete', 'paquetes'],
-    text: 'Paquetes:\n1. Interior completo — $1,500\n2. Pulido y faros — $1,800\n3. Lavado, pulida y cerámica — $2,500\n4. Corrección y detallado — $3,000\n5. Motor y chasis — $4,000\n6. Cerámico — $4,500\nTodos con garantía por escrito.',
+    text: `Paquetes:\n${pkgText}\nTodos con garantía por escrito.`,
   },
   {
     keys: ['precio', 'precios', 'cuesta', 'cuanto', 'cuánto', 'costo'],
-    text: 'Precios de servicios:\n• Faros — $500\n• Pulido — $1,700 a $2,500\n• Cerámico — $800 a $1,500\n• Detallado interior — $1,500 a $2,000\n• Limpieza de motor — $800\n• Texturizado de caja de pickup — $3,500\nPintura, carrocería y enderezado se cotizan en el taller según el daño.',
+    text: `Precios de servicios:\n${svcText}\nPintura, carrocería y enderezado se cotizan en el taller según el daño.`,
   },
   {
     keys: ['horario', 'hora', 'abren', 'cierran', 'abierto'],
@@ -28,7 +42,7 @@ const ANSWERS: { keys: string[]; text: string }[] = [
   },
   {
     keys: ['golpe', 'choque', 'pintura', 'pintar', 'defensa', 'fascia', 'rayon', 'rayón', 'cotiz'],
-    text: 'Para golpe o pintura el precio depende del daño. Mándanos por WhatsApp fotos del carro, marca, modelo y año, y te confirmamos. También puedes usar el cotizador del sitio. La cotización por escrito para choque o comprobante cuesta $500 y se descuenta si la reparación se hace en el taller.',
+    text: `Para golpe o pintura el precio depende del daño. Mándanos por WhatsApp fotos del carro, marca, modelo y año, y te confirmamos. También puedes usar el cotizador del sitio. La cotización por escrito para choque o comprobante cuesta ${formatMXN(svc('cotizacion-escrito').price!)} y se descuenta si la reparación se hace en el taller.`,
   },
   {
     keys: ['garantia', 'garantía'],
@@ -40,19 +54,19 @@ const ANSWERS: { keys: string[]; text: string }[] = [
   },
   {
     keys: ['faros', 'faro'],
-    text: 'La restauración de faros cuesta $500. El Paquete 2, pulido y faros, cuesta $1,800.',
+    text: `La restauración de faros cuesta ${rangeText('faros')}. El Paquete 2, pulido y faros, cuesta ${formatMXN(packagePrice('Paquete 2'))}.`,
   },
   {
     keys: ['pulido', 'pulida', 'brillo'],
-    text: 'El pulido va de $1,700 a $2,500 según el tamaño. Es pulido, no pintura: revive el brillo de tu pintura actual.',
+    text: `El pulido va de ${rangeText('pulido')} según el tamaño. Es pulido, no pintura: revive el brillo de tu pintura actual.`,
   },
   {
     keys: ['ceramico', 'cerámico', 'ceramica', 'cerámica'],
-    text: 'El recubrimiento cerámico va de $800 a $1,500. El Paquete 6, cerámico completo con corrección y detallado, cuesta $4,500.',
+    text: `El recubrimiento cerámico va de ${rangeText('ceramico')}. El Paquete 6, cerámico completo con corrección y detallado, cuesta ${formatMXN(packagePrice('Paquete 6'))}.`,
   },
   {
     keys: ['interior', 'asientos', 'alfombra'],
-    text: 'El detallado interior va de $1,500 a $2,000. El Paquete 1, interior completo, cuesta $1,500.',
+    text: `El detallado interior va de ${rangeText('interior')}. El Paquete 1, interior completo, cuesta ${formatMXN(packagePrice('Paquete 1'))}.`,
   },
   {
     keys: ['telefono', 'teléfono', 'whatsapp', 'llamar', 'numero', 'número'],

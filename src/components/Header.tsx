@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { trackWhatsAppClick } from '../lib/analytics';
-import { ESFERA_LOGO } from '../data/esferaLogo';
 
 const menuGroups = [
   {
@@ -54,6 +53,12 @@ const socialLinks = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [esfera, setEsfera] = useState('');
+  useEffect(() => {
+    let alive = true;
+    import('../data/esferaLogo').then((m) => { if (alive) setEsfera(m.ESFERA_LOGO); });
+    return () => { alive = false; };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -78,7 +83,7 @@ export default function Header() {
           {/* Esfera dorada de Diego en lugar del logo */}
           <div className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-105">
             <img
-              src={ESFERA_LOGO}
+              src={esfera || undefined}
               alt="Esfera Taller de Carrocería y Pintura"
               className="block w-full h-full object-contain object-center filter drop-shadow-[0_4px_12px_rgba(212,175,55,0.35)]"
             />

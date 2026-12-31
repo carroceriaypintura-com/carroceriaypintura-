@@ -1,135 +1,13 @@
 import { Check, MessageCircle } from 'lucide-react';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
+import { PACKAGES, SERVICE_PRICES } from '../data/pricing';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { trackWhatsAppClick } from '../lib/analytics';
 
 interface PricePackagesProps {
   lang: Language;
 }
-
-// Paquetes y precios aprobados por Diego (2026-12-13). Vista previa:
-// no publicar sin su aprobación viendo esta sección.
-const PACKAGES = [
-  {
-    label: 'Paquete 1',
-    labelEn: 'Package 1',
-    name: 'Interior completo',
-    nameEn: 'Full interior',
-    price: 1500,
-    items: [
-      'Lavado de alfombra y asientos',
-      'Detallado interior',
-      'Limpieza de plásticos y vidrios',
-    ],
-    itemsEn: ['Carpet and seat wash', 'Interior detailing', 'Plastic and glass cleaning'],
-  },
-  {
-    label: 'Paquete 2',
-    labelEn: 'Package 2',
-    name: 'Pulido y faros',
-    nameEn: 'Polish and headlights',
-    price: 1800,
-    items: ['Pulido espejo', 'Restauración de faros', 'Brillo en llantas y plásticos'],
-    itemsEn: ['Mirror polish', 'Headlight restoration', 'Tire and plastic shine'],
-  },
-  {
-    label: 'Paquete 3',
-    labelEn: 'Package 3',
-    name: 'Lavado, pulida y cerámica',
-    nameEn: 'Wash, polish and ceramic',
-    price: 2500,
-    items: [
-      'Lavado de alfombra y asientos',
-      'Pulida',
-      'Cerámica',
-      'Brillo en llantas y plásticos',
-    ],
-    itemsEn: ['Carpet and seat wash', 'Polish', 'Ceramic', 'Tire and plastic shine'],
-  },
-  {
-    label: 'Paquete 4',
-    labelEn: 'Package 4',
-    name: 'Corrección y detallado',
-    nameEn: 'Paint correction and detailing',
-    price: 3000,
-    items: [
-      'Corrección de pintura',
-      'Cerámica',
-      'Detallado interior completo',
-      'Pulida de faros',
-    ],
-    itemsEn: ['Paint correction', 'Ceramic', 'Full interior detailing', 'Headlight polish'],
-  },
-  {
-    label: 'Paquete 5',
-    labelEn: 'Package 5',
-    name: 'Motor y chasis',
-    nameEn: 'Engine and chassis',
-    price: 4000,
-    items: ['Lavado de motor', 'Lavado de chasis', 'Brillo en plásticos del motor'],
-    itemsEn: ['Engine wash', 'Chassis wash', 'Engine plastic shine'],
-  },
-  {
-    label: 'Paquete 6',
-    labelEn: 'Package 6',
-    name: 'Cerámico',
-    nameEn: 'Ceramic',
-    price: 4500,
-    items: [
-      'Corrección de pintura',
-      'Recubrimiento cerámico',
-      'Detallado interior',
-      'Pulida de faros',
-    ],
-    itemsEn: ['Paint correction', 'Ceramic coating', 'Interior detailing', 'Headlight polish'],
-  },
-];
-
-// Precios de servicios dictados por Diego (2026-12-13).
-const SERVICE_PRICES: {
-  name: string;
-  nameEn: string;
-  price?: number;
-  note?: string;
-  noteEn?: string;
-  priceMax?: number;
-}[] = [
-  { name: 'Restauración de faros', nameEn: 'Headlight restoration', price: 500 },
-  {
-    name: 'Pulido profesional',
-    nameEn: 'Professional polish',
-    note: 'Incluye eliminación de rayones con la pulida.',
-    noteEn: 'Scratch removal included with the polish.',
-    price: 1700,
-    priceMax: 2500,
-  },
-  {
-    name: 'Recubrimiento cerámico',
-    nameEn: 'Ceramic coating',
-    price: 800,
-    priceMax: 1500,
-  },
-  {
-    name: 'Recubrimiento texturizado para caja de pickup',
-    nameEn: 'Textured pickup bed coating',
-    price: 3500,
-  },
-  {
-    name: 'Detallado interior',
-    nameEn: 'Interior detailing',
-    price: 1500,
-    priceMax: 2000,
-  },
-  { name: 'Limpieza de motor', nameEn: 'Engine cleaning', price: 800 },
-  {
-    name: 'Cotización por escrito para choque o comprobante',
-    nameEn: 'Written quote for a crash or proof of damage',
-    note: 'Si realizas la reparación con nosotros, ese monto se te descuenta del total.',
-    noteEn: 'If you have the repair done with us, that amount is deducted from the total.',
-    price: 500,
-  },
-];
 
 export default function PricePackages({ lang }: PricePackagesProps) {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.05 });
