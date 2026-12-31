@@ -1,9 +1,17 @@
 import { Wrench, Images, MapPin, Calculator, Navigation, Phone, Clock, CalendarCheck, Box } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
-import { TARJETA_TRANSPARENTE } from '../data/tarjetaTransparente';
+import { useEffect, useState } from 'react';
 
 export default function FlagshipHomepage() {
   const hoursWeekday = BUSINESS_INFO.hoursWeekday;
+  // La tarjeta (imagen grande) se carga aparte del JS inicial para que
+  // la portada pinte primero; es el mismo archivo de siempre, sin redibujar.
+  const [tarjeta, setTarjeta] = useState('');
+  useEffect(() => {
+    let alive = true;
+    import('../data/tarjetaTransparente').then((m) => { if (alive) setTarjeta(m.TARJETA_TRANSPARENTE); });
+    return () => { alive = false; };
+  }, []);
   return (
     <div className="bg-carbon-weave-glass">
       <section id="inicio" aria-labelledby="home-title" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-10 grid lg:grid-cols-2 gap-5 sm:gap-6 items-center">
@@ -44,7 +52,7 @@ export default function FlagshipHomepage() {
           @media (prefers-reduced-motion:reduce){.tarjeta-3d{animation:none}}
         `}</style>
         <div className="tarjeta-3d-wrap">
-          <img src={TARJETA_TRANSPARENTE} width={1498} height={998} fetchPriority="high" className="tarjeta-3d"
+          <img src={tarjeta || undefined} width={1498} height={998} fetchPriority="high" className="tarjeta-3d"
             alt="Taller de Carrocería y Pintura. José Zazueta #16, Col. Los Encinos, Nogales. Lunes a sábado, 8 a 6. WhatsApp 631 132 2616." />
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { MessageCircle, ArrowUp, MapPin } from 'lucide-react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Analytics } from '@vercel/analytics/react';
@@ -8,9 +8,9 @@ import FlagshipHomepage from './components/FlagshipHomepage';
 import ServicesGrid from './components/ServicesGrid';
 import PricePackages from './components/PricePackages';
 import ReviewsSection from './components/ReviewsSection';
-import SocialShowcase from './components/SocialShowcase';
-import QuoteEstimator from './components/QuoteEstimator';
-import LocationContact from './components/LocationContact';
+const SocialShowcase = lazy(() => import('./components/SocialShowcase'));
+const QuoteEstimator = lazy(() => import('./components/QuoteEstimator'));
+const LocationContact = lazy(() => import('./components/LocationContact'));
 import Footer from './components/Footer';
 import HelpAgent from './components/HelpAgent';
 import { BACKGROUND_VIDEO, BACKGROUND_POSTER, BUSINESS_INFO } from './data/content';
@@ -55,7 +55,7 @@ export default function App() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         aria-hidden="true"
       />
       <div aria-hidden="true" className="fixed inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,12,16,0.34),rgba(10,12,16,0.52))]" />
@@ -69,12 +69,12 @@ export default function App() {
 
         <ServicesGrid lang={lang} />
         <PricePackages lang={lang} />
-        <SocialShowcase lang={lang} />
-        <QuoteEstimator lang={lang} />
+        <Suspense fallback={<div id="redes-sociales" className="min-h-[40vh]" aria-hidden="true" />}><SocialShowcase lang={lang} /></Suspense>
+        <Suspense fallback={<div id="cotizador" className="min-h-[40vh]" aria-hidden="true" />}><QuoteEstimator lang={lang} /></Suspense>
         <div className="max-w-7xl mx-auto px-4 pb-8">
           <details className="rounded-2xl glass-panel">
             <summary className="action-pill svc-btn m-3 cursor-pointer"><MapPin aria-hidden="true" />Más opciones de ubicación y contacto</summary>
-            <LocationContact lang={lang} />
+            <Suspense fallback={null}><LocationContact lang={lang} /></Suspense>
           </details>
         </div>
         {/* Reseñas de clientes al final, por pedido del dueño. */}

@@ -4,22 +4,14 @@ import './QuoteEstimator.css';
 import { validateQuoteContact } from '../lib/quoteValidation';
 import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
+import { QUOTE_SERVICES } from '../data/pricing';
 import { trackLead } from '../lib/analytics';
 
 interface QuoteEstimatorProps {
   lang: Language;
 }
 
-export const COMMON_SERVICES = [
-  { id: 'facia', nameEs: 'Fascia / Defensa', nameEn: 'Bumper Repair & Paint', minMxn: 1800, maxMxn: 2600, badge: 'Popular' },
-  { id: 'salpicadera', nameEs: 'Salpicadera / Puerta', nameEn: 'Fender / Door Repair', minMxn: 1700, maxMxn: 2400 },
-  { id: 'cofre', nameEs: 'Cofre / Cajuela', nameEn: 'Hood / Trunk Panel', minMxn: 2200, maxMxn: 3200 },
-  { id: 'pulido', nameEs: 'Pulido Espejo Genesis', nameEn: 'Mirror Polish Detailing', minMxn: 1500, maxMxn: 2800, badge: 'Genesis' },
-  { id: 'ceramico', nameEs: 'Recubrimiento Cerámico 9H', nameEn: '9H Ceramic Coating', minMxn: 3500, maxMxn: 5500 },
-  { id: 'faros', nameEs: 'Restauración de Faros (Par)', nameEn: 'Headlight Restoration', minMxn: 700, maxMxn: 1000 },
-  { id: 'general', nameEs: 'Pintura General', nameEn: 'Complete Repaint', minMxn: 16000, maxMxn: 26000 },
-  { id: 'chasis', nameEs: 'Hojalatería de Colisión', nameEn: 'Collision Bodywork', minMxn: 3000, maxMxn: 6500 },
-];
+export const COMMON_SERVICES = QUOTE_SERVICES;
 
 interface SentQuote {
   whatsappUrl: string;
