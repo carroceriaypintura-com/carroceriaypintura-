@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel Meta privado — Vista previa | Taller de Carrocería y Pintura</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(47,123,255,.28),transparent 60%),#05070d;color:#eef3ff}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
+.badge{display:inline-block;padding:6px 12px;border:1px solid #2f7bff;border-radius:999px;color:#9ec2ff;font-size:13px;letter-spacing:.08em;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px);margin:14px 0 6px;line-height:1.1}.sub{color:#aebbd6;max-width:760px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{background:linear-gradient(160deg,#101827,#0a0f1c);border:1px solid #22345c;border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card h2{margin:0 0 8px;font-size:20px}.card p{color:#aebbd6;line-height:1.55;font-size:14px;min-height:66px;margin:0 0 10px}
+.perm{color:#7f8dab;font-size:12px;line-height:1.5;word-break:break-word}
+.estado{font-weight:700;font-size:13px;margin-top:12px}.ok{color:#57e6a3}.warn{color:#ffd166}.info{color:#9ec2ff}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#2f7bff,#0047d6);color:white;font-weight:700;font-size:15px;cursor:not-allowed;opacity:.85;min-height:48px}
+.note{margin-top:22px;background:#0d1424;border:1px solid #22345c;border-left:4px solid #d4af37;border-radius:14px;padding:16px 18px;color:#cfd9ee;line-height:1.65;font-size:14px}
+.note b{color:#fff}.note ol{margin:8px 0 0;padding-left:20px}
+a{color:#9ec2ff}footer{margin-top:26px;color:#7f8dab;font-size:13px;line-height:1.6}
+</style></head><body><div class="wrap">
+<span class="badge">VISTA PREVIA · PRIVADO · NO PUBLICADO</span>
+<h1>Panel Meta del taller</h1>
+<p class="sub">Los 4 servicios de Meta en un solo lugar, dentro de tu sitio. Esto es solo la vista previa: ningún botón conecta todavía, ningún secreto se muestra aquí y producción no se tocó.</p>
+<div class="grid">
+<section class="card"><h2>Facebook Login / Páginas</h2><p>Página «Taller de Carrocería y Pintura» @carroceriaypintura.g. Publicaciones e insights desde el panel.</p><div class="perm">Permisos mínimos: ver la Página, leer y publicar contenido, comentarios e insights.</div><div class="estado info">● Por conectar (OAuth)</div><button disabled>Conectar Facebook</button></section>
+<section class="card"><h2>Instagram</h2><p>@carroceriaypintura_ — publicaciones, comentarios e insights de la cuenta profesional ligada a la Página.</p><div class="perm">Permisos mínimos: perfil básico, publicar contenido, comentarios e insights.</div><div class="estado info">● Por conectar (OAuth)</div><button disabled>Conectar Instagram</button></section>
+<section class="card"><h2>WhatsApp Business</h2><p>Tu número principal 631 132 2616 sigue solo en la app del celular. Aquí no se registra ni se migra nada.</p><div class="perm">Solo lectura/configuración del negocio existente, sin tocar tu número.</div><div class="estado ok">● Protegido · sin tocar por API</div><button disabled>Ver estado</button></section>
+<section class="card"><h2>Meta Ads</h2><p>Cuenta publicitaria del taller en modo lectura. Nada se publica ni se gasta sin tu autorización.</p><div class="perm">Permisos mínimos: solo lectura de anuncios e insights.</div><div class="estado warn">● Restringida por pago sin verificar</div><button disabled>Conectar Ads (lectura)</button></section>
+</div>
+<div class="note"><b>Para terminar la conexión falta:</b>
+<ol>
+<li>La dirección exacta de regreso (redirect URI) del servicio que te pidió esto — sin ella, Facebook Login no queda funcionando y no se inventa.</li>
+<li>Aprobar las páginas de <a href="../privacidad/">privacidad</a> y <a href="../eliminacion-de-datos/">eliminación de datos</a> (borradores en esta misma vista previa), que Meta pide para pasar la app a modo Live.</li>
+<li>Se usa tu app existente «Carroceriaypintura»: en Meta Developers se le agregan los productos compatibles (Facebook Login/Páginas, Instagram y Meta Ads), sin crear otra app y sin tocar el webhook ni tu número de WhatsApp.</li>
+</ol></div>
+<div class="note"><b>Seguridad:</b> si este panel va en tu sitio, debe ir protegido con inicio de sesión (Cloudflare Access, solo tú) y los tokens guardados como secretos en Cloudflare, nunca visibles en la página ni en el código. Tu WhatsApp principal no se toca por API.</div>
+<footer>Taller de Carrocería y Pintura · José Zazueta #16, Col. Los Encinos, C.P. 84064, Nogales, Sonora · WhatsApp 631 132 2616 · carroceriaypintura.com</footer>
+</div></body></html>
