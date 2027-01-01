@@ -19,19 +19,41 @@ a{color:#9ec2ff}footer{margin-top:26px;color:#7f8dab;font-size:13px;line-height:
 </style></head><body><div class="wrap">
 <span class="badge">VISTA PREVIA · PRIVADO · NO PUBLICADO</span>
 <h1>Panel Meta del taller</h1>
-<p class="sub">Los 4 servicios de Meta en un solo lugar, dentro de tu sitio. Esto es solo la vista previa: ningún botón conecta todavía, ningún secreto se muestra aquí y producción no se tocó.</p>
+<p class="sub">Los 4 servicios de Meta en un solo lugar, dentro de tu sitio. Vista previa privada conectada a Cloudflare: un solo inicio con Meta (solo lectura), ningún secreto ni token se muestra aquí y producción no se tocó.</p>
 <div class="grid">
-<section class="card"><h2>Facebook Login / Páginas</h2><p>Página «Taller de Carrocería y Pintura» @carroceriaypintura.g. Publicaciones e insights desde el panel.</p><div class="perm">Permisos mínimos: ver la Página, leer y publicar contenido, comentarios e insights.</div><div class="estado info">● Por conectar (OAuth)</div><button disabled>Conectar Facebook</button></section>
-<section class="card"><h2>Instagram</h2><p>@carroceriaypintura_ — publicaciones, comentarios e insights de la cuenta profesional ligada a la Página.</p><div class="perm">Permisos mínimos: perfil básico, publicar contenido, comentarios e insights.</div><div class="estado info">● Por conectar (OAuth)</div><button disabled>Conectar Instagram</button></section>
-<section class="card"><h2>WhatsApp Business</h2><p>Tu número principal 631 132 2616 sigue solo en la app del celular. Aquí no se registra ni se migra nada.</p><div class="perm">Solo lectura/configuración del negocio existente, sin tocar tu número.</div><div class="estado ok">● Protegido · sin tocar por API</div><button disabled>Ver estado</button></section>
-<section class="card"><h2>Meta Ads</h2><p>Cuenta publicitaria del taller en modo lectura. Nada se publica ni se gasta sin tu autorización.</p><div class="perm">Permisos mínimos: solo lectura de anuncios e insights.</div><div class="estado warn">● Restringida por pago sin verificar</div><button disabled>Conectar Ads (lectura)</button></section>
+<section class="card"><h2>Facebook Login / Páginas</h2><p>Página «Taller de Carrocería y Pintura» @carroceriaypintura.g. Publicaciones e insights desde el panel.</p><div class="perm">Permisos mínimos: ver la Página, leer y publicar contenido, comentarios e insights.</div><div class="estado info" id="estado-fb">● Por conectar (OAuth)</div><a href="/api/meta/oauth/start"><button style="cursor:pointer;opacity:1">Conectar con Meta</button></a></section>
+<section class="card"><h2>Instagram</h2><p>@carroceriaypintura_ — publicaciones, comentarios e insights de la cuenta profesional ligada a la Página.</p><div class="perm">Permisos mínimos: perfil básico, publicar contenido, comentarios e insights.</div><div class="estado info" id="estado-ig">● Se conecta con el mismo inicio de Meta</div></section>
+<section class="card"><h2>WhatsApp Business</h2><p>Tu número principal 631 132 2616 sigue solo en la app del celular. Aquí no se registra ni se migra nada.</p><div class="perm">Solo lectura/configuración del negocio existente, sin tocar tu número.</div><div class="estado ok">● Protegido · sin tocar por API</div></section>
+<section class="card"><h2>Meta Ads</h2><p>Cuenta publicitaria del taller en modo lectura. Nada se publica ni se gasta sin tu autorización.</p><div class="perm">Permisos mínimos: solo lectura de anuncios e insights.</div><div class="estado warn" id="estado-ads">● Restringida por pago sin verificar · lectura</div></section>
 </div>
-<div class="note"><b>Para terminar la conexión falta:</b>
+<div class="note"><b>Estado de la conexión:</b> <span id="estado-general">revisando…</span>
+<div id="detalle" style="margin-top:8px"></div>
+<p style="margin:10px 0 0"><button id="desconectar" style="width:auto;padding:10px 16px;cursor:pointer;opacity:1;display:none">Desconectar esta vista previa</button></p></div>
+<div class="note"><b>Cómo quedó:</b>
 <ol>
-<li>La dirección exacta de regreso (redirect URI) del servicio que te pidió esto — sin ella, Facebook Login no queda funcionando y no se inventa.</li>
-<li>Aprobar las páginas de <a href="../privacidad/">privacidad</a> y <a href="../eliminacion-de-datos/">eliminación de datos</a> (borradores en esta misma vista previa), que Meta pide para pasar la app a modo Live.</li>
-<li>Se usa tu app existente «Carroceriaypintura»: en Meta Developers se le agregan los productos compatibles (Facebook Login/Páginas, Instagram y Meta Ads), sin crear otra app y sin tocar el webhook ni tu número de WhatsApp.</li>
+<li>Cloudflare guarda las claves como secretos del entorno de vista previa; aquí nunca se ven.</li>
+<li>El regreso de Meta (redirect URI) es la dirección de esta misma vista previa, registrada tal cual en tu app «Carroceriaypintura».</li>
+<li>Esta primera conexión es <b>solo lectura</b> (Página, Instagram y Ads). Publicar pedirá permisos extra y tu autorización.</li>
+<li>Tu WhatsApp principal no se toca por API.</li>
 </ol></div>
 <div class="note"><b>Seguridad:</b> si este panel va en tu sitio, debe ir protegido con inicio de sesión (Cloudflare Access, solo tú) y los tokens guardados como secretos en Cloudflare, nunca visibles en la página ni en el código. Tu WhatsApp principal no se toca por API.</div>
 <footer>Taller de Carrocería y Pintura · José Zazueta #16, Col. Los Encinos, C.P. 84064, Nogales, Sonora · WhatsApp 631 132 2616 · carroceriaypintura.com</footer>
-</div></body></html>
+</div><script>
+fetch('/api/meta/oauth/status').then(r=>r.json()).then(d=>{
+ const g=document.getElementById('estado-general'),det=document.getElementById('detalle');
+ if(!d.configured){g.textContent='falta configurar en Cloudflare (preview): '+d.missing.join(', ')+'. El secreto se pega directo en Cloudflare, nunca por chat.';return;}
+ if(d.connected){
+  g.textContent='conectado como '+d.name+'.';
+  document.getElementById('estado-fb').textContent='● Conectado (lectura)';
+  document.getElementById('desconectar').style.display='inline-block';
+  let h='';
+  (d.pages||[]).forEach(p=>{h+='<div>Página: <b>'+p.name+'</b>'+(p.instagram?' · Instagram @'+p.instagram:'')+'</div>';});
+  (d.adAccounts||[]).forEach(a=>{h+='<div>Ads (lectura): <b>'+a.name+'</b></div>';});
+  det.innerHTML=h||'Sin Páginas visibles todavía.';
+ } else {
+  g.textContent='listo para conectar. Toca «Conectar con Meta» e inicia sesión con tu cuenta del taller.';
+ }
+}).catch(()=>{document.getElementById('estado-general').textContent='no se pudo revisar el estado.';});
+document.getElementById('desconectar').addEventListener('click',()=>fetch('/api/meta/oauth/logout',{method:'POST'}).then(()=>location.href='/panel-meta/'));
+</script>
+</body></html>
