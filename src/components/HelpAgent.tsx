@@ -77,6 +77,15 @@ const ANSWERS: { keys: string[]; text: string }[] = [
 const FALLBACK =
   'Eso te lo confirmamos directo por WhatsApp al (631) 132-2616. Si es cotización, manda fotos del carro con marca, modelo y año.';
 
+// Respaldo cuando se acaba el cupo gratis diario: el visitante ve un aviso
+// claro y el botón de WhatsApp, nunca un error técnico. En la vista previa
+// se simula con ?cupo=agotado en la dirección.
+const QUOTA_NOTICE =
+  'Por hoy ya atendí todo lo que puedo por aquí. Escríbenos por WhatsApp al 631 132 2616 y te atendemos directo.';
+const quotaSimulated = () =>
+  typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('cupo') === 'agotado';
+
 const QUICK = ['Paquetes', 'Precios', 'Horario', 'Ubicación', 'Cotizar un golpe'];
 // Muestrario de pintura: cada opción rápida es una muestra de color.
 const SWATCHES = ['#2f7bff', '#0047d6', '#00c2ff', '#d4af37', '#ff3b30'];
@@ -100,7 +109,8 @@ function answerFor(raw: string): string {
 }
 
 export default function HelpAgent() {
-  const [open, setOpen] = useState(false);
+  const [quotaExhausted, setQuotaExhausted] = useState(quotaSimulated);
+  const [open, setOpen] = useState(quotaSimulated);
   const [input, setInput] = useState('');
   const [msgs, setMsgs] = useState<Msg[]>([
     {
@@ -116,8 +126,14 @@ export default function HelpAgent() {
 
   const ask = (text: string) => {
     const t = text.trim();
-    if (!t) return;
-    setMsgs((m) => [...m, { from: 'user', text: t }, { from: 'bot', text: answerFor(t) }]);
+    if (!t || quotaExhausted) return;
+    try {
+      const reply = answerFor(t);
+      setMsgs((m) => [...m, { from: 'user', text: t }, { from: 'bot', text: reply }]);
+    } catch {
+      // Sin cupo o sin respuesta: respaldo a WhatsApp, sin error técnico.
+      setQuotaExhausted(true);
+    }
     setInput('');
   };
 
@@ -181,6 +197,27 @@ export default function HelpAgent() {
             <div ref={endRef} />
           </div>
 
+          {quotaExhausted ? (
+            <div className="px-3 pb-3">
+              <div
+                role="status"
+                className="rounded-2xl rounded-bl-sm bg-[#101a2e]/95 border-l-2 border-[#d4af37] text-neutral-100 px-3 py-2.5 text-sm whitespace-pre-line"
+              >
+                {QUOTA_NOTICE}
+              </div>
+              <a
+                href={`${WA}?text=${encodeURIComponent('Hola Carrocería y Pintura Nogales, vengo del asistente del sitio y quiero cotizar.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('asistente-cupo-agotado')}
+                className="mt-2.5 flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm"
+              >
+                <MessageCircle className="w-4 h-4 fill-black" />
+                Seguir por WhatsApp 631 132 2616
+              </a>
+            </div>
+          ) : (
+            <>
           <div className="flex flex-wrap gap-1.5 px-3 pb-2">
             {QUICK.map((q, i) => (
               <button
@@ -227,6 +264,8 @@ export default function HelpAgent() {
             <MessageCircle className="w-4 h-4 fill-black" />
             Seguir por WhatsApp
           </a>
+            </>
+          )}
         </section>
       )}
     </>
