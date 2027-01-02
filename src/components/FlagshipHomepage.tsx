@@ -19,7 +19,7 @@ export default function FlagshipHomepage() {
           <p className="text-xs font-semibold tracking-widest text-amber-300 uppercase">Carrocería · Pintura · Detallado</p>
           <h1 id="home-title" className="font-serif-luxury text-[30px] leading-tight sm:text-5xl lg:text-6xl font-bold">Brillo que se nota.<br />Trabajo que responde.</h1>
           <div className="flex flex-wrap gap-3 pt-1">
-            <a href="https://wa.me/5216311322616?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20el%20taller" target="_blank" rel="noopener noreferrer" className="hero-btn hero-btn-azul"><CalendarCheck aria-hidden="true" />Agendar Cita</a>
+            <a data-origen="agendar_cita" href="https://wa.me/526311322616?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20el%20taller" target="_blank" rel="noopener noreferrer" className="hero-btn hero-btn-azul"><CalendarCheck aria-hidden="true" />Agendar Cita</a>
             <a href="#redes-sociales" className="hero-btn hero-btn-carbono"><Box aria-hidden="true" />Ver Trabajos</a>
           </div>
         </div>

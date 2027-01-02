@@ -52,8 +52,7 @@ export default function QuoteEstimator({ lang }: QuoteEstimatorProps) {
 `*SOLICITUD DE VALORACIÓN - CARROCERÍA Y PINTURA NOGALES*
 ---------------------------------------
 *Cliente:* ${clientName.trim() || 'Cliente web'}
-*Teléfono:* ${clientPhone.trim()}
-*Servicio solicitado:* ${activeService.nameEs}
+${clientPhone.trim() ? `*Teléfono:* ${clientPhone.trim()}\n` : ''}*Servicio solicitado:* ${activeService.nameEs}
 *Vehículo:* ${vehicle}
 *Estimado orientativo:* $${activeService.minMxn.toLocaleString()} - $${activeService.maxMxn.toLocaleString()} MXN (Aprox. $${usdMin} - $${usdMax} USD)
 Precio final sujeto a revisión física del vehículo.
@@ -167,7 +166,7 @@ _Hola, envío mis datos para una valoración personalizada de mi auto en José Z
                 {errors.vehicle && <p id={`${photoInputId}-vehicle-error`} className="quote-error" role="alert">{errors.vehicle}</p>}
               </div>
               <div><label htmlFor={`${photoInputId}-name`}>{es ? 'Tu nombre' : 'Your name'}</label><input id={`${photoInputId}-name`} autoComplete="name" value={clientName} placeholder={es ? '¿Cómo te llamas?' : 'What’s your name?'} onChange={(e) => setClientName(e.target.value)} /></div>
-              <div><label htmlFor={`${photoInputId}-phone`}>{es ? 'Teléfono o WhatsApp *' : 'Phone or WhatsApp *'}</label><input id={`${photoInputId}-phone`} type="tel" autoComplete="tel" required value={clientPhone} placeholder={es ? 'Tu número de contacto' : 'Your contact number'} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? `${photoInputId}-phone-error` : undefined} onChange={(e) => { setClientPhone(e.target.value); setErrors((prev) => ({ ...prev, phone: undefined })); }} />
+              <div><label htmlFor={`${photoInputId}-phone`}>{es ? 'Teléfono (opcional)' : 'Phone (optional)'}</label><input id={`${photoInputId}-phone`} type="tel" autoComplete="tel" value={clientPhone} placeholder={es ? 'Tu número de contacto' : 'Your contact number'} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? `${photoInputId}-phone-error` : undefined} onChange={(e) => { setClientPhone(e.target.value); setErrors((prev) => ({ ...prev, phone: undefined })); }} />
                 {errors.phone && <p id={`${photoInputId}-phone-error`} className="quote-error" role="alert">{errors.phone}</p>}
               </div>
               <p className="quote-required-note">{es ? 'Las fotos del daño puedes mandarlas en el chat de WhatsApp.' : 'You can send photos of the damage in the WhatsApp chat.'}</p>

@@ -12,7 +12,6 @@ const LocationContact = lazy(() => import('./components/LocationContact'));
 import Footer from './components/Footer';
 import HelpAgent from './components/HelpAgent';
 import { BACKGROUND_VIDEO, BACKGROUND_POSTER, BUSINESS_INFO } from './data/content';
-import { trackWhatsAppClick } from './lib/analytics';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('es');
@@ -92,7 +91,7 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contactar por WhatsApp"
-          onClick={() => trackWhatsAppClick('flotante')}
+          data-origen="flotante"
           className="flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all hover:scale-105 cursor-pointer"
         >
           <MessageCircle className="w-4 h-4 fill-black" />

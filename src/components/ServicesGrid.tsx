@@ -15,7 +15,6 @@ import {
 import { Language } from '../types';
 import { SERVICES_LIST, BUSINESS_INFO } from '../data/content';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { trackWhatsAppClick } from '../lib/analytics';
 
 interface ServicesGridProps {
   lang: Language;
@@ -238,7 +237,7 @@ export default function ServicesGrid({ lang }: ServicesGridProps) {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick('servicio')}
+              data-origen="servicio"
               className="mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white shadow-[0_8px_24px_rgba(47,123,255,0.45)] transition hover:brightness-110"
               style={{ background: '#2f7bff', minHeight: 44 }}
             >

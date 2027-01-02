@@ -3,7 +3,6 @@ import { Language } from '../types';
 import { BUSINESS_INFO } from '../data/content';
 import { PACKAGES, SERVICE_PRICES } from '../data/pricing';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { trackWhatsAppClick } from '../lib/analytics';
 
 interface PricePackagesProps {
   lang: Language;
@@ -64,7 +63,7 @@ export default function PricePackages({ lang }: PricePackagesProps) {
                   href={whatsappHref(`${label} — ${name}`, pkg.price)}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => trackWhatsAppClick('paquetes')}
+                  data-origen="paquetes"
                   className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-4 py-2.5 text-sm font-bold text-black transition hover:brightness-110"
                 >
                   <MessageCircle className="w-4 h-4" />
