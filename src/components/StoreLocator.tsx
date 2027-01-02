@@ -2,7 +2,7 @@
 //
 // La clave de API NO está en este archivo ni en ningún otro del repo.
 // Se lee en tiempo de build de la variable de entorno
-// VITE_GOOGLE_MAPS_API_KEY (Vercel > Settings > Environment Variables,
+// VITE_GOOGLE_MAPS_API_KEY (Cloudflare Pages > Settings > Environment Variables,
 // entornos Production, Preview y Development). Si la variable no está
 // definida, se muestra el mapa estándar sin clave en lugar del localizador.
 import { useEffect, useRef, useState } from 'react';
@@ -78,7 +78,7 @@ export default function StoreLocator() {
     'loading',
   );
   // Sin llave: usar siempre el mapa embed sin API, que ya funciona.
-  // La llave anterior en Vercel estaba rota/restringida y mostraba
+  // La llave anterior estaba rota/restringida y mostraba
   // "Esta página no cargó bien Google Maps" en vez del mapa.
   const apiKey: string | undefined = undefined;
 
