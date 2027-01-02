@@ -27,49 +27,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    <!-- Consentimiento de cookies: la medición no carga hasta aceptar. -->
+    <!-- Consentimiento de cookies. Toda la medición vive en Cloudflare Zaraz. -->
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', {
-        ad_storage: 'denied', ad_user_data: 'denied',
-        ad_personalization: 'denied', analytics_storage: 'denied',
-        functionality_storage: 'granted', security_storage: 'granted',
-        wait_for_update: 500
-      });
-      window.__cpLoadMeasurement = function () {
-        if (window.__cpMeasurementLoaded) return;
-        window.__cpMeasurementLoaded = true;
-        gtag('consent', 'update', {
-          ad_storage: 'granted', ad_user_data: 'granted',
-          ad_personalization: 'granted', analytics_storage: 'granted'
-        });
-        gtag('js', new Date());
-        var gtm = document.createElement('script');
-        gtm.async = true;
-        gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MDGCKCBT';
-        document.head.appendChild(gtm);
-        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-        (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '2078744196101901');
-        fbq('track', 'PageView');
-        window.fbAsyncInit = function() {
-          FB.init({appId:'1133529849209619',autoLogAppEvents:true,xfbml:true,version:'v27.0'});
-        };
-        var sdk = document.createElement('script');
-        sdk.async = true; sdk.defer = true; sdk.crossOrigin = 'anonymous';
-        sdk.src = 'https://connect.facebook.net/en_US/sdk.js';
-        document.body.appendChild(sdk);
-      };
       // Las herramientas de Cloudflare Zaraz obedecen al aviso pequeño.
       window.__cpSyncZaraz = function () {
         var choice = null;
         try { choice = localStorage.getItem('cp_cookie_consent'); } catch (e) {}
         var api = window.zaraz && window.zaraz.consent;
         if (!choice || !api || !api.APIReady) return;
+        var estado = choice === 'accepted' ? 'granted' : 'denied';
+        window.zaraz.set('google_consent_update', {
+          ad_storage: estado, ad_user_data: estado,
+          ad_personalization: estado, analytics_storage: estado
+        });
         api.setAll(choice === 'accepted');
         if (choice === 'accepted') api.sendQueuedEvents();
       };
@@ -84,11 +55,6 @@
           }
         });
       };
-      try {
-        if (localStorage.getItem('cp_cookie_consent') === 'accepted') {
-          window.addEventListener('DOMContentLoaded', window.__cpLoadMeasurement);
-        }
-      } catch (e) {}
     </script>
   </head>
   <body class="bg-[#12141c] text-neutral-100 antialiased selection:bg-amber-500 selection:text-neutral-950">
@@ -114,8 +80,7 @@
           try { localStorage.setItem('cp_cookie_consent', value); } catch (e) {}
           banner.hidden = true;
           window.dispatchEvent(new CustomEvent('cp-cookie-consent', {detail: value}));
-          if (value === 'accepted') window.__cpLoadMeasurement();
-          else window.__cpClearMeasurementCookies();
+          if (value !== 'accepted') window.__cpClearMeasurementCookies();
           window.__cpSyncZaraz();
         }
         document.getElementById('cp-cookie-accept').addEventListener('click', function(){decide('accepted');});

@@ -1,7 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { MessageCircle, ArrowUp, MapPin } from 'lucide-react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
-import { Analytics } from '@vercel/analytics/react';
 import { Language } from './types';
 import Header from './components/Header';
 import FlagshipHomepage from './components/FlagshipHomepage';
@@ -18,15 +16,6 @@ import { trackWhatsAppClick } from './lib/analytics';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('es');
-  const [cookiesAccepted, setCookiesAccepted] = useState(
-    () => { try { return localStorage.getItem('cp_cookie_consent') === 'accepted'; } catch { return false; } }
-  );
-
-  useEffect(() => {
-    const onConsent = (e: Event) => setCookiesAccepted((e as CustomEvent).detail === 'accepted');
-    window.addEventListener('cp-cookie-consent', onConsent);
-    return () => window.removeEventListener('cp-cookie-consent', onConsent);
-  }, []);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
   // Video de fondo en computadora y en celular, por pedido del dueño.
   // Es un video de 15 MB, así que en celular con datos móviles tarda
@@ -110,9 +99,6 @@ export default function App() {
           <span>(631) 132-2616</span>
         </a>
       </div>
-
-      {/* Medición solo con consentimiento de cookies */}
-      {cookiesAccepted && (<><SpeedInsights /><Analytics /></>)}
     </div>
   );
 }
