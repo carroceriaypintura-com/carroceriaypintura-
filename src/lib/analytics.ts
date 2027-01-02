@@ -1,4 +1,4 @@
-// Eventos de conversión: Meta Pixel y GA4 (a través de GTM).
+// Eventos de conversión: Meta Pixel y GA4 (a través de Cloudflare Zaraz).
 // La medición nunca debe romper el sitio: si el Pixel o el dataLayer
 // no están cargados, estas funciones simplemente no hacen nada.
 
