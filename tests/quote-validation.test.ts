@@ -18,3 +18,7 @@ test('vehicle length and phone digit validation retain English messages', () => 
   assert.equal(errors.vehicle, 'Vehicle must be 50 characters or fewer.');
   assert.equal(errors.phone, 'Enter a valid phone number with at least 10 digits.');
 });
+
+test('phone is optional', () => {
+  assert.deepEqual(validateQuoteContact('Honda Civic 2020', '  ', 'es'), {});
+});

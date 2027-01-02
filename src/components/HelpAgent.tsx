@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Send, SprayCan, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { PACKAGES, SERVICE_PRICES, formatMXN, packagePrice, servicePrice } from '../data/pricing';
-import { trackWhatsAppClick } from '../lib/analytics';
 
 // Agente de ayuda gratuito: respuestas preparadas en el propio sitio,
 // sin servicios externos ni costo por mensaje.
@@ -221,7 +220,7 @@ export default function HelpAgent() {
             href={`${WA}?text=${encodeURIComponent('Hola Carrocería y Pintura Nogales, vengo del asistente del sitio y quiero cotizar.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick('asistente')}
+            data-origen="asistente"
             className="flex items-center justify-center gap-2 mx-3 mb-3 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm"
           >
             <MessageCircle className="w-4 h-4 fill-black" />

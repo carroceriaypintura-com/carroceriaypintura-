@@ -39,3 +39,24 @@ export function trackWhatsAppClick(source: string) {
   trackFbq('Contact', { content_name: `whatsapp_${source}` });
   pushDataLayer({ event: 'whatsapp_click', source });
 }
+
+/** El visitante tocó un botón para llamar. */
+export function trackPhoneClick(source: string) {
+  trackFbq('Contact', { content_name: `llamada_${source}` });
+  pushDataLayer({ event: 'phone_click', source });
+}
+
+/**
+ * Mide en un solo lugar todos los enlaces de llamada y WhatsApp.
+ * El cotizador se excluye: ya cuenta como Lead.
+ */
+export function trackContactLinks() {
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest?.('a[href^="tel:"], a[href*="wa.me/"]');
+    if (!link || link.closest('#cotizador')) return;
+    const area = link.closest<HTMLElement>('[data-origen], header, footer, section[id]');
+    const source = area?.dataset.origen || area?.id || area?.tagName.toLowerCase() || 'otro';
+    if (link.getAttribute('href')!.startsWith('tel:')) trackPhoneClick(source);
+    else trackWhatsAppClick(source);
+  }, true);
+}
